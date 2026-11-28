@@ -68,7 +68,12 @@ public static class AttackBuilder
             IsCrit = isCrit,
             Source = null,
             SelfDamageAmount = selfDamage,
-            SelfAppliedEffect = selfAppliedEffect
+            SelfAppliedEffect = selfAppliedEffect,
+            Misses = result.Modifier != null && result.Modifier.Misses,
+            OneShot = result.Modifier != null && result.Modifier.OneShot,
+            LifestealPercent = result.Modifier != null ? result.Modifier.LifestealPercent : 0f,
+            Spreads = result.Modifier != null && result.Modifier.Spreads,
+            SpreadDamagePercent = result.Modifier != null ? result.Modifier.SpreadDamagePercent : 0f
         };
     }
 }

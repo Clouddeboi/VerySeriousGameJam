@@ -16,6 +16,18 @@ public class ModifierSymbol : ScriptableObject
     public int HitCountOverride = 0;
     public float HitDamageMultiplier = 1f;
 
+    [Header("Special Behaviors")]
+    [Tooltip("Attack deals no damage and applies no element effect")]
+    public bool Misses = false;
+    [Tooltip("Kills the target outright (unless the enemy is flagged ImmuneToOneShot)")]
+    public bool OneShot = false;
+    [Tooltip("Fraction of damage dealt that heals the attacker (0.3 = 30%)")]
+    [Range(0f, 1f)] public float LifestealPercent = 0f;
+    [Tooltip("Hits every other enemy as well")]
+    public bool Spreads = false;
+    [Tooltip("Damage other enemies take from a spread hit, as a fraction of the hit")]
+    [Range(0f, 1f)] public float SpreadDamagePercent = 0.5f;
+
     [Header("Self Effects (applied once per attack, not per hit)")]
     public float SelfDamagePercent = 0f;
     public EffectDataSO SelfAppliedEffect;

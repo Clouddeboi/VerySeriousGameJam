@@ -17,10 +17,11 @@ MonoBehaviour:
   Types: []
   Faction: {fileID: 0}
   Role: {fileID: 0}
-  BaseMaxHP: 100
-  BaseAttackDamage: 100
+  BaseMaxHP: 25
+  BaseAttackDamage: 10
   HealAmount: 0
   AttackElement: 1
+  ImmuneToOneShot: 0
   AttackWeight: 100
   MissWeight: 0
   HealWeight: 0

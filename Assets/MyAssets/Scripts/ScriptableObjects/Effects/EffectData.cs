@@ -23,6 +23,31 @@ public class EffectDataSO : ScriptableObject
     [Header("Per-Turn Tick")]
     public bool TicksDamage = false;
     public int TickDamageAmount = 0;
+    [Tooltip("Extra damage per tick as a fraction of the target's max HP (0.1 = 10%)")]
+    [Range(0f, 1f)] public float TickPercentMaxHP = 0f;
+    [Tooltip("Tick damage is multiplied by TickEscalationFactor for each turn the effect has been active (e.g. 5, 10, 20)")]
+    public bool EscalatingTick = false;
+    public float TickEscalationFactor = 2f;
+
+    [Header("Cleansing / Immunity")]
+    [Tooltip("Applying this removes all active debuffs from the target")]
+    public bool CleansesDebuffsOnApply = false;
+    [Tooltip("While active, the target cannot receive debuffs")]
+    public bool BlocksDebuffs = false;
+
+    [Header("Conditional Rules")]
+    [Tooltip("This effect is not applied while the target has any of these (e.g. Burn blocked by Wet)")]
+    public EffectDataSO[] BlockedByEffects;
+    [Tooltip("When blocked, the blocking effect is removed (Wet is washed off by fire)")]
+    public bool ConsumesBlockingEffect = false;
+    [Tooltip("While active, damage taken from this element is multiplied (Wet + Lightning)")]
+    public ElementType BonusDamageElement = ElementType.None;
+    public float BonusDamageMultiplier = 1f;
+    [Tooltip("While active, effects applied by this element land more often (Wet + Ice raises Freeze chance)")]
+    public ElementType ChanceBoostElement = ElementType.None;
+    [Range(0f, 1f)] public float ChanceBoostAmount = 0f;
+    [Tooltip("Hit by BonusDamageElement also hits every other target that has this effect")]
+    public bool SpreadsBonusDamageToSameEffect = false;
 
     [Header("Per-Turn Heal (exp. Regeneration)")]
     public int HealPerTurn = 0;
