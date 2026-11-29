@@ -9,14 +9,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: 1812578ff193c5844b899d0d44ef8f8c, type: 3}
   m_Name: Effect_Wet
   m_EditorClassIdentifier: Assembly-CSharp::EffectDataSO
-  EffectId: 
+  EffectId: effect_wet
   DisplayName: Wet
   Icon: {fileID: 21300000, guid: bb9d7eb4237da0c4498bacfdadba826f, type: 2}
-  Category: 0
+  Category: 1
   Stacking: 2
+  MaxStacks: 0
   DurationTurns: 1
   TicksDamage: 0
   TickDamageAmount: 0
@@ -39,8 +40,4 @@ MonoBehaviour:
   OutgoingDamageMultiplier: 1
   IncomingDamageMultiplier: 1
   ReflectPercent: 0
-  Interactions:
-  - TargetEffect: {fileID: 11400000, guid: 45d09d1424f9b424b92b8ff5c2a9aa0c, type: 2}
-    InteractionType: 0
-  - TargetEffect: {fileID: 11400000, guid: e8ac84e2da347984597c5508d3380b1d, type: 2}
-    InteractionType: 1
+  Interactions: []

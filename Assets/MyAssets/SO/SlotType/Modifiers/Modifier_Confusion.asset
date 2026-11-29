@@ -20,5 +20,10 @@ MonoBehaviour:
   OverrideDamage: 0
   HitCountOverride: 0
   HitDamageMultiplier: 1
-  SelfDamagePercent: 0.25
+  Misses: 0
+  OneShot: 0
+  LifestealPercent: 0
+  Spreads: 0
+  SpreadDamagePercent: 0.5
+  SelfDamagePercent: 0.5
   SelfAppliedEffect: {fileID: 0}

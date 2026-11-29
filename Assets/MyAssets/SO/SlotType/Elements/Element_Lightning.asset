@@ -16,4 +16,7 @@ MonoBehaviour:
   Type: 3
   Icon: {fileID: 21300000, guid: b6b5052d2f90f6b41a70a554623974a7, type: 2}
   AppliedEffect: {fileID: 11400000, guid: be834b78ccbb8f947bb03361c3c324d1, type: 2}
-  AppliedEffectChance: 0.5
+  AppliesEffectToAttacker: 0
+  BoostedWeapon: {fileID: 0}
+  BoostedWeaponDamageMultiplier: 1
+  AppliedEffectChance: 0.2

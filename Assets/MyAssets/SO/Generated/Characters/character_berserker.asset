@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b9bac694761abd4ca97a13e38c894b8, type: 3}
+  m_Name: character_berserker
+  m_EditorClassIdentifier: Assembly-CSharp::Character
+  CharacterName: Berserker
+  Description: 
+  Portrait: {fileID: 0}
+  Role: {fileID: 11400000, guid: 01279030102757f42a236dc5ca26dfab, type: 2}
+  MaxHP: 60
+  DamageMultiplier: 1
+  HealMultiplier: 1
+  ElementalWeakness: 0
+  ElementalAffinities:
+  - Element: 8
+    Response: 1
+  WeaponLock: {fileID: 11400000, guid: 46b09c1055836af4395d246c85581dbe, type: 2}
+  WeaponReelConfig: {fileID: 11400000, guid: b3129b68523ee8c45860a00147f84d52, type: 2}
+  ElementReelConfig: {fileID: 11400000, guid: cca557dba407ae74a89fcd2c889a44a7, type: 2}
+  ModifierReelConfig: {fileID: 11400000, guid: 224b310307a36cf4fbb278efdbf2ebda, type: 2}
+  Passives: []
+  Animations:
+    Idle: {fileID: 0}
+    Attack: {fileID: 0}
+    Heal: {fileID: 0}
+    Support: {fileID: 0}
+    TakeDamage: {fileID: 0}
+    Death: {fileID: 0}

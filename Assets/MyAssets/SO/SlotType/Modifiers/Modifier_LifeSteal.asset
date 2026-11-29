@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9e19fef04046ae4abb8dc48bdf73957, type: 3}
   m_Name: Modifier_LifeSteal
   m_EditorClassIdentifier: Assembly-CSharp::ModifierSymbol
-  DisplayName: Life Steal
+  DisplayName: Lifesteal
   Icon: {fileID: 21300000, guid: 3c35c45adb08c0644af3c667f4a50c86, type: 2}
   DamageMultiplier: 1
   IsCrit: 0
@@ -22,7 +22,7 @@ MonoBehaviour:
   HitDamageMultiplier: 1
   Misses: 0
   OneShot: 0
-  LifestealPercent: 0.3
+  LifestealPercent: 0.5
   Spreads: 0
   SpreadDamagePercent: 0.5
   SelfDamagePercent: 0

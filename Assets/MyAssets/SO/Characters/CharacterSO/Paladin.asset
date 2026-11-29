@@ -16,15 +16,23 @@ MonoBehaviour:
   Description: Paladin
   Portrait: {fileID: 21300000, guid: fb23d87834578a64c9d068b5ee679a03, type: 2}
   Role: {fileID: 11400000, guid: b2f25813df80f4c49b122738e68996e7, type: 2}
-  MaxHP: 115
+  MaxHP: 100
   DamageMultiplier: 1
   HealMultiplier: 1.1
-  ElementalWeakness: 1
-  ElementalAffinities: []
+  ElementalWeakness: 0
+  ElementalAffinities:
+  - Element: 1
+    Response: 1
+  - Element: 5
+    Response: 2
+  - Element: 6
+    Response: 3
+  - Element: 7
+    Response: 2
   WeaponLock: {fileID: 11400000, guid: 7a4f431b4a8b94f419f386716662f88d, type: 2}
-  WeaponReelConfig: {fileID: 11400000, guid: 6bbe6c5caeb259947aabe41f4bb29b5d, type: 2}
-  ElementReelConfig: {fileID: 11400000, guid: bbcbb465269cb934394b4d317d1af3a3, type: 2}
-  ModifierReelConfig: {fileID: 11400000, guid: 1d41901148798614bb445a1ea1042d54, type: 2}
+  WeaponReelConfig: {fileID: 11400000, guid: 607f5a56dc750ca4597e76c3063558e1, type: 2}
+  ElementReelConfig: {fileID: 11400000, guid: a3f5e427dbf6f4042b149fc845a81689, type: 2}
+  ModifierReelConfig: {fileID: 11400000, guid: f8e902c831c5fa34ea886d21ee0ef608, type: 2}
   Passives:
   - {fileID: 11400000, guid: 7f135cb50e770d5448d0c5e68e08faa8, type: 2}
   - {fileID: 11400000, guid: dd08472f3b3f1854997d935effd75f21, type: 2}

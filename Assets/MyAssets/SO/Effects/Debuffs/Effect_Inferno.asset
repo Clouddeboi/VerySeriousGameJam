@@ -9,14 +9,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: 1812578ff193c5844b899d0d44ef8f8c, type: 3}
   m_Name: Effect_Inferno
   m_EditorClassIdentifier: Assembly-CSharp::EffectDataSO
-  EffectId: 
+  EffectId: effect_inferno
   DisplayName: Inferno
   Icon: {fileID: 21300000, guid: 831c25d74098de545afd9cf2a9befd41, type: 2}
   Category: 1
   Stacking: 0
+  MaxStacks: 0
   DurationTurns: 1
   TicksDamage: 1
   TickDamageAmount: 5
@@ -27,7 +28,7 @@ MonoBehaviour:
   BlocksDebuffs: 0
   BlockedByEffects:
   - {fileID: 11400000, guid: 8c163040d2fa77f4eb201eaf91d7a546, type: 2}
-  ConsumesBlockingEffect: 1
+  ConsumesBlockingEffect: 0
   BonusDamageElement: 0
   BonusDamageMultiplier: 1
   ChanceBoostElement: 0

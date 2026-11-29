@@ -12,18 +12,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b9bac694761abd4ca97a13e38c894b8, type: 3}
   m_Name: Assasin
   m_EditorClassIdentifier: Assembly-CSharp::Character
-  CharacterName: Assasin
+  CharacterName: Assassin
   Description: Assasin
   Portrait: {fileID: 21300000, guid: 2366211ee48629446a6f4c7d76d6d860, type: 2}
   Role: {fileID: 11400000, guid: 01279030102757f42a236dc5ca26dfab, type: 2}
-  MaxHP: 50
-  DamageMultiplier: 1.5
+  MaxHP: 60
+  DamageMultiplier: 1
   HealMultiplier: 0.5
-  ElementalWeakness: 1
+  ElementalWeakness: 0
+  ElementalAffinities:
+  - Element: 1
+    Response: 1
+  - Element: 5
+    Response: 3
   WeaponLock: {fileID: 11400000, guid: 641f17b9645722a468cc37823a0a6573, type: 2}
-  WeaponReelConfig: {fileID: 11400000, guid: b1dbb6eba9e5e48448db1f4ebe8f9905, type: 2}
-  ElementReelConfig: {fileID: 11400000, guid: 5fe032920605211419459b77333523a7, type: 2}
-  ModifierReelConfig: {fileID: 11400000, guid: 3947b6d61d80e2343aa96e340b7d5941, type: 2}
+  WeaponReelConfig: {fileID: 11400000, guid: f261dac00a581f345a01e03a4cb04ee0, type: 2}
+  ElementReelConfig: {fileID: 11400000, guid: e3de5c614e15a414cb69b9b4f4b10846, type: 2}
+  ModifierReelConfig: {fileID: 11400000, guid: 942bc03f44087c34186eccbcd8a19ec7, type: 2}
   Passives:
   - {fileID: 11400000, guid: c93d883da3716f542a1eaaa8200caf34, type: 2}
   Animations:

@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b1c31b09954ed944a845ee60d75d736, type: 3}
   m_Name: Weapon_Pickaxe
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSymbol
-  DisplayName: Pickaxe
-  BaseDamage: 5
+  DisplayName: Bow
+  BaseDamage: 6
+  BaseHitCount: 1
   Icon: {fileID: 21300000, guid: 6a10bbc6989605a43b16120bc5b5a1d5, type: 2}

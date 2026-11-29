@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: Weapon_Sword
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSymbol
   DisplayName: Sword
-  BaseDamage: 5
+  BaseDamage: 8
+  BaseHitCount: 1
   Icon: {fileID: 21300000, guid: 91da3c4dda58922469ed24c86ba9428a, type: 2}

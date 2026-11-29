@@ -1,0 +1,427 @@
+using System;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
+
+namespace CasinoDungeon.ContentFactory
+{
+    [Flags]
+    public enum ContentCategory
+    {
+        Effects = 1, Weapons = 2, Elements = 4, Modifiers = 8, Reels = 16, Characters = 32, Synergies = 64,
+        All = Effects | Weapons | Elements | Modifiers | Reels | Characters | Synergies
+    }
+
+    // Creates missing assets and updates owned ones from the definitions.
+    // Only gameplay fields are written through SerializedObject, so icons, portraits,
+    // animations and any other manually assigned fields are never touched.
+    public class ContentGenerator
+    {
+        readonly ContentDatabase db;
+        readonly ContentRegistry registry;
+        readonly ContentReport report;
+
+        ContentGenerator(ContentDatabase db, ContentRegistry registry, ContentReport report)
+        {
+            this.db = db; this.registry = registry; this.report = report;
+        }
+
+        public static ContentReport Run(ContentDatabase db, ContentRegistry registry, ContentCategory categories)
+        {
+            var report = ContentValidator.Validate(db);
+            if (report.HasErrors) return report; // nothing is written while definitions are invalid
+
+            var gen = new ContentGenerator(db, registry, report);
+            if (categories.HasFlag(ContentCategory.Effects)) gen.Effects();
+            if (categories.HasFlag(ContentCategory.Weapons)) gen.Weapons();
+            if (categories.HasFlag(ContentCategory.Elements)) gen.Elements();
+            if (categories.HasFlag(ContentCategory.Modifiers)) gen.Modifiers();
+            if (categories.HasFlag(ContentCategory.Reels)) gen.Reels();
+            if (categories.HasFlag(ContentCategory.Characters)) gen.Characters();
+            if (categories.HasFlag(ContentCategory.Synergies)) gen.Synergies();
+
+            EditorUtility.SetDirty(registry);
+            AssetDatabase.SaveAssets();
+            return report;
+        }
+
+        // Deletes only assets the factory created itself. Adopted (pre-existing) assets and
+        // anything outside the Generated folder are never deleted.
+        public static int DeleteGenerated(ContentRegistry registry)
+        {
+            int deleted = 0;
+            foreach (var entry in registry.Entries.ToList())
+            {
+                if (entry.adopted) continue;
+                string path = AssetDatabase.GUIDToAssetPath(entry.guid);
+                if (!string.IsNullOrEmpty(path) && path.StartsWith(ContentRegistry.GeneratedRoot + "/") && AssetDatabase.DeleteAsset(path))
+                    deleted++;
+                registry.Unregister(entry.id);
+            }
+            AssetDatabase.SaveAssets();
+            return deleted;
+        }
+
+        // ---------- Asset lifecycle ----------
+
+        // Returns the owned asset, adopting an existing one by name or creating a new one
+        T Ensure<T>(DefBase def, string folder, out bool created) where T : ScriptableObject
+        {
+            created = false;
+            var asset = registry.Resolve<T>(def.id);
+            if (asset != null)
+            {
+                MoveIfMisplaced(def.id, asset, folder);
+                return asset;
+            }
+
+            if (!string.IsNullOrEmpty(def.adoptAssetName))
+            {
+                asset = registry.FindExistingByName<T>(def.adoptAssetName, out string problem);
+                if (problem != null) report.Warn(def.id, problem);
+                if (asset != null)
+                {
+                    registry.Register(def.id, asset, true);
+                    return asset;
+                }
+            }
+
+            string dir = EnsureFolder(folder);
+            asset = ScriptableObject.CreateInstance<T>();
+            asset.name = def.id;
+            AssetDatabase.CreateAsset(asset, AssetDatabase.GenerateUniqueAssetPath($"{dir}/{def.id}.asset"));
+            registry.Register(def.id, asset, false);
+            created = true;
+            return asset;
+        }
+
+        // Generated assets follow their definition into the right folder; adopted assets stay where they are
+        void MoveIfMisplaced(string id, UnityEngine.Object asset, string folder)
+        {
+            var entry = registry.Find(id);
+            if (entry == null || entry.adopted) return;
+
+            string path = AssetDatabase.GetAssetPath(asset);
+            string dir = EnsureFolder(folder);
+            if (Path.GetDirectoryName(path).Replace('\\', '/') == dir) return;
+
+            string error = AssetDatabase.MoveAsset(path, AssetDatabase.GenerateUniqueAssetPath($"{dir}/{Path.GetFileName(path)}"));
+            if (!string.IsNullOrEmpty(error)) report.Warn(id, $"Could not move asset: {error}");
+        }
+
+        static string Safe(string name) => string.Concat(name.Where(char.IsLetterOrDigit));
+
+        string ReelFolder(ReelDef d)
+        {
+            var owner = db.Characters.FirstOrDefault(c => c.id == d.ownerId);
+            return owner == null ? "Reels/Shared" : $"Reels/{Safe(owner.displayName)}";
+        }
+
+        static string EnsureFolder(string folder)
+        {
+            string path = $"{ContentRegistry.GeneratedRoot}/{folder}";
+            string parent = "Assets";
+            foreach (string part in path.Substring("Assets/".Length).Split('/'))
+            {
+                string next = $"{parent}/{part}";
+                if (!AssetDatabase.IsValidFolder(next)) AssetDatabase.CreateFolder(parent, part);
+                parent = next;
+            }
+            return path;
+        }
+
+        void Finish(UnityEngine.Object asset, SerializedObject so, bool created)
+        {
+            bool changed = so.ApplyModifiedPropertiesWithoutUndo();
+            if (created) report.Created++;
+            else if (changed) report.Updated++;
+            else report.Unchanged++;
+            if (created || changed) EditorUtility.SetDirty(asset);
+        }
+
+        // ---------- Property helpers ----------
+
+        SerializedProperty Prop(SerializedObject so, string id, string name)
+        {
+            var p = so.FindProperty(name);
+            if (p == null) report.Error(id, $"Asset type has no serialized field '{name}'.");
+            return p;
+        }
+
+        void Set(SerializedObject so, string id, string name, int v) { var p = Prop(so, id, name); if (p != null) p.intValue = v; }
+        void Set(SerializedObject so, string id, string name, float v) { var p = Prop(so, id, name); if (p != null) p.floatValue = v; }
+        void Set(SerializedObject so, string id, string name, bool v) { var p = Prop(so, id, name); if (p != null) p.boolValue = v; }
+        void Set(SerializedObject so, string id, string name, string v) { var p = Prop(so, id, name); if (p != null) p.stringValue = v ?? ""; }
+
+        void SetEnum(SerializedObject so, string id, string name, string value)
+        {
+            var p = Prop(so, id, name);
+            if (p == null) return;
+            if (string.IsNullOrEmpty(value)) value = "None";
+            int index = Array.IndexOf(p.enumNames, value);
+            if (index < 0) report.Error(id, $"'{value}' is not a valid value for {name}.");
+            else p.enumValueIndex = index;
+        }
+
+        // Empty reference id clears the field, an unresolved id leaves it untouched and reports an error
+        void SetRef<T>(SerializedObject so, string id, string name, string targetId) where T : UnityEngine.Object
+        {
+            var p = Prop(so, id, name);
+            if (p == null) return;
+            if (string.IsNullOrEmpty(targetId)) { p.objectReferenceValue = null; return; }
+            var target = registry.Resolve<T>(targetId);
+            if (target == null) report.Error(id, $"{name}: '{targetId}' has not been generated yet. Generate that category first.");
+            else p.objectReferenceValue = target;
+        }
+
+        // ---------- Categories ----------
+
+        void Effects()
+        {
+            var ensured = db.Effects.Select(d => (def: d, asset: Ensure<EffectDataSO>(d, d.category == "Buff" ? "Effects/Buffs" : "Effects/Debuffs", out bool c), created: c)).ToList();
+            foreach (var (d, asset, created) in ensured)
+            {
+                var so = new SerializedObject(asset);
+                Set(so, d.id, "EffectId", d.id);
+                Set(so, d.id, "DisplayName", d.displayName);
+                SetEnum(so, d.id, "Category", d.category);
+                SetEnum(so, d.id, "Stacking", d.stacking);
+                Set(so, d.id, "MaxStacks", d.maxStacks);
+                Set(so, d.id, "DurationTurns", d.durationTurns);
+                Set(so, d.id, "TicksDamage", d.ticksDamage || d.tickDamageAmount > 0 || d.tickPercentMaxHP > 0f);
+                Set(so, d.id, "TickDamageAmount", d.tickDamageAmount);
+                Set(so, d.id, "TickPercentMaxHP", d.tickPercentMaxHP);
+                Set(so, d.id, "EscalatingTick", d.escalatingTick);
+                Set(so, d.id, "TickEscalationFactor", d.tickEscalationFactor);
+                Set(so, d.id, "HealPerTurn", d.healPerTurn);
+                Set(so, d.id, "PreventsAction", d.preventsAction);
+                Set(so, d.id, "BlocksIncomingDamage", d.blocksIncomingDamage);
+                Set(so, d.id, "OnlyBlocksEnemyAttacks", d.onlyBlocksEnemyAttacks);
+                Set(so, d.id, "OutgoingDamageMultiplier", d.outgoingDamageMultiplier);
+                Set(so, d.id, "IncomingDamageMultiplier", d.incomingDamageMultiplier);
+                Set(so, d.id, "ReflectPercent", d.reflectPercent);
+                Set(so, d.id, "CleansesDebuffsOnApply", d.cleansesDebuffsOnApply);
+                Set(so, d.id, "BlocksDebuffs", d.blocksDebuffs);
+                Set(so, d.id, "ConsumesBlockingEffect", d.consumesBlockingEffect);
+                SetEnum(so, d.id, "BonusDamageElement", d.bonusDamageElement);
+                Set(so, d.id, "BonusDamageMultiplier", d.bonusDamageMultiplier);
+                SetEnum(so, d.id, "ChanceBoostElement", d.chanceBoostElement);
+                Set(so, d.id, "ChanceBoostAmount", d.chanceBoostAmount);
+                Set(so, d.id, "SpreadsBonusDamageToSameEffect", d.spreadsBonusDamageToSameEffect);
+
+                var blocked = d.blockedByEffectIds ?? new string[0];
+                var blockedProp = Prop(so, d.id, "BlockedByEffects");
+                if (blockedProp != null)
+                {
+                    blockedProp.arraySize = blocked.Length;
+                    for (int i = 0; i < blocked.Length; i++)
+                        blockedProp.GetArrayElementAtIndex(i).objectReferenceValue = registry.Resolve<EffectDataSO>(blocked[i]);
+                }
+
+                var rules = d.interactions ?? new EffectInteractionDef[0];
+                var rulesProp = Prop(so, d.id, "Interactions");
+                if (rulesProp != null)
+                {
+                    rulesProp.arraySize = rules.Length;
+                    for (int i = 0; i < rules.Length; i++)
+                    {
+                        var el = rulesProp.GetArrayElementAtIndex(i);
+                        el.FindPropertyRelative("TargetEffect").objectReferenceValue = registry.Resolve<EffectDataSO>(rules[i].targetEffectId);
+                        var type = el.FindPropertyRelative("InteractionType");
+                        type.enumValueIndex = Array.IndexOf(type.enumNames, rules[i].interactionType);
+                    }
+                }
+                Finish(asset, so, created);
+            }
+        }
+
+        void Weapons()
+        {
+            foreach (var d in db.Weapons)
+            {
+                var asset = Ensure<WeaponSymbol>(d, "Weapons", out bool created);
+                var so = new SerializedObject(asset);
+                Set(so, d.id, "DisplayName", d.displayName);
+                Set(so, d.id, "BaseDamage", d.baseDamage);
+                Set(so, d.id, "BaseHitCount", d.baseHitCount);
+                Finish(asset, so, created);
+            }
+        }
+
+        void Elements()
+        {
+            foreach (var d in db.Elements)
+            {
+                var asset = Ensure<ElementSymbol>(d, "Elements", out bool created);
+                var so = new SerializedObject(asset);
+                Set(so, d.id, "DisplayName", d.displayName);
+                SetEnum(so, d.id, "Type", d.elementType);
+                SetRef<EffectDataSO>(so, d.id, "AppliedEffect", d.appliedEffectId);
+                Set(so, d.id, "AppliedEffectChance", d.appliedEffectChance);
+                Set(so, d.id, "AppliesEffectToAttacker", d.appliesEffectToAttacker);
+                SetRef<WeaponSymbol>(so, d.id, "BoostedWeapon", d.boostedWeaponId);
+                Set(so, d.id, "BoostedWeaponDamageMultiplier", d.boostedWeaponDamageMultiplier);
+                Finish(asset, so, created);
+            }
+        }
+
+        void Modifiers()
+        {
+            foreach (var d in db.Modifiers)
+            {
+                var asset = Ensure<ModifierSymbol>(d, "Modifiers", out bool created);
+                var so = new SerializedObject(asset);
+                Set(so, d.id, "DisplayName", d.displayName);
+                Set(so, d.id, "DamageMultiplier", d.damageMultiplier);
+                Set(so, d.id, "IsCrit", d.isCrit);
+                Set(so, d.id, "CritMultiplier", d.critMultiplier);
+                Set(so, d.id, "OverrideDamage", d.overrideDamage);
+                Set(so, d.id, "HitCountOverride", d.hitCountOverride);
+                Set(so, d.id, "HitDamageMultiplier", d.hitDamageMultiplier);
+                Set(so, d.id, "Misses", d.misses);
+                Set(so, d.id, "OneShot", d.oneShot);
+                Set(so, d.id, "LifestealPercent", d.lifestealPercent);
+                Set(so, d.id, "Spreads", d.spreads);
+                Set(so, d.id, "SpreadDamagePercent", d.spreadDamagePercent);
+                Set(so, d.id, "SelfDamagePercent", d.selfDamagePercent);
+                SetRef<EffectDataSO>(so, d.id, "SelfAppliedEffect", d.selfAppliedEffectId);
+                Finish(asset, so, created);
+            }
+        }
+
+        void Reels()
+        {
+            foreach (var d in db.Reels)
+            {
+                if (d.isTemplate) { report.Skipped++; continue; }
+
+                UnityEngine.Object asset;
+                bool created;
+                string folder = ReelFolder(d);
+                switch (d.reelType)
+                {
+                    case "Weapon": asset = Ensure<WeaponReelConfig>(d, folder, out created); break;
+                    case "Element": asset = Ensure<ElementReelConfig>(d, folder, out created); break;
+                    default: asset = Ensure<ModifierReelConfig>(d, folder, out created); break;
+                }
+
+                var so = new SerializedObject(asset);
+                var entries = Prop(so, d.id, "Entries");
+                if (entries != null)
+                {
+                    var effective = db.EffectiveEntries(d);
+                    entries.arraySize = effective.Count;
+                    for (int i = 0; i < effective.Count; i++)
+                    {
+                        var el = entries.GetArrayElementAtIndex(i);
+                        var symbol = d.reelType == "Weapon" ? (UnityEngine.Object)registry.Resolve<WeaponSymbol>(effective[i].symbolId)
+                                   : d.reelType == "Element" ? registry.Resolve<ElementSymbol>(effective[i].symbolId)
+                                   : registry.Resolve<ModifierSymbol>(effective[i].symbolId);
+                        if (symbol == null) report.Error(d.id, $"Symbol '{effective[i].symbolId}' has not been generated yet. Generate that category first.");
+                        el.FindPropertyRelative("Symbol").objectReferenceValue = symbol;
+                        el.FindPropertyRelative("Weight").floatValue = effective[i].weight;
+                    }
+                }
+                Finish(asset, so, created);
+            }
+        }
+
+        void Characters()
+        {
+            foreach (var d in db.Characters)
+            {
+                var asset = Ensure<Character>(d, "Characters", out bool created);
+                var so = new SerializedObject(asset);
+                Set(so, d.id, "CharacterName", d.displayName);
+                if (!string.IsNullOrEmpty(d.description)) Set(so, d.id, "Description", d.description);
+                Set(so, d.id, "MaxHP", d.maxHP);
+                Set(so, d.id, "DamageMultiplier", d.damageMultiplier);
+                SetRef<WeaponSymbol>(so, d.id, "WeaponLock", d.weaponLockId);
+                SetRef<WeaponReelConfig>(so, d.id, "WeaponReelConfig", d.weaponReelId);
+                SetRef<ElementReelConfig>(so, d.id, "ElementReelConfig", d.elementReelId);
+                SetRef<ModifierReelConfig>(so, d.id, "ModifierReelConfig", d.modifierReelId);
+
+                var role = FindRole(d.role);
+                if (role == null) report.Error(d.id, $"No CharacterRoleSO asset found for role '{d.role}'.");
+                else Prop(so, d.id, "Role").objectReferenceValue = role;
+
+                WriteAffinities(so, d);
+                if (d.passiveAssetNames != null && d.passiveAssetNames.Length > 0)
+                    report.Warn(d.id, "passiveAssetNames is not applied yet; passives are left as they are.");
+                Finish(asset, so, created);
+            }
+        }
+
+        // The GDD chart only has x0 / x0.5 / x1 / x2. They map onto the existing
+        // Immune / Resistant / Normal / Weak responses
+        void WriteAffinities(SerializedObject so, CharacterDef d)
+        {
+            var entries = (d.damageReceived ?? new AffinityDef[0]).Where(a => a.multiplier != 1f).ToArray();
+            var prop = Prop(so, d.id, "ElementalAffinities");
+            if (prop == null) return;
+
+            prop.arraySize = entries.Length;
+            for (int i = 0; i < entries.Length; i++)
+            {
+                var el = prop.GetArrayElementAtIndex(i);
+                SetEnumRelative(el.FindPropertyRelative("Element"), entries[i].element);
+                string response = entries[i].multiplier >= 2f ? "Weak" : entries[i].multiplier > 0f ? "Resistant" : "Immune";
+                SetEnumRelative(el.FindPropertyRelative("Response"), response);
+            }
+            // Legacy single weakness would otherwise be applied when the array is empty
+            SetEnum(so, d.id, "ElementalWeakness", "None");
+        }
+
+        static void SetEnumRelative(SerializedProperty p, string name) => p.enumValueIndex = Array.IndexOf(p.enumNames, name);
+
+        static CharacterRoleSO FindRole(string role)
+        {
+            var wanted = role == "DPS" ? CharacterRole.DamageDealer : (CharacterRole)Enum.Parse(typeof(CharacterRole), role);
+            return AssetDatabase.FindAssets("t:CharacterRoleSO")
+                .Select(g => AssetDatabase.LoadAssetAtPath<CharacterRoleSO>(AssetDatabase.GUIDToAssetPath(g)))
+                .FirstOrDefault(r => r != null && r.Role == wanted);
+        }
+
+        void Synergies()
+        {
+            foreach (var d in db.Synergies)
+            {
+                var fx = d.effects ?? new SynergyEffectDef[0];
+                var effectAssets = new SynergyEffect[fx.Length];
+                for (int i = 0; i < fx.Length; i++)
+                {
+                    // Each synergy effect is its own asset, owned under the id "<synergy id>#<index>"
+                    var fxDef = new DefBase { id = $"{d.id}#{i}", displayName = d.displayName };
+                    var fxAsset = Ensure<SynergyEffect>(fxDef, "Synergies/Effects", out bool fxCreated);
+                    var fxSo = new SerializedObject(fxAsset);
+                    Set(fxSo, fxDef.id, "Description", d.displayName);
+                    SetEnum(fxSo, fxDef.id, "Type", fx[i].type);
+                    Set(fxSo, fxDef.id, "FlatDamageBonus", fx[i].flatDamageBonus);
+                    Set(fxSo, fxDef.id, "PercentDamageBonus", fx[i].percentDamageBonus);
+                    Set(fxSo, fxDef.id, "AdditionalHits", fx[i].additionalHits);
+                    SetRef<EffectDataSO>(fxSo, fxDef.id, "EffectData", fx[i].effectId);
+                    Set(fxSo, fxDef.id, "DurationOverride", fx[i].durationOverride);
+                    Set(fxSo, fxDef.id, "HealAmount", fx[i].healAmount);
+                    Set(fxSo, fxDef.id, "AffectsAllEnemies", fx[i].affectsAllEnemies);
+                    Finish(fxAsset, fxSo, fxCreated);
+                    effectAssets[i] = fxAsset;
+                }
+
+                var asset = Ensure<WeaponSynergy>(d, "Synergies", out bool created);
+                var so = new SerializedObject(asset);
+                Set(so, d.id, "SynergyName", d.displayName);
+                SetRef<WeaponSymbol>(so, d.id, "RequiredWeapon", d.weaponId);
+                SetRef<ElementSymbol>(so, d.id, "RequiredElement", d.elementId);
+                SetRef<ModifierSymbol>(so, d.id, "RequiredModifier", d.modifierId);
+                var list = Prop(so, d.id, "Effects");
+                if (list != null)
+                {
+                    list.arraySize = effectAssets.Length;
+                    for (int i = 0; i < effectAssets.Length; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = effectAssets[i];
+                }
+                Finish(asset, so, created);
+            }
+        }
+    }
+}

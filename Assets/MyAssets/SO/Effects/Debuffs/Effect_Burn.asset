@@ -9,14 +9,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: 1812578ff193c5844b899d0d44ef8f8c, type: 3}
   m_Name: Effect_Burn
   m_EditorClassIdentifier: Assembly-CSharp::EffectDataSO
-  EffectId: 1
+  EffectId: effect_burn
   DisplayName: Burn
   Icon: {fileID: 21300000, guid: dab35d46331bf9b43ae13af624f00fcc, type: 2}
   Category: 1
   Stacking: 0
+  MaxStacks: 0
   DurationTurns: 1
   TicksDamage: 1
   TickDamageAmount: 5
@@ -27,7 +28,7 @@ MonoBehaviour:
   BlocksDebuffs: 0
   BlockedByEffects:
   - {fileID: 11400000, guid: 8c163040d2fa77f4eb201eaf91d7a546, type: 2}
-  ConsumesBlockingEffect: 1
+  ConsumesBlockingEffect: 0
   BonusDamageElement: 0
   BonusDamageMultiplier: 1
   ChanceBoostElement: 0
@@ -36,10 +37,8 @@ MonoBehaviour:
   HealPerTurn: 0
   PreventsAction: 0
   BlocksIncomingDamage: 0
-  OnlyBlocksEnemyAttacks: 0
+  OnlyBlocksEnemyAttacks: 1
   OutgoingDamageMultiplier: 1
   IncomingDamageMultiplier: 1
   ReflectPercent: 0
-  Interactions:
-  - TargetEffect: {fileID: 11400000, guid: bb8d4705cd52d8149a8e1b2d6c18f7fa, type: 2}
-    InteractionType: 0
+  Interactions: []

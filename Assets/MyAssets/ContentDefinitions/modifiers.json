@@ -1,0 +1,13 @@
+{
+  "modifiers": [
+    { "id": "modifier_crit", "displayName": "Critical", "adoptAssetName": "Modifier_Crit", "isCrit": true, "critMultiplier": 1.5 },
+    { "id": "modifier_double", "displayName": "Double Damage", "adoptAssetName": "Modifier_Double", "damageMultiplier": 2 },
+    { "id": "modifier_ohko", "displayName": "One Shot", "adoptAssetName": "Modifier_OHKO", "oneShot": true },
+    { "id": "modifier_confusion", "displayName": "Confusion", "adoptAssetName": "Modifier_Confusion", "selfDamagePercent": 0.5 },
+    { "id": "modifier_heal", "displayName": "Heal", "adoptAssetName": "Modifier_Heal", "damageMultiplier": 0 },
+    { "id": "modifier_rapid", "displayName": "Rapid", "adoptAssetName": "Modifier_Rapid", "hitCountOverride": 3, "hitDamageMultiplier": 0.5 },
+    { "id": "modifier_miss", "displayName": "Miss", "adoptAssetName": "Modifier_Miss", "misses": true },
+    { "id": "modifier_lifesteal", "displayName": "Lifesteal", "adoptAssetName": "Modifier_LifeSteal", "lifestealPercent": 0.5 },
+    { "id": "modifier_spread", "displayName": "Spread", "adoptAssetName": "Modifier_Spread", "spreads": true, "spreadDamagePercent": 0.5 }
+  ]
+}

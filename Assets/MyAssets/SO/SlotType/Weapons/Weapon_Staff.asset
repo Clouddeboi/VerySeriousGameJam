@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: Weapon_Staff
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSymbol
   DisplayName: Staff
-  BaseDamage: 7
+  BaseDamage: 3
+  BaseHitCount: 1
   Icon: {fileID: 21300000, guid: 718db84e04e9b754fb3110206a820698, type: 2}

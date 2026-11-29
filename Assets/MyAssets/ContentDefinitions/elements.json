@@ -1,0 +1,12 @@
+{
+  "elements": [
+    { "id": "element_fire", "displayName": "Fire", "adoptAssetName": "Element_Fire", "elementType": "Fire", "appliedEffectId": "effect_burn", "appliedEffectChance": 1 },
+    { "id": "element_water", "displayName": "Water", "adoptAssetName": "Element_Water", "elementType": "Water", "appliedEffectId": "effect_wet", "appliedEffectChance": 1 },
+    { "id": "element_lightning", "displayName": "Lightning", "adoptAssetName": "Element_Lightning", "elementType": "Lightning", "appliedEffectId": "effect_stun", "appliedEffectChance": 0.2 },
+    { "id": "element_ice", "displayName": "Ice", "adoptAssetName": "Element_Ice", "elementType": "Ice", "appliedEffectId": "effect_freeze", "appliedEffectChance": 0.2 },
+    { "id": "element_poison", "displayName": "Poison", "adoptAssetName": "Element_Poison", "elementType": "Poison", "appliedEffectId": "effect_poison", "appliedEffectChance": 1 },
+    { "id": "element_holy", "displayName": "Holy", "adoptAssetName": "Element_Holy", "elementType": "Holy", "appliedEffectId": "effect_regen", "appliedEffectChance": 1, "appliesEffectToAttacker": true },
+    { "id": "element_paranormal", "displayName": "Paranormal", "adoptAssetName": "Element_Paranormal", "elementType": "Paranormal", "appliedEffectId": "effect_fear", "appliedEffectChance": 1 },
+    { "id": "element_magic", "displayName": "Magic", "adoptAssetName": "Element_Magic", "elementType": "Magic", "appliedEffectId": "", "boostedWeaponId": "weapon_staff", "boostedWeaponDamageMultiplier": 1.5 }
+  ]
+}

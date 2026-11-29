@@ -15,5 +15,8 @@ MonoBehaviour:
   DisplayName: Holy
   Type: 6
   Icon: {fileID: 21300000, guid: 135b17ce49e1bd84eb6aa0ffb09393fa, type: 2}
-  AppliedEffect: {fileID: 0}
+  AppliedEffect: {fileID: 11400000, guid: af2da377f28da0e4e837aab753cde888, type: 2}
+  AppliesEffectToAttacker: 1
+  BoostedWeapon: {fileID: 0}
+  BoostedWeaponDamageMultiplier: 1
   AppliedEffectChance: 1
