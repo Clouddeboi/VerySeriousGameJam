@@ -32,6 +32,10 @@ public class AttackExecutionSystem : MonoBehaviour
             yield return null;
         }
 
+        // Read before damage lands; Wet+Lightning spreads to every other target with the same effect
+        var spreadingEffect = attack.Misses || attack.Element == null ? null
+            : BuffDebuff.GetSpreadingEffect(target, attack.Element.Type);
+
         for (int i = 0; i < (attack.Misses ? 0 : attack.HitCount); i++)
         {
             int hpBefore = target.CurrentHP;
@@ -45,6 +49,8 @@ public class AttackExecutionSystem : MonoBehaviour
 
             if (attack.Spreads)
                 SpreadToOthers(attack, target, allEnemies);
+            else if (spreadingEffect != null)
+                SpreadToOthers(attack, target, allEnemies, spreadingEffect, 1f);
 
             if (attack.LifestealPercent > 0f && dealt > 0)
                 attack.Source?.Heal(Mathf.Max(1, Mathf.RoundToInt(dealt * attack.LifestealPercent)));
@@ -61,10 +67,9 @@ public class AttackExecutionSystem : MonoBehaviour
                 yield return null;
         }
 
-        if (!attack.Misses && !target.IsDead && attack.Element?.AppliedEffect != null)
-            BuffDebuff.ApplyEffect(target, attack.Element.AppliedEffect);
+        ApplyElementEffect(attack, target);
 
-        SynergyResolver.ApplyPostHitEffects(synergies, attack.Source, target, allEnemies);
+        SynergyResolver.ApplyPostHitEffects(synergies, attack.Source, target, allEnemies, attack.Misses);
 
         // Self effects go to the attacking party member
         var attacker = attack.Source;
@@ -72,6 +77,21 @@ public class AttackExecutionSystem : MonoBehaviour
             BuffDebuff.ApplyEffect(attacker, attack.SelfAppliedEffect);
 
         onComplete?.Invoke();
+    }
+
+    private void ApplyElementEffect(Attack attack, Health target)
+    {
+        var element = attack.Element;
+        if (attack.Misses || element == null || element.AppliedEffect == null) return;
+
+        Health recipient = element.AppliesEffectToAttacker ? attack.Source : target;
+        if (recipient == null || recipient.IsDead) return;
+
+        // Boosts (Wet + Ice) are read from the target, never the attacker
+        float chance = element.AppliedEffectChance + BuffDebuff.GetChanceBoost(target, element.Type);
+        if (chance < 1f && UnityEngine.Random.value > chance) return;
+
+        BuffDebuff.ApplyEffect(recipient, element.AppliedEffect);
     }
 
     private void ResolveOneShot(Health target, EnemyData targetData)
@@ -86,17 +106,21 @@ public class AttackExecutionSystem : MonoBehaviour
         target.ApplyDamage(target.CurrentHP);
     }
 
-    // Other enemies take a reduced share of the hit; element affinities still apply
-    private void SpreadToOthers(Attack attack, Health primary, List<EnemyAI> allEnemies)
+    // Other enemies take a reduced share of the hit; element affinities still apply.
+    // With requiredEffect, only enemies that have it are hit (Wet + Lightning).
+    private void SpreadToOthers(Attack attack, Health primary, List<EnemyAI> allEnemies,
+        EffectDataSO requiredEffect = null, float? percentOverride = null)
     {
         if (allEnemies == null) return;
-        int spreadDamage = Mathf.RoundToInt(attack.BaseDamage * attack.SpreadDamagePercent);
+        int spreadDamage = Mathf.RoundToInt(
+            attack.BaseDamage * (percentOverride ?? attack.SpreadDamagePercent));
         if (spreadDamage <= 0) return;
 
         ElementType element = attack.Element != null ? attack.Element.Type : ElementType.None;
         foreach (var enemy in allEnemies)
         {
             if (enemy == null || enemy.Health == primary || enemy.Health.IsDead) continue;
+            if (requiredEffect != null && !BuffDebuff.HasEffect(enemy.Health, requiredEffect)) continue;
             DamageSystem.ResolveDamage(attack.Source, enemy.Health, spreadDamage,
                 isEnemyAttack: false, element, enemy.Data);
         }

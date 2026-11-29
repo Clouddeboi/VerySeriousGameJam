@@ -16,6 +16,8 @@ public class EffectDataSO : ScriptableObject
     public Sprite Icon;
     public EffectCategory Category;
     public StackBehavior Stacking = StackBehavior.StackDuration;
+    [Tooltip("Cap for StackCount stacking (0 = unlimited)")]
+    public int MaxStacks = 0;
 
     [Header("Duration (0 = instant/interaction-only, never persists)")]
     public int DurationTurns = 1;

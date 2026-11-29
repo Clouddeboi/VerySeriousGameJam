@@ -37,6 +37,11 @@ public static class AttackBuilder
             selfAppliedEffect = mod.SelfAppliedEffect;
         }
 
+        if (result.Element != null && result.Weapon != null
+            && result.Element.BoostedWeapon == result.Weapon
+            && result.Element.BoostedWeaponDamageMultiplier != 1f)
+            baseDamage = Mathf.RoundToInt(baseDamage * result.Element.BoostedWeaponDamageMultiplier);
+
         if (character != null && character.DamageMultiplier != 1f)
             baseDamage = Mathf.RoundToInt(baseDamage * character.DamageMultiplier);
 
