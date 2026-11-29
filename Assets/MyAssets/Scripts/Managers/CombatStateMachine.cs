@@ -122,8 +122,9 @@ public class CombatStateMachine : MonoBehaviour
                 TextSpawner.SpawnSlotResultText(combo, SlotUI.SlotResultTextSpawnPoint.position);
             }
 
-            foreach (var debuff in passiveBonuses.DebuffsToApplyToTarget)
-                BuffDebuff.ApplyEffect(CurrentTarget.Health, debuff);
+            if (!attack.Misses)
+                foreach (var debuff in passiveBonuses.DebuffsToApplyToTarget)
+                    BuffDebuff.ApplyEffect(CurrentTarget.Health, debuff);
 
             foreach (var buff in passiveBonuses.BuffsToApplyToSelf)
                 BuffDebuff.ApplyEffect(CurrentPartyMember.Health, buff);

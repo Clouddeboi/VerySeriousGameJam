@@ -37,8 +37,19 @@ public static class AttackBuilder
             selfAppliedEffect = mod.SelfAppliedEffect;
         }
 
+        if (result.Element != null && result.Weapon != null
+            && result.Element.BoostedWeapon == result.Weapon
+            && result.Element.BoostedWeaponDamageMultiplier != 1f)
+            baseDamage = Mathf.RoundToInt(baseDamage * result.Element.BoostedWeaponDamageMultiplier);
+
         if (character != null && character.DamageMultiplier != 1f)
             baseDamage = Mathf.RoundToInt(baseDamage * character.DamageMultiplier);
+
+        if (character != null)
+        {
+            float bonus = RunState.Current.GetCharacter(character).DamageBonusPercent;
+            if (bonus != 0f) baseDamage = Mathf.RoundToInt(baseDamage * (1f + bonus));
+        }
 
         baseDamage += synergies.BonusFlatDamage;
         baseDamage = Mathf.RoundToInt(baseDamage * (1f + synergies.BonusPercentDamage));
@@ -62,7 +73,12 @@ public static class AttackBuilder
             IsCrit = isCrit,
             Source = null,
             SelfDamageAmount = selfDamage,
-            SelfAppliedEffect = selfAppliedEffect
+            SelfAppliedEffect = selfAppliedEffect,
+            Misses = result.Modifier != null && result.Modifier.Misses,
+            OneShot = result.Modifier != null && result.Modifier.OneShot,
+            LifestealPercent = result.Modifier != null ? result.Modifier.LifestealPercent : 0f,
+            Spreads = result.Modifier != null && result.Modifier.Spreads,
+            SpreadDamagePercent = result.Modifier != null ? result.Modifier.SpreadDamagePercent : 0f
         };
     }
 }

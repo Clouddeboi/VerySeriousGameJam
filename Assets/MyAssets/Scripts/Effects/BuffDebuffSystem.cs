@@ -25,6 +25,10 @@ public class BuffDebuffSystem : MonoBehaviour
 
         PruneDestroyedTargets();
 
+        if (IsApplicationBlocked(target, data)) return;
+
+        if (data.CleansesDebuffsOnApply) CleanseDebuffs(target);
+
         if (data.Interactions != null)
         {
             foreach (var rule in data.Interactions)
@@ -50,6 +54,8 @@ public class BuffDebuffSystem : MonoBehaviour
                     break;
                 case StackBehavior.StackCount:
                     existing.StackCount++;
+                    if (data.MaxStacks > 0)
+                        existing.StackCount = Mathf.Min(existing.StackCount, data.MaxStacks);
                     existing.RemainingTurns = Mathf.Max(existing.RemainingTurns, duration);
                     break;
                 case StackBehavior.RefreshDuration:
@@ -74,6 +80,45 @@ public class BuffDebuffSystem : MonoBehaviour
         OnEffectsChanged?.Invoke(target);
     }
 
+    // Debuff immunity and "blocked by" rules (e.g. Wet prevents Burn)
+    private bool IsApplicationBlocked(Health target, EffectDataSO data)
+    {
+        if (!activeEffects.TryGetValue(target, out var list)) return false;
+
+        if (data.Category == EffectCategory.Debuff && list.Exists(e => e.Data.BlocksDebuffs))
+        {
+            OnInteraction?.Invoke(target, "Immune!");
+            return true;
+        }
+
+        if (data.BlockedByEffects == null) return false;
+        foreach (var blocker in data.BlockedByEffects)
+        {
+            if (blocker == null) continue;
+            var match = list.Find(e => e.Data.EffectId == blocker.EffectId);
+            if (match == null) continue;
+
+            if (data.ConsumesBlockingEffect)
+            {
+                list.Remove(match);
+                OnInteraction?.Invoke(target, $"{blocker.DisplayName} removed!");
+                OnEffectsChanged?.Invoke(target);
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public void CleanseDebuffs(Health target)
+    {
+        if (target == null || !activeEffects.TryGetValue(target, out var list)) return;
+        if (list.RemoveAll(e => e.Data.Category == EffectCategory.Debuff) > 0)
+        {
+            Debug.Log($"[BuffDebuff] Cleansed debuffs from {target.EntityName}");
+            OnEffectsChanged?.Invoke(target);
+        }
+    }
+
     public void RemoveEffect(Health target, EffectDataSO data)
     {
         if (data == null || !activeEffects.ContainsKey(target)) return;
@@ -94,11 +139,21 @@ public class BuffDebuffSystem : MonoBehaviour
         {
             var effect = list[i];
 
-            if (effect.Data.TicksDamage && effect.Data.TickDamageAmount > 0)
+            if (effect.Data.TicksDamage)
             {
-                target.ApplyDamage(effect.Data.TickDamageAmount * effect.StackCount);
-                OnEffectTick?.Invoke(target, effect);
+                int damage = effect.Data.TickDamageAmount
+                    + Mathf.RoundToInt(target.MaxHP * effect.Data.TickPercentMaxHP);
+                if (effect.Data.EscalatingTick)
+                    damage = Mathf.RoundToInt(damage *
+                        Mathf.Pow(effect.Data.TickEscalationFactor, effect.TurnsActive));
+                damage *= effect.StackCount;
+                if (damage > 0)
+                {
+                    target.ApplyDamage(damage);
+                    OnEffectTick?.Invoke(target, effect);
+                }
             }
+            effect.TurnsActive++;
 
             if (effect.Data.HealPerTurn > 0)
             {
@@ -178,6 +233,36 @@ public class BuffDebuffSystem : MonoBehaviour
         foreach (var e in activeEffects[target])
             mult *= e.Data.IncomingDamageMultiplier;
         return mult;
+    }
+
+    // Wet + Lightning style bonuses: multiplier for damage of this element on the target
+    public float GetElementDamageMultiplier(Health target, ElementType element)
+    {
+        if (element == ElementType.None || target == null || !activeEffects.ContainsKey(target)) return 1f;
+        float mult = 1f;
+        foreach (var e in activeEffects[target])
+            if (e.Data.BonusDamageElement == element) mult *= e.Data.BonusDamageMultiplier;
+        return mult;
+    }
+
+    // Wet + Ice style bonuses: extra chance for this element's effect to land
+    public float GetChanceBoost(Health target, ElementType element)
+    {
+        if (element == ElementType.None || target == null || !activeEffects.ContainsKey(target)) return 0f;
+        float boost = 0f;
+        foreach (var e in activeEffects[target])
+            if (e.Data.ChanceBoostElement == element) boost += e.Data.ChanceBoostAmount;
+        return boost;
+    }
+
+    // True if the target has an effect that spreads this element's damage to others with the same effect
+    public EffectDataSO GetSpreadingEffect(Health target, ElementType element)
+    {
+        if (element == ElementType.None || target == null || !activeEffects.ContainsKey(target)) return null;
+        foreach (var e in activeEffects[target])
+            if (e.Data.SpreadsBonusDamageToSameEffect && e.Data.BonusDamageElement == element)
+                return e.Data;
+        return null;
     }
 
     public float GetReflectPercent(Health target)

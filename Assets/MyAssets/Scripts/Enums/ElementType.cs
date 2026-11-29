@@ -4,5 +4,9 @@ public enum ElementType
     Fire, 
     Ice, 
     Lightning,
-    Water 
+    Water,
+    Poison,
+    Holy,
+    Paranormal,
+    Magic
 }

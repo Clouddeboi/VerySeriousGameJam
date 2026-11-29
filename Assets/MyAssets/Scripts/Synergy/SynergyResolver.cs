@@ -52,11 +52,12 @@ public class SynergyResolver : MonoBehaviour
     }
 
     public void ApplyPostHitEffects(ResolvedSynergies resolved, Health attacker,
-        Health primaryTarget, List<EnemyAI> allEnemies)
+        Health primaryTarget, List<EnemyAI> allEnemies, bool missed = false)
     {
         foreach (var effect in resolved.PostHitEffects)
         {
-            var targets = ResolveTargets(effect, primaryTarget, allEnemies);
+            // A missed attack applies nothing to targets; self effects still happen
+            var targets = missed ? new List<Health>() : ResolveTargets(effect, primaryTarget, allEnemies);
 
             foreach (var t in targets)
             {

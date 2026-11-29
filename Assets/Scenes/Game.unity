@@ -204,6 +204,9 @@ MonoBehaviour:
   - {fileID: 21300000, guid: ebdfc1b900cbb8b41bb855413cb86f1e, type: 2}
   - {fileID: 21300000, guid: 66c7e49df5d80f0469189f47bfe3508a, type: 2}
   - {fileID: 21300000, guid: dbf78d05739709e4d893473b149e61be, type: 2}
+  - {fileID: 21300000, guid: 6a8539a102a5d05409e9195e33ad70e5, type: 2}
+  - {fileID: 21300000, guid: 87d78228f4dc7db47b0619ee8ed5affd, type: 2}
+  - {fileID: 21300000, guid: 3c35c45adb08c0644af3c667f4a50c86, type: 2}
   SpinDuration: 0.6
   SpinFrameRate: 0.05
   ImpactScaleMultiplier: 1.4
@@ -8837,6 +8840,9 @@ MonoBehaviour:
   - {fileID: 21300000, guid: b6b5052d2f90f6b41a70a554623974a7, type: 2}
   - {fileID: 21300000, guid: bb9d7eb4237da0c4498bacfdadba826f, type: 2}
   - {fileID: 21300000, guid: dab35d46331bf9b43ae13af624f00fcc, type: 2}
+  - {fileID: 21300000, guid: 4577b00f8c2e25f4380ebaffb28334a7, type: 2}
+  - {fileID: 21300000, guid: b4314aa1079656c4f8f6b37c39bc58e8, type: 2}
+  - {fileID: 21300000, guid: 135b17ce49e1bd84eb6aa0ffb09393fa, type: 2}
   SpinDuration: 0.6
   SpinFrameRate: 0.05
   ImpactScaleMultiplier: 1.4

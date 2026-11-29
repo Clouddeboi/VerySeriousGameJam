@@ -20,12 +20,13 @@ MonoBehaviour:
   DamageMultiplier: 0.85
   HealMultiplier: 1.25
   ElementalWeakness: 3
+  ElementalAffinities: []
   WeaponLock: {fileID: 11400000, guid: ccad273c267e6d8418282c066b439463, type: 2}
   WeaponReelConfig: {fileID: 11400000, guid: e341905cb0e20f04dac5741a8a4e6e08, type: 2}
   ElementReelConfig: {fileID: 11400000, guid: 3776e01b18501514c94cf66457faba57, type: 2}
   ModifierReelConfig: {fileID: 11400000, guid: 5ff092e8b77f4ad4b815a35feda843b0, type: 2}
   Passives:
-  - {fileID: 0}
+  - {fileID: 11400000, guid: 350bcdd315d95c64f8ef580b42269733, type: 2}
   Animations:
     Idle: {fileID: 0}
     Attack: {fileID: 0}

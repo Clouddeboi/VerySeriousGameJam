@@ -20,9 +20,24 @@ MonoBehaviour:
   DurationTurns: 1
   TicksDamage: 0
   TickDamageAmount: 0
+  TickPercentMaxHP: 0
+  EscalatingTick: 0
+  TickEscalationFactor: 2
+  CleansesDebuffsOnApply: 0
+  BlocksDebuffs: 0
+  BlockedByEffects:
+  - {fileID: 11400000, guid: 45d09d1424f9b424b92b8ff5c2a9aa0c, type: 2}
+  ConsumesBlockingEffect: 0
+  BonusDamageElement: 0
+  BonusDamageMultiplier: 1
+  ChanceBoostElement: 0
+  ChanceBoostAmount: 0
+  SpreadsBonusDamageToSameEffect: 0
   HealPerTurn: 0
   PreventsAction: 1
   BlocksIncomingDamage: 0
   OnlyBlocksEnemyAttacks: 0
   OutgoingDamageMultiplier: 1
+  IncomingDamageMultiplier: 1
+  ReflectPercent: 0
   Interactions: []

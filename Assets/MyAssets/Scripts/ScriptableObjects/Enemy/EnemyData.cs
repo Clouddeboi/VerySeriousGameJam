@@ -24,6 +24,9 @@ public class EnemyData : ScriptableObject
     [Header("Attack Element (None = non-elemental)")]
     public ElementType AttackElement = ElementType.None;
 
+    [Header("One-Shot (OH-KO) Immunity")]
+    public bool ImmuneToOneShot = false;
+
     [Header("Action Wheel Weights")]
     public float AttackWeight = 70f;
     public float MissWeight = 10f;

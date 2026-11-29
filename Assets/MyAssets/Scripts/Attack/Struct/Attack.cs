@@ -8,6 +8,11 @@ public struct Attack
     public Health Source;
     public int SelfDamageAmount;
     public EffectDataSO SelfAppliedEffect;
+    public bool Misses;
+    public bool OneShot;
+    public float LifestealPercent;
+    public bool Spreads;
+    public float SpreadDamagePercent;
 
     public override string ToString() =>
         $"Attack(dmg={BaseDamage}, hits={HitCount}, element={Element?.DisplayName ?? "None"}, crit={IsCrit})";

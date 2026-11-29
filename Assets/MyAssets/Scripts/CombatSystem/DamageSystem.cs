@@ -28,6 +28,7 @@ public class DamageSystem : MonoBehaviour
 
         // Defense Up and similar effects on the target
         damage = Mathf.RoundToInt(damage * BuffDebuff.GetIncomingDamageMultiplier(target));
+        damage = Mathf.RoundToInt(damage * BuffDebuff.GetElementDamageMultiplier(target, element));
 
         // Reflection is independent of blocking: it uses the damage that would have landed
         float reflect = BuffDebuff.GetReflectPercent(target);
