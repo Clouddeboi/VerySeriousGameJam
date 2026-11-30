@@ -20,6 +20,10 @@ public class MapRunner : MonoBehaviour
     public void StartRun()
     {
         RunState.StartNew();
+
+        // The selected character is the only starting member; without one (e.g. testing the Game scene directly) the inspector party is used
+        if (RunSetup.SelectedCharacter != null)
+            Party.StartingCharacters = new[] { RunSetup.SelectedCharacter };
         Party.InitializeParty();
 
         layers = Generator.GenerateMap(out _, out bossNode);

@@ -41,7 +41,7 @@ public class GameOverUI : MonoBehaviour
 
     private void HandleRestartClicked()
     {
-        UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+        SceneManager.LoadScene("CharacterSelect");
     }
 
     private void HandleMainMenuClicked()

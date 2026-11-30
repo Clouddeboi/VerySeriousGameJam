@@ -5,7 +5,7 @@ public class LevelButton : MonoBehaviour
 {
     public void LoadLevel()
     {
-        SceneManager.LoadScene("Game");
+        SceneManager.LoadScene("CharacterSelect");
     }
 
     public void QuitGame()
