@@ -10,10 +10,7 @@ public class CharacterSelectUI : MonoBehaviour
     public string GameSceneName = "Game";
     public string MainMenuSceneName = "MainMenu";
 
-    private static readonly Color Background = new Color(0.08f, 0.07f, 0.12f, 1f);
-    private static readonly Color CardUnlocked = new Color(0.25f, 0.3f, 0.45f, 1f);
-    private static readonly Color CardSelected = new Color(0.85f, 0.65f, 0.15f, 1f);
-    private static readonly Color CardLocked = new Color(0.15f, 0.15f, 0.17f, 1f);
+    private UITheme theme;
 
     private class Card
     {
@@ -31,12 +28,13 @@ public class CharacterSelectUI : MonoBehaviour
 
     private void Start()
     {
+        theme = UITheme.Instance;
         if (Camera.main == null)
         {
             var cam = new GameObject("Main Camera", typeof(Camera)).GetComponent<Camera>();
             cam.tag = "MainCamera";
             cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = Background;
+            cam.backgroundColor = theme.ScreenBackgroundColor;
         }
 
         RuntimeUI.EnsureEventSystem();
@@ -53,10 +51,11 @@ public class CharacterSelectUI : MonoBehaviour
         var canvas = RuntimeUI.CreateCanvas("CharacterSelectCanvas", 0);
         canvas.transform.SetParent(transform, false);
 
-        var root = RuntimeUI.CreatePanel(canvas.transform, "Background", Background);
+        var root = RuntimeUI.CreatePanel(canvas.transform, "Background",
+            theme.ScreenBackground != null ? Color.white : theme.ScreenBackgroundColor, theme.ScreenBackground);
         RuntimeUI.Stretch(root);
 
-        var title = RuntimeUI.CreateText(root, "Choose Your Hero", 64f, TextAlignmentOptions.Center, Color.white);
+        var title = RuntimeUI.CreateText(root, "Choose Your Hero", 64f, TextAlignmentOptions.Center);
         RuntimeUI.Anchor(title.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -30f), new Vector2(1200f, 90f));
 
         var grid = RuntimeUI.CreatePanel(root, "CharacterGrid", Color.clear);
@@ -73,19 +72,20 @@ public class CharacterSelectUI : MonoBehaviour
             foreach (var character in roster.Characters)
                 if (character != null) CreateCard(grid, character);
 
-        var info = RuntimeUI.CreatePanel(root, "InfoPanel", new Color(0.14f, 0.14f, 0.2f, 1f));
+        var info = RuntimeUI.CreatePanel(root, "InfoPanel",
+            theme.PanelSprite != null ? Color.white : theme.PanelColor, theme.PanelSprite);
         RuntimeUI.Anchor(info, new Vector2(1f, 0.5f), new Vector2(-60f, -30f), new Vector2(760f, 760f));
 
-        var portraitRt = RuntimeUI.CreatePanel(info, "Portrait", Color.white);
+        var portraitRt = RuntimeUI.CreatePanel(info, "Portrait", theme.PortraitFrameColor, theme.PortraitFrameSprite);
         RuntimeUI.Anchor(portraitRt, new Vector2(0.5f, 1f), new Vector2(0f, -20f), new Vector2(260f, 260f));
         portrait = portraitRt.GetComponent<Image>();
         portrait.preserveAspect = true;
 
-        infoText = RuntimeUI.CreateText(info, "", 30f, TextAlignmentOptions.TopLeft, Color.white);
+        infoText = RuntimeUI.CreateText(info, "", 30f, TextAlignmentOptions.TopLeft);
         RuntimeUI.Anchor(infoText.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 20f), new Vector2(700f, 440f));
         infoText.enableWordWrapping = true;
 
-        startButton = RuntimeUI.CreateButton(root, "Start Run", new Vector2(360f, 90f), new Color(0.2f, 0.6f, 0.3f, 1f), 40f);
+        startButton = RuntimeUI.CreateButton(root, "Start Run", new Vector2(360f, 90f), theme.ConfirmButtonColor, 40f, null, UISound.StartRun);
         RuntimeUI.Anchor(startButton.GetComponent<RectTransform>(), new Vector2(1f, 0f), new Vector2(-60f, 30f), new Vector2(360f, 90f));
         startButton.onClick.AddListener(StartRun);
         startLabel = startButton.GetComponentInChildren<TMP_Text>();
@@ -93,7 +93,7 @@ public class CharacterSelectUI : MonoBehaviour
         startLabel.fontSizeMin = 18f;
         startLabel.fontSizeMax = 40f;
 
-        var back = RuntimeUI.CreateButton(root, "Main Menu", new Vector2(260f, 90f), new Color(0.5f, 0.25f, 0.25f, 1f), 36f);
+        var back = RuntimeUI.CreateButton(root, "Main Menu", new Vector2(260f, 90f), theme.CancelButtonColor, 36f, null, UISound.Back);
         RuntimeUI.Anchor(back.GetComponent<RectTransform>(), new Vector2(0f, 0f), new Vector2(60f, 30f), new Vector2(260f, 90f));
         back.onClick.AddListener(() => SceneManager.LoadScene(MainMenuSceneName));
     }
@@ -107,7 +107,7 @@ public class CharacterSelectUI : MonoBehaviour
             : $"???\n<size=60%>Locked</size>";
 
         var button = RuntimeUI.CreateButton(parent, label, new Vector2(220f, 110f),
-            unlocked ? CardUnlocked : CardLocked, 30f);
+            unlocked ? theme.CardColor : theme.CardLockedColor, 30f, theme.CardSprite, UISound.Select);
         button.interactable = unlocked; // locked characters can't be selected
 
         var card = new Card { Character = character, Background = button.GetComponent<Image>(), Unlocked = unlocked };
@@ -116,7 +116,7 @@ public class CharacterSelectUI : MonoBehaviour
         if (!unlocked)
         {
             var text = button.GetComponentInChildren<TMP_Text>();
-            text.color = new Color(1f, 1f, 1f, 0.35f);
+            text.color = theme.CardLockedTextColor;
             return;
         }
 
@@ -129,7 +129,7 @@ public class CharacterSelectUI : MonoBehaviour
 
         selected = character;
         foreach (var card in cards)
-            card.Background.color = !card.Unlocked ? CardLocked : (card.Character == selected ? CardSelected : CardUnlocked);
+            card.Background.color = !card.Unlocked ? theme.CardLockedColor : (card.Character == selected ? theme.CardSelectedColor : theme.CardColor);
 
         portrait.sprite = character.Portrait;
         portrait.enabled = character.Portrait != null;

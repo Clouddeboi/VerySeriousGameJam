@@ -23,46 +23,63 @@ public static class RuntimeUI
 
     public static void EnsureEventSystem()
     {
-        if (Object.FindFirstObjectByType<EventSystem>() != null) return;
+        var es = Object.FindFirstObjectByType<EventSystem>();
+        if (es == null) es = new GameObject("EventSystem", typeof(EventSystem)).GetComponent<EventSystem>();
 
-        var go = new GameObject("EventSystem", typeof(EventSystem));
-#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
-        go.AddComponent<UnityEngine.InputSystem.UI.InputSystemUIInputModule>();
+#if ENABLE_INPUT_SYSTEM
+        // The legacy module throws when the old input manager is disabled, so always swap it out
+        var legacy = es.GetComponent<StandaloneInputModule>();
+        if (legacy != null) Object.Destroy(legacy);
+        if (es.GetComponent<UnityEngine.InputSystem.UI.InputSystemUIInputModule>() == null)
+        {
+            var module = es.gameObject.AddComponent<UnityEngine.InputSystem.UI.InputSystemUIInputModule>();
+            module.AssignDefaultActions();
+        }
 #else
-        go.AddComponent<StandaloneInputModule>();
+        if (es.GetComponent<BaseInputModule>() == null) es.gameObject.AddComponent<StandaloneInputModule>();
 #endif
     }
 
-    public static RectTransform CreatePanel(Transform parent, string name, Color color)
+    public static RectTransform CreatePanel(Transform parent, string name, Color color, Sprite sprite = null)
     {
         var go = new GameObject(name, typeof(RectTransform), typeof(Image));
         go.transform.SetParent(parent, false);
-        go.GetComponent<Image>().color = color;
+        var image = go.GetComponent<Image>();
+        image.color = color;
+        if (sprite != null)
+        {
+            image.sprite = sprite;
+            image.type = Image.Type.Sliced; // 9-slice if the sprite has borders, otherwise behaves like simple
+        }
         return go.GetComponent<RectTransform>();
     }
 
-    public static TMP_Text CreateText(Transform parent, string text, float size, TextAlignmentOptions align, Color color)
+    public static TMP_Text CreateText(Transform parent, string text, float size, TextAlignmentOptions align, Color? color = null)
     {
+        var theme = UITheme.Instance;
         var go = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
         go.transform.SetParent(parent, false);
         var tmp = go.GetComponent<TextMeshProUGUI>();
+        if (theme.Font != null) tmp.font = theme.Font;
         tmp.text = text;
         tmp.fontSize = size;
         tmp.alignment = align;
-        tmp.color = color;
+        tmp.color = color ?? theme.TextColor;
         tmp.raycastTarget = false;
         return tmp;
     }
 
-    public static Button CreateButton(Transform parent, string label, Vector2 size, Color color, float fontSize = 32f)
+    public static Button CreateButton(Transform parent, string label, Vector2 size, Color color, float fontSize = 32f, Sprite sprite = null, UISound sound = UISound.Click)
     {
-        var rt = CreatePanel(parent, label + "Button", color);
+        var theme = UITheme.Instance;
+        var rt = CreatePanel(parent, label + "Button", color, sprite != null ? sprite : theme.ButtonSprite);
         rt.sizeDelta = size;
         var button = rt.gameObject.AddComponent<Button>();
         button.targetGraphic = rt.GetComponent<Image>();
 
-        var text = CreateText(rt, label, fontSize, TextAlignmentOptions.Center, Color.white);
+        var text = CreateText(rt, label, fontSize, TextAlignmentOptions.Center, theme.ButtonTextColor);
         Stretch(text.rectTransform);
+        UIButtonFeedback.Attach(button, sound);
         return button;
     }
 

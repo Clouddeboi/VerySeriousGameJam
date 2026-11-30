@@ -51,21 +51,30 @@ public class HealthBarUI : MonoBehaviour
         rect.sizeDelta = new Vector2(fullWidth, FillTransform.localScale.y);
 
         hpText = go.AddComponent<TextMeshPro>();
+        var theme = UITheme.Instance;
+        if (theme.Font != null) hpText.font = theme.Font;
         hpText.alignment = TextAlignmentOptions.Center;
         hpText.enableAutoSizing = true;
         hpText.fontSizeMin = 0.1f;
         hpText.fontSizeMax = 10f;
         hpText.enableWordWrapping = false;
-        hpText.color = Color.white;
-        hpText.outlineWidth = 0.3f;
-        hpText.outlineColor = Color.black;
+        hpText.color = theme.HPTextColor;
+        hpText.outlineWidth = theme.HPTextOutlineWidth;
+        hpText.outlineColor = theme.HPTextOutlineColor;
 
         var fillRenderer = FillTransform.GetComponent<SpriteRenderer>();
         if (fillRenderer != null)
         {
+            if (theme.HealthBarFillSprite != null) fillRenderer.sprite = theme.HealthBarFillSprite;
+            if (theme.OverrideFillColor) fillRenderer.color = theme.HealthBarFillColor;
             hpText.sortingLayerID = fillRenderer.sortingLayerID;
             hpText.sortingOrder = fillRenderer.sortingOrder + 1;
         }
+
+        // The background is taken to be the sibling sprite renderer that isn't the fill
+        if (theme.HealthBarBackgroundSprite != null)
+            foreach (var sr in GetComponentsInChildren<SpriteRenderer>(true))
+                if (sr != fillRenderer) { sr.sprite = theme.HealthBarBackgroundSprite; break; }
     }
 
     private void RefreshFill()

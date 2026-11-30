@@ -41,6 +41,8 @@ public class CombatStateMachine : MonoBehaviour
 
     public CombatState CurrentState { get; private set; }
 
+    public PartyMember ActivePartyMember => CurrentPartyMember;
+
     public void StartCombat(List<EnemyAI> enemies)
     {
         Enemies = enemies;

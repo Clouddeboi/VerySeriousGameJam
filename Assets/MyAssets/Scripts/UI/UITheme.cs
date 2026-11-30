@@ -1,0 +1,112 @@
+using TMPro;
+using UnityEngine;
+
+// One place to skin everything that is built in code (character select, recruitment, HP text,
+// target border, turn flash). Edit Assets/MyAssets/Resources/UITheme.asset in the Inspector.
+// Leave any sprite empty to fall back to a flat colour.
+[CreateAssetMenu(fileName = "UITheme", menuName = "SlotGame/UI/UI Theme")]
+public class UITheme : ScriptableObject
+{
+    [Header("Font (used by all code-built UI and HP text; empty = TMP default)")]
+    public TMP_FontAsset Font;
+
+    [Header("Screens")]
+    public Sprite ScreenBackground;
+    public Color ScreenBackgroundColor = new Color(0.08f, 0.07f, 0.12f, 1f);
+
+    [Header("Panels (info panel, recruitment window)")]
+    public Sprite PanelSprite;
+    public Color PanelColor = new Color(0.14f, 0.14f, 0.2f, 1f);
+    public Color DimmerColor = new Color(0f, 0f, 0f, 0.75f);
+
+    [Header("Portrait frame")]
+    public Sprite PortraitFrameSprite;
+    public Color PortraitFrameColor = Color.white;
+
+    [Header("Buttons (sprite is used for all; colours tint it)")]
+    public Sprite ButtonSprite;
+    public Color ConfirmButtonColor = new Color(0.2f, 0.6f, 0.3f, 1f);
+    public Color CancelButtonColor = new Color(0.5f, 0.25f, 0.25f, 1f);
+    public Color ButtonTextColor = Color.white;
+
+    [Header("Character cards")]
+    public Sprite CardSprite;
+    public Color CardColor = new Color(0.25f, 0.3f, 0.45f, 1f);
+    public Color CardSelectedColor = new Color(0.85f, 0.65f, 0.15f, 1f);
+    public Color CardLockedColor = new Color(0.15f, 0.15f, 0.17f, 1f);
+    public Color CardLockedTextColor = new Color(1f, 1f, 1f, 0.35f);
+
+    [Header("General text")]
+    public Color TextColor = Color.white;
+    public Color WarningTextColor = new Color(1f, 0.5f, 0.4f, 1f);
+
+    [Header("Health bars (optional sprite overrides — leave empty to keep the prefab's art)")]
+    public Sprite HealthBarBackgroundSprite;
+    public Sprite HealthBarFillSprite;
+    public bool OverrideFillColor;
+    public Color HealthBarFillColor = new Color(0.8f, 0.15f, 0.15f, 1f);
+    public Color HPTextColor = Color.white;
+    public Color HPTextOutlineColor = Color.black;
+    [Range(0f, 1f)] public float HPTextOutlineWidth = 0.3f;
+
+    [Header("Selected enemy border")]
+    [Tooltip("Optional frame sprite (ideally 9-sliced) stretched around the enemy. Empty = coloured line.")]
+    public Sprite TargetBorderSprite;
+    public Color TargetBorderColor = new Color(1f, 0.85f, 0.1f, 1f);
+    public float TargetBorderWidth = 0.06f;
+    public float TargetBorderPadding = 0.1f;
+
+    [Header("Active character flash")]
+    public Color TurnFlashColor = Color.white;
+    [Range(0f, 1f)] public float TurnFlashMaxAlpha = 0.75f;
+    public float TurnFlashSpeed = 3f;
+
+    [Header("Button hover (applies to every code-built button)")]
+    public Color ButtonHoverTint = new Color(1f, 0.92f, 0.6f, 1f);
+    public Color ButtonPressedTint = new Color(0.7f, 0.7f, 0.7f, 1f);
+    public float ButtonHoverScale = 1.08f;
+    public float ButtonHoverScaleSpeed = 14f;
+
+    [Header("UI sound effects (all optional)")]
+    [Range(0f, 1f)] public float SfxVolume = 1f;
+    public AudioClip HoverSfx;
+    public AudioClip ClickSfx;
+    public AudioClip BackSfx;           // Main Menu / Back / Leave
+    public AudioClip SelectSfx;         // choosing a character card or a party member
+    public AudioClip LockedSfx;         // clicking a locked character
+    public AudioClip StartRunSfx;       // starting the adventure
+    public AudioClip PartyJoinSfx;      // a recruit joins the party
+    public AudioClip ReplaceSfx;        // a party member is replaced
+    public AudioClip ErrorSfx;          // recruitment failed
+
+    public AudioClip GetClip(UISound sound)
+    {
+        switch (sound)
+        {
+            case UISound.Click: return ClickSfx;
+            case UISound.Back: return BackSfx;
+            case UISound.Select: return SelectSfx;
+            case UISound.Locked: return LockedSfx;
+            case UISound.StartRun: return StartRunSfx;
+            case UISound.PartyJoin: return PartyJoinSfx;
+            case UISound.Replace: return ReplaceSfx;
+            case UISound.Error: return ErrorSfx;
+            default: return null;
+        }
+    }
+
+    private static UITheme cached;
+
+    public static UITheme Instance
+    {
+        get
+        {
+            if (cached == null)
+            {
+                cached = Resources.Load<UITheme>("UITheme");
+                if (cached == null) cached = CreateInstance<UITheme>(); // defaults
+            }
+            return cached;
+        }
+    }
+}

@@ -10,6 +10,8 @@ public class PartyMember : MonoBehaviour
     public EffectGridUI EffectGrid;
 
     private CameraShake cameraShake;
+    private CombatStateMachine combat;
+    private SpriteRenderer flashOverlay;
 
     private void Awake()
     {
@@ -43,6 +45,47 @@ public class PartyMember : MonoBehaviour
     {
         Animator?.PlayDamageReaction();
         cameraShake?.Shake(0.15f, 0.12f);
+    }
+
+    // Pulses a white overlay while this member is the one about to act (picking a target / waiting to spin).
+    // Stops as soon as the attack starts resolving.
+    private void Update()
+    {
+        if (combat == null) combat = FindFirstObjectByType<CombatStateMachine>();
+
+        bool flash = combat != null
+            && SpriteRenderer != null && SpriteRenderer.enabled
+            && !Health.IsDead
+            && combat.Enemies.Count > 0
+            && combat.ActivePartyMember == this
+            && (combat.CurrentState == CombatState.SelectingTarget || combat.CurrentState == CombatState.PlayerTurn);
+
+        if (!flash)
+        {
+            if (flashOverlay != null && flashOverlay.enabled) flashOverlay.enabled = false;
+            return;
+        }
+
+        if (flashOverlay == null) CreateFlashOverlay();
+
+        var theme = UITheme.Instance;
+        Color c = theme.TurnFlashColor;
+        c.a = Mathf.PingPong(Time.time * theme.TurnFlashSpeed, 1f) * theme.TurnFlashMaxAlpha;
+        flashOverlay.sprite = SpriteRenderer.sprite;
+        flashOverlay.flipX = SpriteRenderer.flipX;
+        flashOverlay.flipY = SpriteRenderer.flipY;
+        flashOverlay.color = c;
+        flashOverlay.enabled = true;
+    }
+
+    private void CreateFlashOverlay()
+    {
+        var go = new GameObject("TurnFlash");
+        go.transform.SetParent(SpriteRenderer.transform, false);
+        flashOverlay = go.AddComponent<SpriteRenderer>();
+        flashOverlay.sortingLayerID = SpriteRenderer.sortingLayerID;
+        flashOverlay.sortingOrder = SpriteRenderer.sortingOrder + 1;
+        flashOverlay.material = new Material(Shader.Find("Sprites/Default"));
     }
 
     // The object stays alive so the party list and turn order keep working

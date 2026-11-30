@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d4c2e6b0a1f4b7c8e3d5a7f9b1c2d04, type: 3}
+  m_Name: UITheme
+  m_EditorClassIdentifier: Assembly-CSharp::UITheme
+  Font: {fileID: 11400000, guid: 1d58bfbe90e475e4b9d1c68ef94282c4, type: 2}
+  ScreenBackground: {fileID: 0}
+  ScreenBackgroundColor: {r: 0, g: 0, b: 0, a: 1}
+  PanelSprite: {fileID: 0}
+  PanelColor: {r: 0, g: 0, b: 0, a: 1}
+  DimmerColor: {r: 0, g: 0, b: 0, a: 0.75}
+  PortraitFrameSprite: {fileID: 0}
+  PortraitFrameColor: {r: 1, g: 1, b: 1, a: 1}
+  ButtonSprite: {fileID: 0}
+  ConfirmButtonColor: {r: 0.2, g: 0.6, b: 0.3, a: 1}
+  CancelButtonColor: {r: 0.5, g: 0.25, b: 0.25, a: 1}
+  ButtonTextColor: {r: 1, g: 1, b: 1, a: 1}
+  CardSprite: {fileID: 0}
+  CardColor: {r: 0.25, g: 0.3, b: 0.45, a: 1}
+  CardSelectedColor: {r: 0.85, g: 0.65, b: 0.15, a: 1}
+  CardLockedColor: {r: 0.15, g: 0.15, b: 0.17, a: 1}
+  CardLockedTextColor: {r: 1, g: 1, b: 1, a: 0.35}
+  TextColor: {r: 1, g: 1, b: 1, a: 1}
+  WarningTextColor: {r: 1, g: 0.5, b: 0.4, a: 1}
+  HealthBarBackgroundSprite: {fileID: 0}
+  HealthBarFillSprite: {fileID: 0}
+  OverrideFillColor: 0
+  HealthBarFillColor: {r: 0.8, g: 0.15, b: 0.15, a: 1}
+  HPTextColor: {r: 1, g: 1, b: 1, a: 1}
+  HPTextOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+  HPTextOutlineWidth: 0.3
+  TargetBorderSprite: {fileID: 0}
+  TargetBorderColor: {r: 0.6226415, g: 0.5542161, b: 0.21028832, a: 0.60784316}
+  TargetBorderWidth: 0.05
+  TargetBorderPadding: 0.1
+  TurnFlashColor: {r: 0, g: 0, b: 0, a: 1}
+  TurnFlashMaxAlpha: 0.75
+  TurnFlashSpeed: 3

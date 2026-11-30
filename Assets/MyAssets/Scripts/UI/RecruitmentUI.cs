@@ -7,8 +7,7 @@ using UnityEngine.UI;
 // The UI is built in code the first time it's needed, so no scene setup is required.
 public class RecruitmentUI : MonoBehaviour
 {
-    private static readonly Color CardNormal = new Color(0.25f, 0.3f, 0.45f, 1f);
-    private static readonly Color CardSelected = new Color(0.85f, 0.65f, 0.15f, 1f);
+    private static UITheme Theme => UITheme.Instance;
 
     private GameObject panelRoot;
     private GameObject offerView;
@@ -83,17 +82,17 @@ public class RecruitmentUI : MonoBehaviour
         canvas.transform.SetParent(transform, false);
         panelRoot = canvas.gameObject;
 
-        var dim = RuntimeUI.CreatePanel(canvas.transform, "Dim", new Color(0f, 0f, 0f, 0.75f));
+        var dim = RuntimeUI.CreatePanel(canvas.transform, "Dim", Theme.DimmerColor);
         RuntimeUI.Stretch(dim);
 
-        var panel = RuntimeUI.CreatePanel(dim, "Panel", new Color(0.12f, 0.12f, 0.18f, 1f));
+        var panel = RuntimeUI.CreatePanel(dim, "Panel", Theme.PanelSprite != null ? Color.white : Theme.PanelColor, Theme.PanelSprite);
         RuntimeUI.Anchor(panel, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1400f, 820f));
         panel.pivot = new Vector2(0.5f, 0.5f);
 
-        titleText = RuntimeUI.CreateText(panel, "", 50f, TextAlignmentOptions.Center, Color.white);
+        titleText = RuntimeUI.CreateText(panel, "", 50f, TextAlignmentOptions.Center);
         RuntimeUI.Anchor(titleText.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -20f), new Vector2(1300f, 80f));
 
-        messageText = RuntimeUI.CreateText(panel, "", 28f, TextAlignmentOptions.Center, new Color(1f, 0.5f, 0.4f));
+        messageText = RuntimeUI.CreateText(panel, "", 28f, TextAlignmentOptions.Center, Theme.WarningTextColor);
         RuntimeUI.Anchor(messageText.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 120f), new Vector2(1300f, 40f));
 
         BuildOfferView(panel);
@@ -106,21 +105,21 @@ public class RecruitmentUI : MonoBehaviour
         RuntimeUI.Stretch(view);
         offerView = view.gameObject;
 
-        var portraitRt = RuntimeUI.CreatePanel(view, "Portrait", Color.white);
+        var portraitRt = RuntimeUI.CreatePanel(view, "Portrait", Theme.PortraitFrameColor, Theme.PortraitFrameSprite);
         RuntimeUI.Anchor(portraitRt, new Vector2(0f, 1f), new Vector2(60f, -130f), new Vector2(380f, 380f));
         portrait = portraitRt.GetComponent<Image>();
         portrait.preserveAspect = true;
 
-        infoText = RuntimeUI.CreateText(view, "", 30f, TextAlignmentOptions.TopLeft, Color.white);
+        infoText = RuntimeUI.CreateText(view, "", 30f, TextAlignmentOptions.TopLeft);
         RuntimeUI.Anchor(infoText.rectTransform, new Vector2(1f, 1f), new Vector2(-60f, -130f), new Vector2(800f, 520f));
         infoText.enableWordWrapping = true;
 
-        recruitButton = RuntimeUI.CreateButton(view, "Recruit", new Vector2(320f, 80f), new Color(0.2f, 0.6f, 0.3f, 1f), 38f);
+        recruitButton = RuntimeUI.CreateButton(view, "Recruit", new Vector2(320f, 80f), Theme.ConfirmButtonColor, 38f, null, UISound.None);
         RuntimeUI.Anchor(recruitButton.GetComponent<RectTransform>(), new Vector2(0.5f, 0f), new Vector2(-200f, 30f), new Vector2(320f, 80f));
         recruitButton.GetComponent<RectTransform>().pivot = new Vector2(0.5f, 0f);
         recruitButton.onClick.AddListener(HandleRecruitClicked);
 
-        leaveButton = RuntimeUI.CreateButton(view, "Leave", new Vector2(320f, 80f), new Color(0.5f, 0.25f, 0.25f, 1f), 38f);
+        leaveButton = RuntimeUI.CreateButton(view, "Leave", new Vector2(320f, 80f), Theme.CancelButtonColor, 38f, null, UISound.Back);
         RuntimeUI.Anchor(leaveButton.GetComponent<RectTransform>(), new Vector2(0.5f, 0f), new Vector2(200f, 30f), new Vector2(320f, 80f));
         leaveButton.GetComponent<RectTransform>().pivot = new Vector2(0.5f, 0f);
         leaveButton.onClick.AddListener(HandleLeaveClicked);
@@ -132,7 +131,7 @@ public class RecruitmentUI : MonoBehaviour
         RuntimeUI.Stretch(view);
         replaceView = view.gameObject;
 
-        var prompt = RuntimeUI.CreateText(view, "", 34f, TextAlignmentOptions.Center, Color.white);
+        var prompt = RuntimeUI.CreateText(view, "", 34f, TextAlignmentOptions.Center);
         prompt.name = "Prompt";
         RuntimeUI.Anchor(prompt.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -120f), new Vector2(1300f, 60f));
         prompt.text = "Your party is full. Choose who to replace:";
@@ -146,12 +145,12 @@ public class RecruitmentUI : MonoBehaviour
         layout.childControlWidth = false;
         layout.childControlHeight = false;
 
-        confirmButton = RuntimeUI.CreateButton(view, "Confirm Replace", new Vector2(420f, 80f), new Color(0.2f, 0.6f, 0.3f, 1f), 36f);
+        confirmButton = RuntimeUI.CreateButton(view, "Confirm Replace", new Vector2(420f, 80f), Theme.ConfirmButtonColor, 36f, null, UISound.None);
         RuntimeUI.Anchor(confirmButton.GetComponent<RectTransform>(), new Vector2(0.5f, 0f), new Vector2(-240f, 30f), new Vector2(420f, 80f));
         confirmButton.GetComponent<RectTransform>().pivot = new Vector2(0.5f, 0f);
         confirmButton.onClick.AddListener(HandleConfirmReplace);
 
-        var back = RuntimeUI.CreateButton(view, "Back", new Vector2(320f, 80f), new Color(0.5f, 0.25f, 0.25f, 1f), 36f);
+        var back = RuntimeUI.CreateButton(view, "Back", new Vector2(320f, 80f), Theme.CancelButtonColor, 36f, null, UISound.Back);
         RuntimeUI.Anchor(back.GetComponent<RectTransform>(), new Vector2(0.5f, 0f), new Vector2(240f, 30f), new Vector2(320f, 80f));
         back.GetComponent<RectTransform>().pivot = new Vector2(0.5f, 0f);
         back.onClick.AddListener(() =>
@@ -170,10 +169,11 @@ public class RecruitmentUI : MonoBehaviour
         var party = PartyManager.Instance;
         if (!party.IsFull)
         {
-            FinishRecruit(party.AddMember(candidate));
+            FinishRecruit(party.AddMember(candidate), UISound.PartyJoin);
             return;
         }
 
+        UISfx.Play(UISound.Click);
         ShowReplaceView();
     }
 
@@ -190,7 +190,7 @@ public class RecruitmentUI : MonoBehaviour
             var captured = member;
             string hp = member.Health.IsDead ? "Fallen" : $"{member.Health.CurrentHP} / {member.Health.MaxHP} HP";
             var button = RuntimeUI.CreateButton(replaceList, $"{member.Data.CharacterName}\n<size=60%>{hp}</size>",
-                new Vector2(300f, 300f), CardNormal, 34f);
+                new Vector2(300f, 300f), Theme.CardColor, 34f, Theme.CardSprite, UISound.Select);
             button.onClick.AddListener(() => SelectReplaceTarget(captured));
             replaceCards[member] = button.GetComponent<Image>();
         }
@@ -205,17 +205,17 @@ public class RecruitmentUI : MonoBehaviour
     {
         replaceTarget = member;
         foreach (var kvp in replaceCards)
-            kvp.Value.color = kvp.Key == member ? CardSelected : CardNormal;
+            kvp.Value.color = kvp.Key == member ? Theme.CardSelectedColor : Theme.CardColor;
 
         confirmButton.interactable = true;
         messageText.text = $"Replace {member.Data.CharacterName} with {candidate.CharacterName}?";
-        messageText.color = Color.white;
+        messageText.color = Theme.TextColor;
     }
 
     private void HandleConfirmReplace()
     {
         if (busy || replaceTarget == null) return;
-        FinishRecruit(PartyManager.Instance.ReplaceMember(replaceTarget, candidate));
+        FinishRecruit(PartyManager.Instance.ReplaceMember(replaceTarget, candidate), UISound.Replace);
     }
 
     private void HandleLeaveClicked()
@@ -225,15 +225,17 @@ public class RecruitmentUI : MonoBehaviour
     }
 
     // Only unlocks after the party change really succeeded
-    private void FinishRecruit(bool success)
+    private void FinishRecruit(bool success, UISound successSound)
     {
         if (!success)
         {
+            UISfx.Play(UISound.Error);
             messageText.text = "Couldn't recruit that character.";
-            messageText.color = new Color(1f, 0.5f, 0.4f);
+            messageText.color = Theme.WarningTextColor;
             return;
         }
 
+        UISfx.Play(successSound);
         CharacterUnlocks.Unlock(candidate);
         Close();
     }
