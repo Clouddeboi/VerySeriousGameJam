@@ -10,6 +10,7 @@ public class Health : MonoBehaviour
     public System.Action OnDeath;
     public System.Action OnDamaged;
     public System.Action OnHealed;
+    public System.Action OnMaxHPChanged;
 
     public FloatingTextSpawner TextSpawner;
 
@@ -26,6 +27,7 @@ public class Health : MonoBehaviour
     {
         MaxHP = newMax;
         CurrentHP = newMax;
+        OnMaxHPChanged?.Invoke();
     }
 
     public void ApplyDamage(int amount)
