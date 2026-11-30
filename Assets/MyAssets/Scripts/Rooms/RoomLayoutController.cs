@@ -8,6 +8,13 @@ public class RoomLayoutController : MonoBehaviour
     //public Transform PlayerTransform;
     public SpriteRenderer BackgroundRenderer;
 
+    public void HideForOverlay()
+    {
+        SlotMachineRoot.gameObject.SetActive(false);
+        EnemyContainer.gameObject.SetActive(false);
+        ShopPanelRoot.SetActive(false);
+    }
+
     public void ApplyLayout(RoomLayoutPreset layout)
     {
         SlotMachineRoot.gameObject.SetActive(layout.SlotMachineVisible);

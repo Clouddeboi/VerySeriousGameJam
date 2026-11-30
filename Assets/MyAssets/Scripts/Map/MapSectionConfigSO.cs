@@ -14,9 +14,12 @@ public class MapSectionConfigSO : ScriptableObject
     public RoomDataSO[] CombatRooms;
     public RoomDataSO[] EliteRooms;
     public RoomDataSO[] ShopRooms;
+    [Tooltip("Optional. Recruitment rooms need no data, so a default room is used when empty.")]
+    public RoomDataSO[] RecruitmentRooms;
 
     [Header("Node Type Weights (Boss excluded — handled separately)")]
     public float CombatWeight = 70f;
     public float EliteWeight = 15f;
     public float ShopWeight = 15f;
+    public float RecruitmentWeight = 10f;
 }

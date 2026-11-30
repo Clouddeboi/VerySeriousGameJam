@@ -107,19 +107,38 @@ public class MapGenerator : MonoBehaviour
 
     private MapNodeType PickNodeType(MapSectionConfigSO section)
     {
-        float total = section.CombatWeight + section.EliteWeight + section.ShopWeight;
+        float total = section.CombatWeight + section.EliteWeight + section.ShopWeight + section.RecruitmentWeight;
         float roll = Random.Range(0f, total);
 
         if (roll < section.CombatWeight) return MapNodeType.Combat;
         roll -= section.CombatWeight;
 
         if (roll < section.EliteWeight) return MapNodeType.Elite;
+        roll -= section.EliteWeight;
 
-        return MapNodeType.Shop;
+        if (roll < section.ShopWeight) return MapNodeType.Shop;
+
+        return MapNodeType.Recruitment;
     }
+
+    private RoomDataSO defaultRecruitmentRoom;
 
     private RoomDataSO PickRoom(MapSectionConfigSO section, MapNodeType type)
     {
+        if (type == MapNodeType.Recruitment)
+        {
+            if (section.RecruitmentRooms != null && section.RecruitmentRooms.Length > 0)
+                return section.RecruitmentRooms[Random.Range(0, section.RecruitmentRooms.Length)];
+
+            if (defaultRecruitmentRoom == null)
+            {
+                defaultRecruitmentRoom = ScriptableObject.CreateInstance<RoomDataSO>();
+                defaultRecruitmentRoom.name = "Room_Recruitment_Default";
+                defaultRecruitmentRoom.Type = RoomType.Recruitment;
+            }
+            return defaultRecruitmentRoom;
+        }
+
         RoomDataSO[] pool = type switch
         {
             MapNodeType.Combat => section.CombatRooms,

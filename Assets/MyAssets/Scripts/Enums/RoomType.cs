@@ -4,5 +4,6 @@ public enum RoomType
     Elite, 
     Shop, 
     Event, 
-    Boss 
+    Boss,
+    Recruitment
 }

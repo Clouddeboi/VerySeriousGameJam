@@ -28,6 +28,12 @@ public class RunState
         return state;
     }
 
+    // Forgets a character's run data (used when they leave the party mid-run)
+    public void ClearCharacter(Character character)
+    {
+        if (character != null) characters.Remove(character);
+    }
+
     public void ResetReelUpgrades()
     {
         foreach (var c in characters.Values) c.ResetReelUpgrades();

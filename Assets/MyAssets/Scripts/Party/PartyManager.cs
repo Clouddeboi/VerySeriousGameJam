@@ -93,27 +93,69 @@ public class PartyManager : MonoBehaviour
         Debug.Log($"[Party] Initialization complete. {ActiveMembers.Count} members active.");
     }
 
-    public void AddMember(Character character)
+    public const int MaxPartySize = 4;
+
+    public bool IsFull => ActiveMembers.Count >= MaxPartySize;
+
+    public bool Contains(Character character)
     {
-        if (ActiveMembers.Count >= 4)
+        foreach (var m in ActiveMembers)
+            if (m != null && m.Data == character) return true;
+        return false;
+    }
+
+    public bool AddMember(Character character)
+    {
+        if (character == null) return false;
+
+        if (Contains(character))
         {
-            Debug.Log("[Party] Party is full — cannot add more members.");
-            return;
+            Debug.Log($"[Party] {character.CharacterName} is already in the party.");
+            return false;
         }
 
-        int index = ActiveMembers.Count;
-        Transform slot = index < PartySlotTransforms.Length
-            ? PartySlotTransforms[index] : transform;
+        if (IsFull)
+        {
+            Debug.Log("[Party] Party is full — cannot add more members.");
+            return false;
+        }
 
-        var go = Instantiate(PartyMemberPrefab, slot.position,
-            Quaternion.identity, slot);
+        SpawnMember(character, ActiveMembers.Count);
+        Debug.Log($"[Party] Added {character.CharacterName} to party.");
+        return true;
+    }
+
+    // The newcomer takes the replaced member's slot and turn-order position
+    public bool ReplaceMember(PartyMember old, Character newCharacter)
+    {
+        int index = ActiveMembers.IndexOf(old);
+        if (index < 0 || newCharacter == null) return false;
+        if (old.Data == newCharacter || Contains(newCharacter)) return false;
+
+        var oldData = old.Data;
+        Destroy(old.gameObject);
+        ActiveMembers.RemoveAt(index);
+        RunState.Current.ClearCharacter(oldData);
+
+        SpawnMember(newCharacter, index, index);
+        Debug.Log($"[Party] {oldData.CharacterName} replaced by {newCharacter.CharacterName}.");
+        return true;
+    }
+
+    private void SpawnMember(Character character, int slotIndex, int insertAt = -1)
+    {
+        Transform slot = (PartySlotTransforms != null && slotIndex < PartySlotTransforms.Length && PartySlotTransforms[slotIndex] != null)
+            ? PartySlotTransforms[slotIndex] : transform;
+
+        var go = Instantiate(PartyMemberPrefab, slot.position, Quaternion.identity, slot);
+        go.name = $"PartyMember_{character.CharacterName}";
 
         var member = go.GetComponent<PartyMember>();
         member.Initialize(character, CameraShake, BuffDebuff, TextSpawner);
         member.Health.OnDeath += () => HandleMemberDeath(member);
 
-        ActiveMembers.Add(member);
-        Debug.Log($"[Party] Added {character.CharacterName} to party.");
+        if (insertAt >= 0) ActiveMembers.Insert(insertAt, member);
+        else ActiveMembers.Add(member);
     }
 
     public bool IsPartyAlive()
