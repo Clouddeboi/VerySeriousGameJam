@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c1d7a0e3b8f4e29a6d4f1b2c9e07a31, type: 3}
+  m_Name: CharacterRoster
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterRoster
+  Characters:
+  - {fileID: 11400000, guid: 302a08b991042fd4cbd6a67b557b281f, type: 2}
+  - {fileID: 11400000, guid: d4f6beddad98c494bbd290df3a3ef193, type: 2}
+  - {fileID: 11400000, guid: b47963c869bcd664887fd0296a76f300, type: 2}
+  - {fileID: 11400000, guid: a31ffcc9e60a4c04f8bb80c86fee2d25, type: 2}
+  - {fileID: 11400000, guid: a5902312c3e368844b09de60f1fde27c, type: 2}
+  - {fileID: 11400000, guid: 117a59021e161ba4a86600b55f7c1f4b, type: 2}
+  - {fileID: 11400000, guid: eabf9216ea5db9c408c5ec6627017b77, type: 2}
+  - {fileID: 11400000, guid: c335a0a8d10e3b54c865bf38cbc2c79f, type: 2}
+  - {fileID: 11400000, guid: be6dc9974f8a1d04194d3b96e44418e3, type: 2}
+  - {fileID: 11400000, guid: 97279426ef30984408e60618e9133f50, type: 2}
+  - {fileID: 11400000, guid: ca7a59d792c30914390a56d5b6a3448e, type: 2}
+  DefaultUnlocked: {fileID: 11400000, guid: 302a08b991042fd4cbd6a67b557b281f, type: 2}
