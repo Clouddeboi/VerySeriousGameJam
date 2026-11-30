@@ -9,14 +9,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: 1812578ff193c5844b899d0d44ef8f8c, type: 3}
   m_Name: Effect_Stun
   m_EditorClassIdentifier: Assembly-CSharp::EffectDataSO
-  EffectId: 
+  EffectId: effect_stun
   DisplayName: Stun
   Icon: {fileID: 21300000, guid: b6b5052d2f90f6b41a70a554623974a7, type: 2}
   Category: 1
   Stacking: 2
+  MaxStacks: 0
   DurationTurns: 1
   TicksDamage: 0
   TickDamageAmount: 0

@@ -9,20 +9,35 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: 1812578ff193c5844b899d0d44ef8f8c, type: 3}
   m_Name: Effect_Regen
   m_EditorClassIdentifier: Assembly-CSharp::EffectDataSO
-  EffectId: 3
-  DisplayName: Regeneration
+  EffectId: effect_regen
+  DisplayName: Healing
   Icon: {fileID: 21300000, guid: 66c7e49df5d80f0469189f47bfe3508a, type: 2}
   Category: 0
   Stacking: 0
+  MaxStacks: 0
   DurationTurns: 2
   TicksDamage: 0
   TickDamageAmount: 0
+  TickPercentMaxHP: 0
+  EscalatingTick: 0
+  TickEscalationFactor: 2
+  CleansesDebuffsOnApply: 0
+  BlocksDebuffs: 0
+  BlockedByEffects: []
+  ConsumesBlockingEffect: 0
+  BonusDamageElement: 0
+  BonusDamageMultiplier: 1
+  ChanceBoostElement: 0
+  ChanceBoostAmount: 0
+  SpreadsBonusDamageToSameEffect: 0
   HealPerTurn: 20
   PreventsAction: 0
   BlocksIncomingDamage: 0
   OnlyBlocksEnemyAttacks: 1
   OutgoingDamageMultiplier: 1
+  IncomingDamageMultiplier: 1
+  ReflectPercent: 0
   Interactions: []

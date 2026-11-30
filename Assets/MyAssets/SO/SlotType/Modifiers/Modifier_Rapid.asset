@@ -19,6 +19,11 @@ MonoBehaviour:
   CritMultiplier: 1.5
   OverrideDamage: 0
   HitCountOverride: 3
-  HitDamageMultiplier: 0.75
+  HitDamageMultiplier: 0.5
+  Misses: 0
+  OneShot: 0
+  LifestealPercent: 0
+  Spreads: 0
+  SpreadDamagePercent: 0.5
   SelfDamagePercent: 0
   SelfAppliedEffect: {fileID: 0}

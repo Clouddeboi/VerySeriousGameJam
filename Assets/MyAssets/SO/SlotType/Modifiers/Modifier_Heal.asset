@@ -14,11 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ModifierSymbol
   DisplayName: Heal
   Icon: {fileID: 21300000, guid: 66c7e49df5d80f0469189f47bfe3508a, type: 2}
-  DamageMultiplier: 1
+  DamageMultiplier: 0
   IsCrit: 0
   CritMultiplier: 1.5
   OverrideDamage: 0
   HitCountOverride: 0
   HitDamageMultiplier: 1
+  Misses: 0
+  OneShot: 0
+  LifestealPercent: 0
+  Spreads: 0
+  SpreadDamagePercent: 0.5
   SelfDamagePercent: 0
-  SelfAppliedEffect: {fileID: 11400000, guid: af2da377f28da0e4e837aab753cde888, type: 2}
+  SelfAppliedEffect: {fileID: 0}

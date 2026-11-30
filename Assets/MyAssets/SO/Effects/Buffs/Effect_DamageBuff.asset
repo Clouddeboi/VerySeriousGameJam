@@ -9,20 +9,35 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: 1812578ff193c5844b899d0d44ef8f8c, type: 3}
   m_Name: Effect_DamageBuff
   m_EditorClassIdentifier: Assembly-CSharp::EffectDataSO
-  EffectId: 4
-  DisplayName: Damage Up!
+  EffectId: effect_damage_buff
+  DisplayName: Attack Up
   Icon: {fileID: 21300000, guid: eee429204dbf8e24b9fc34cb145f30fa, type: 2}
   Category: 0
   Stacking: 0
+  MaxStacks: 0
   DurationTurns: 1
   TicksDamage: 0
   TickDamageAmount: 0
+  TickPercentMaxHP: 0
+  EscalatingTick: 0
+  TickEscalationFactor: 2
+  CleansesDebuffsOnApply: 0
+  BlocksDebuffs: 0
+  BlockedByEffects: []
+  ConsumesBlockingEffect: 0
+  BonusDamageElement: 0
+  BonusDamageMultiplier: 1
+  ChanceBoostElement: 0
+  ChanceBoostAmount: 0
+  SpreadsBonusDamageToSameEffect: 0
   HealPerTurn: 0
   PreventsAction: 0
   BlocksIncomingDamage: 0
   OnlyBlocksEnemyAttacks: 1
   OutgoingDamageMultiplier: 2.5
+  IncomingDamageMultiplier: 1
+  ReflectPercent: 0
   Interactions: []

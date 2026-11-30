@@ -9,14 +9,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: 1812578ff193c5844b899d0d44ef8f8c, type: 3}
   m_Name: Effect_Immunity
   m_EditorClassIdentifier: Assembly-CSharp::EffectDataSO
-  EffectId: 
+  EffectId: effect_immunity
   DisplayName: Immunity
   Icon: {fileID: 21300000, guid: 135b17ce49e1bd84eb6aa0ffb09393fa, type: 2}
   Category: 0
   Stacking: 0
+  MaxStacks: 0
   DurationTurns: 1
   TicksDamage: 0
   TickDamageAmount: 0

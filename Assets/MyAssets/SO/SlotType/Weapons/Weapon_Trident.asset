@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: Weapon_Trident
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSymbol
   DisplayName: Trident
-  BaseDamage: 10
+  BaseDamage: 12
+  BaseHitCount: 1
   Icon: {fileID: 21300000, guid: b867d008dac537f48ad82fa810fedc7c, type: 2}

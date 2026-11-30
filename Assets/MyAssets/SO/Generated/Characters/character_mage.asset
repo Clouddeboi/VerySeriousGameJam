@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b9bac694761abd4ca97a13e38c894b8, type: 3}
+  m_Name: character_mage
+  m_EditorClassIdentifier: Assembly-CSharp::Character
+  CharacterName: Mage
+  Description: 
+  Portrait: {fileID: 0}
+  Role: {fileID: 11400000, guid: 7e4ed024855e2c24f9c0404372e3e942, type: 2}
+  MaxHP: 70
+  DamageMultiplier: 1
+  HealMultiplier: 1
+  ElementalWeakness: 0
+  ElementalAffinities:
+  - Element: 6
+    Response: 2
+  - Element: 7
+    Response: 2
+  - Element: 8
+    Response: 2
+  WeaponLock: {fileID: 11400000, guid: d66f7701973641546a08a4adb5828945, type: 2}
+  WeaponReelConfig: {fileID: 11400000, guid: 5b84f79dcc028bd49a31ba311126db7e, type: 2}
+  ElementReelConfig: {fileID: 11400000, guid: a69d593255931ff4ab8c50275d8ffbcf, type: 2}
+  ModifierReelConfig: {fileID: 11400000, guid: 5118e5b443efeb148ac3bae5a0bc68f3, type: 2}
+  Passives: []
+  Animations:
+    Idle: {fileID: 0}
+    Attack: {fileID: 0}
+    Heal: {fileID: 0}
+    Support: {fileID: 0}
+    TakeDamage: {fileID: 0}
+    Death: {fileID: 0}

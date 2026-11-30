@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b9bac694761abd4ca97a13e38c894b8, type: 3}
+  m_Name: character_archer
+  m_EditorClassIdentifier: Assembly-CSharp::Character
+  CharacterName: Archer
+  Description: 
+  Portrait: {fileID: 0}
+  Role: {fileID: 11400000, guid: 01279030102757f42a236dc5ca26dfab, type: 2}
+  MaxHP: 60
+  DamageMultiplier: 1
+  HealMultiplier: 1
+  ElementalWeakness: 0
+  ElementalAffinities:
+  - Element: 1
+    Response: 1
+  - Element: 5
+    Response: 2
+  WeaponLock: {fileID: 11400000, guid: c41ae14cf5bd12b4aa16943621394d06, type: 2}
+  WeaponReelConfig: {fileID: 11400000, guid: 17ef606d69a9907469479cc93b1f760c, type: 2}
+  ElementReelConfig: {fileID: 11400000, guid: ad18b94cf578356469476a57d7749286, type: 2}
+  ModifierReelConfig: {fileID: 11400000, guid: 9cee86d6ab5866545b18f8c102e7db75, type: 2}
+  Passives: []
+  Animations:
+    Idle: {fileID: 0}
+    Attack: {fileID: 0}
+    Heal: {fileID: 0}
+    Support: {fileID: 0}
+    TakeDamage: {fileID: 0}
+    Death: {fileID: 0}

@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b1c31b09954ed944a845ee60d75d736, type: 3}
   m_Name: Weapon_Club
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSymbol
-  DisplayName: CLUB
-  BaseDamage: 11
+  DisplayName: Club
+  BaseDamage: 16
+  BaseHitCount: 1
   Icon: {fileID: 21300000, guid: 7e58663f0ae380d4db9dbba05efe1a05, type: 2}
