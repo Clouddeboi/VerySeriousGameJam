@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ElementSymbol
   DisplayName: Ice
   Type: 2
-  Icon: {fileID: 21300000, guid: b9887bdcdb00bbc4a873f8201d38deed, type: 2}
+  Icon: {fileID: -7964032654279601083, guid: f8adecbb5db6d2d41aa713e042d49a44, type: 3}
   AppliedEffect: {fileID: 11400000, guid: bb8d4705cd52d8149a8e1b2d6c18f7fa, type: 2}
   AppliesEffectToAttacker: 0
   BoostedWeapon: {fileID: 0}

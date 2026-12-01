@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Modifier_LifeSteal
   m_EditorClassIdentifier: Assembly-CSharp::ModifierSymbol
   DisplayName: Lifesteal
-  Icon: {fileID: 21300000, guid: 3c35c45adb08c0644af3c667f4a50c86, type: 2}
+  Icon: {fileID: 265318071383432578, guid: f8adecbb5db6d2d41aa713e042d49a44, type: 3}
   DamageMultiplier: 1
   IsCrit: 0
   CritMultiplier: 1.5

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Character
   CharacterName: Neanderthal
   Description: 
-  Portrait: {fileID: 0}
+  Portrait: {fileID: 6200211510334129478, guid: f8adecbb5db6d2d41aa713e042d49a44, type: 3}
   Role: {fileID: 11400000, guid: b2f25813df80f4c49b122738e68996e7, type: 2}
   MaxHP: 100
   DamageMultiplier: 1

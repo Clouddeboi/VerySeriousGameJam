@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ElementSymbol
   DisplayName: Holy
   Type: 6
-  Icon: {fileID: 21300000, guid: 135b17ce49e1bd84eb6aa0ffb09393fa, type: 2}
+  Icon: {fileID: 1039208501632033301, guid: f8adecbb5db6d2d41aa713e042d49a44, type: 3}
   AppliedEffect: {fileID: 11400000, guid: af2da377f28da0e4e837aab753cde888, type: 2}
   AppliesEffectToAttacker: 1
   BoostedWeapon: {fileID: 0}

@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b99c7e2e4cf62b54d9aa10cc161e08a0, type: 3}
   m_Name: Passive_Reflect
   m_EditorClassIdentifier: Assembly-CSharp::PassiveSO
-  PassiveName: Defense Up
-  Description: buff on combat start
+  PassiveName: Holy Shield
+  Description: Gain a shield that reflects damage at the start of combat
   Trigger: 0
   RequiredEnemyType: {fileID: 0}
   RequiredElement: 0

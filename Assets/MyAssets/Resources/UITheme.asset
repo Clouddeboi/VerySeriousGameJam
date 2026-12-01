@@ -26,7 +26,7 @@ MonoBehaviour:
   ButtonTextColor: {r: 1, g: 1, b: 1, a: 1}
   CardSprite: {fileID: 0}
   CardColor: {r: 0.25, g: 0.3, b: 0.45, a: 1}
-  CardSelectedColor: {r: 0.85, g: 0.65, b: 0.15, a: 1}
+  CardSelectedColor: {r: 0.381132, g: 0.36330673, b: 0.31856883, a: 1}
   CardLockedColor: {r: 0.15, g: 0.15, b: 0.17, a: 1}
   CardLockedTextColor: {r: 1, g: 1, b: 1, a: 0.35}
   TextColor: {r: 1, g: 1, b: 1, a: 1}
@@ -39,9 +39,23 @@ MonoBehaviour:
   HPTextOutlineColor: {r: 0, g: 0, b: 0, a: 1}
   HPTextOutlineWidth: 0.3
   TargetBorderSprite: {fileID: 0}
-  TargetBorderColor: {r: 0.6226415, g: 0.5542161, b: 0.21028832, a: 0.60784316}
+  TargetBorderColor: {r: 0.24147382, g: 0.3207547, b: 0.31792325, a: 0.73333335}
   TargetBorderWidth: 0.05
   TargetBorderPadding: 0.1
   TurnFlashColor: {r: 0, g: 0, b: 0, a: 1}
   TurnFlashMaxAlpha: 0.75
-  TurnFlashSpeed: 3
+  TurnFlashSpeed: 2
+  ButtonHoverTint: {r: 1, g: 0.92, b: 0.6, a: 1}
+  ButtonPressedTint: {r: 0.7, g: 0.7, b: 0.7, a: 1}
+  ButtonHoverScale: 1.08
+  ButtonHoverScaleSpeed: 14
+  SfxVolume: 1
+  HoverSfx: {fileID: 0}
+  ClickSfx: {fileID: 0}
+  BackSfx: {fileID: 0}
+  SelectSfx: {fileID: 0}
+  LockedSfx: {fileID: 0}
+  StartRunSfx: {fileID: 0}
+  PartyJoinSfx: {fileID: 0}
+  ReplaceSfx: {fileID: 0}
+  ErrorSfx: {fileID: 0}

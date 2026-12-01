@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Passive_Immunity
   m_EditorClassIdentifier: Assembly-CSharp::PassiveSO
   PassiveName: Immunity!
-  Description: 
+  Description: Become Immune to De-Buffs at the start of combat
   Trigger: 0
   RequiredEnemyType: {fileID: 0}
   RequiredElement: 0

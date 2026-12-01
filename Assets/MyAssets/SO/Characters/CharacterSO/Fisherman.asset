@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Fisherman
   m_EditorClassIdentifier: Assembly-CSharp::Character
   CharacterName: Fisherman
-  Description: Fisherman
-  Portrait: {fileID: 21300000, guid: 9bc049e303031104f9331a4444ace138, type: 2}
+  Description: A Drunk Fisherman. Idk why he is even here...
+  Portrait: {fileID: 2909642678245802715, guid: f8adecbb5db6d2d41aa713e042d49a44, type: 3}
   Role: {fileID: 11400000, guid: 7e4ed024855e2c24f9c0404372e3e942, type: 2}
   MaxHP: 70
   DamageMultiplier: 1

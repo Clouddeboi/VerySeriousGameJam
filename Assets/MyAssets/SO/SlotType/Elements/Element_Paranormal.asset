@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ElementSymbol
   DisplayName: Paranormal
   Type: 7
-  Icon: {fileID: 21300000, guid: 4577b00f8c2e25f4380ebaffb28334a7, type: 2}
+  Icon: {fileID: -764389094587833999, guid: f8adecbb5db6d2d41aa713e042d49a44, type: 3}
   AppliedEffect: {fileID: 11400000, guid: 2260e753bc86c13419832a378e29c144, type: 2}
   AppliesEffectToAttacker: 0
   BoostedWeapon: {fileID: 0}

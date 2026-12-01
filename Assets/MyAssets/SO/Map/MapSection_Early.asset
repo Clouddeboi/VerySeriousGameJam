@@ -23,7 +23,7 @@ MonoBehaviour:
   ShopRooms:
   - {fileID: 11400000, guid: 1f46a91c04b9a244b9f526b3eed9cedf, type: 2}
   RecruitmentRooms: []
-  CombatWeight: 60
+  CombatWeight: 55
   EliteWeight: 20
-  ShopWeight: 20
-  RecruitmentWeight: 0
+  ShopWeight: 15
+  RecruitmentWeight: 10

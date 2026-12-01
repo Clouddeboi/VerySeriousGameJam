@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSymbol
   DisplayName: Dagger
   BaseDamage: 4
-  BaseHitCount: 1
-  Icon: {fileID: 21300000, guid: 20bd1e267c3f0994f8428cc3f9e3ba97, type: 2}
+  BaseHitCount: 2
+  Icon: {fileID: 3719456918734383030, guid: f8adecbb5db6d2d41aa713e042d49a44, type: 3}

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Assasin
   m_EditorClassIdentifier: Assembly-CSharp::Character
   CharacterName: Assassin
-  Description: Assasin
-  Portrait: {fileID: 21300000, guid: 2366211ee48629446a6f4c7d76d6d860, type: 2}
+  Description: A deadly Assassin.
+  Portrait: {fileID: -3600545124621281606, guid: f8adecbb5db6d2d41aa713e042d49a44, type: 3}
   Role: {fileID: 11400000, guid: 01279030102757f42a236dc5ca26dfab, type: 2}
   MaxHP: 60
   DamageMultiplier: 1

@@ -16,5 +16,5 @@ MonoBehaviour:
   Type: 5
   DebuffsOnHit: []
   BuffToApply: {fileID: 11400000, guid: af2da377f28da0e4e837aab753cde888, type: 2}
-  BuffDurationOverride: 2
+  BuffDurationOverride: 1
   EnemyToSummon: {fileID: 0}

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Modifier_Confusion
   m_EditorClassIdentifier: Assembly-CSharp::ModifierSymbol
   DisplayName: Confusion
-  Icon: {fileID: 21300000, guid: ebdfc1b900cbb8b41bb855413cb86f1e, type: 2}
+  Icon: {fileID: 4201526245519455962, guid: f8adecbb5db6d2d41aa713e042d49a44, type: 3}
   DamageMultiplier: 1
   IsCrit: 0
   CritMultiplier: 1.5
