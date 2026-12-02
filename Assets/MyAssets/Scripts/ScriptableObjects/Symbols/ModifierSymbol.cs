@@ -31,4 +31,7 @@ public class ModifierSymbol : ScriptableObject
     [Header("Self Effects (applied once per attack, not per hit)")]
     public float SelfDamagePercent = 0f;
     public EffectDataSO SelfAppliedEffect;
+
+    [Tooltip("Rolling this modifier counts as 'rolling Confusion' for passives")]
+    public bool IsConfusion = false;
 }

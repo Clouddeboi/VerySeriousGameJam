@@ -10,11 +10,38 @@ public class PartyPassiveHandler : MonoBehaviour
     public void HandleCombatStart(List<EnemyAI> enemies)
     {
         foreach (var member in Party.ActiveMembers)
+            if (member != null) member.BattlePassives.Clear();
+
+        foreach (var member in Party.ActiveMembers)
         {
             if (member == null || member.Health.IsDead) continue;
-            foreach (var passive in member.Data.GetPassivesFor(PassiveTriggerType.OnCombatStart))
+            var passives = new List<PassiveSO>(member.PassivesFor(PassiveTriggerType.OnCombatStart));
+            foreach (var passive in passives)
                 ApplyPassiveEffects(passive, member, null, enemies);
         }
+    }
+
+    // Fires the owner's passives for a trigger. Element-restricted passives only fire for that element.
+    public void Fire(PassiveTriggerType trigger, PartyMember owner,
+        ElementType element = ElementType.None)
+    {
+        if (owner == null || owner.Health.IsDead) return;
+
+        var passives = new List<PassiveSO>(owner.PassivesFor(trigger));
+        foreach (var passive in passives)
+            if (passive.MatchesElement(element))
+                ApplyPassiveEffects(passive, owner, null, null);
+    }
+
+    // Called after an enemy hit lands on a party member
+    public void HandleDamageTaken(PartyMember defender, ElementType element)
+    {
+        if (defender == null) return;
+        Fire(PassiveTriggerType.OnDamageTaken, defender, element);
+
+        if (element != ElementType.None
+            && defender.Data.GetElementalResponse(element) == ElementalResponse.Weak)
+            Fire(PassiveTriggerType.OnWeakElementHit, defender, element);
     }
 
     public PassiveBonuses EvaluateOffensivePassives(PartyMember attacker,
@@ -102,6 +129,30 @@ public class PartyPassiveHandler : MonoBehaviour
         return false;
     }
 
+    private static float HpFraction(PartyMember m) => (float)m.Health.CurrentHP / m.Health.MaxHP;
+
+    private PartyMember PickRandomLivingAlly()
+    {
+        var living = new List<PartyMember>();
+        foreach (var m in Party.ActiveMembers)
+            if (m != null && !m.Health.IsDead) living.Add(m);
+        return living.Count == 0 ? null : living[Random.Range(0, living.Count)];
+    }
+
+    private void GrantRandomPassive(PassiveEffect effect, PartyMember self, List<EnemyAI> allEnemies)
+    {
+        if (effect.RandomPool == null || effect.RandomPool.Length == 0) return;
+
+        var granted = effect.RandomPool[Random.Range(0, effect.RandomPool.Length)];
+        if (granted == null) return;
+
+        self.BattlePassives.Add(granted);
+        Debug.Log($"[Passive] {self.Data.CharacterName} rolled {granted.PassiveName}");
+
+        if (granted.Trigger == PassiveTriggerType.OnCombatStart)
+            ApplyPassiveEffects(granted, self, null, allEnemies);
+    }
+
     private void ApplyPassiveEffects(PassiveSO passive, PartyMember self,
         EnemyAI primaryTarget, List<EnemyAI> allEnemies)
     {
@@ -138,7 +189,36 @@ public class PartyPassiveHandler : MonoBehaviour
                 break;
 
             case PassiveEffectType.HealSelf:
-                self.Health.Heal(effect.HealAmount);
+                self.Health.Heal(effect.HealAmount
+                    + Mathf.RoundToInt(self.Health.MaxHP * effect.HealPercentMaxHP));
+                break;
+
+            case PassiveEffectType.ApplyBuffToAllAllies:
+                if (effect.EffectData != null)
+                    foreach (var ally in Party.ActiveMembers)
+                        if (ally != null && !ally.Health.IsDead)
+                            BuffDebuff.ApplyEffect(ally.Health, effect.EffectData, duration);
+                break;
+
+            case PassiveEffectType.ApplyBuffToRandomAlly:
+                var randomAlly = PickRandomLivingAlly();
+                if (effect.EffectData != null && randomAlly != null)
+                    BuffDebuff.ApplyEffect(randomAlly.Health, effect.EffectData, duration);
+                break;
+
+            case PassiveEffectType.HealLowestAllyPercent:
+                PartyMember lowest = null;
+                foreach (var ally in Party.ActiveMembers)
+                {
+                    if (ally == null || ally.Health.IsDead) continue;
+                    if (lowest == null || HpFraction(ally) < HpFraction(lowest)) lowest = ally;
+                }
+                if (lowest != null)
+                    lowest.Health.Heal(Mathf.RoundToInt(lowest.Health.MaxHP * effect.HealPercentMaxHP));
+                break;
+
+            case PassiveEffectType.GrantRandomPassive:
+                GrantRandomPassive(effect, self, allEnemies);
                 break;
         }
 

@@ -9,6 +9,10 @@ public class PartyMember : MonoBehaviour
     public HealthBarUI HealthBar;
     public EffectGridUI EffectGrid;
 
+    // Passives gained for the current battle only (e.g. Gambler's Dice Roll)
+    public readonly System.Collections.Generic.List<PassiveSO> BattlePassives
+        = new System.Collections.Generic.List<PassiveSO>();
+
     private CameraShake cameraShake;
     private CombatStateMachine combat;
     private SpriteRenderer flashOverlay;
@@ -97,6 +101,15 @@ public class PartyMember : MonoBehaviour
     }
 
     public void PlayAttackAnimation() => Animator?.PlayAttackReaction();
+
+    public System.Collections.Generic.IEnumerable<PassiveSO> PassivesFor(PassiveTriggerType trigger)
+    {
+        if (Data != null && Data.Passives != null)
+            foreach (var p in Data.Passives)
+                if (p != null && p.Trigger == trigger) yield return p;
+        foreach (var p in BattlePassives)
+            if (p != null && p.Trigger == trigger) yield return p;
+    }
 
     private void OnDestroy()
     {

@@ -134,14 +134,23 @@ public class CombatStateMachine : MonoBehaviour
             CurrentPartyMember?.PlayAttackAnimation();
             AudioManager.Instance.PlayPlayerAttack();
             AttackExecution.Execute(attack, CurrentTarget.Health,
-                synergies, Enemies, CurrentTarget.Data, OnPlayerAttackResolved);
+                synergies, Enemies, CurrentTarget.Data,
+                () => OnPlayerAttackResolved(attack.Misses,
+                    result.Modifier != null && result.Modifier.IsConfusion));
         });
     }
 
-    private void OnPlayerAttackResolved()
+    private void OnPlayerAttackResolved(bool wasMiss, bool wasConfusion)
     {
+        var attacker = CurrentPartyMember;
+        if (wasMiss) PassiveHandler.Fire(PassiveTriggerType.OnMiss, attacker);
+        if (wasConfusion) PassiveHandler.Fire(PassiveTriggerType.OnConfusionRolled, attacker);
+
         if (CurrentTarget != null && CurrentTarget.Health.IsDead)
+        {
             HandleEnemyDeath(CurrentTarget);
+            PassiveHandler.Fire(PassiveTriggerType.OnKill, attacker);
+        }
 
         if (TryFinishWithVictory()) return;
 

@@ -75,6 +75,7 @@ public class EnemyAIExecutor : MonoBehaviour
 
             PassiveHandler.HandlePlayerAttacked(partyTarget, actor,
                 new List<EnemyAI>(allEnemies));
+            PassiveHandler.HandleDamageTaken(partyTarget, actor.Data.AttackElement);
         }
 
         if (actor.Data.AttackBehavior != null)
