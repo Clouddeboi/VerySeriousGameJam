@@ -172,6 +172,13 @@ public class PartyManager : MonoBehaviour
         return false;
     }
 
+    // Living members only; dead members are not revived
+    public void HealAllToFull()
+    {
+        foreach (var m in ActiveMembers)
+            if (m != null) m.Health.Heal(m.Health.MaxHP);
+    }
+
     public Health GetActiveHealth() => ActiveMember?.Health;
 
     public PartyMember GetLowestHPMember()

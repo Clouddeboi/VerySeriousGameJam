@@ -20,12 +20,20 @@ public class EnemySpawner : MonoBehaviour
     {
         ClearCurrent();
 
-        int count = room.EnemyCount;
+        // Bosses first so they take the front slot, then elites, then regular enemies, max 4 total
+        var picks = new List<EnemyData>();
+        AddPicks(picks, room.BossPool, room.BossCount);
+        AddPicks(picks, room.ElitePool, room.EliteCount);
+        AddPicks(picks, room.PossibleEnemies, room.EnemyCount);
+        if (picks.Count > 4) picks.RemoveRange(4, picks.Count - 4);
+
+        int count = picks.Count;
+        if (count == 0) return spawned;
         var positions = GetLayoutPositions(count);
 
         for (int i = 0; i < count; i++)
         {
-            EnemyData data = room.PossibleEnemies[Random.Range(0, room.PossibleEnemies.Length)];
+            EnemyData data = picks[i];
 
             GameObject go = Instantiate(EnemyPrefab, EnemyContainer);
             go.transform.localPosition = positions[i];
@@ -44,6 +52,13 @@ public class EnemySpawner : MonoBehaviour
         }
 
         return spawned;
+    }
+
+    private static void AddPicks(List<EnemyData> picks, EnemyData[] pool, int count)
+    {
+        if (pool == null || pool.Length == 0) return;
+        for (int i = 0; i < count; i++)
+            picks.Add(pool[Random.Range(0, pool.Length)]);
     }
 
     private List<Vector3> GetLayoutPositions(int count)

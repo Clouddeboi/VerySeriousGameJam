@@ -4,5 +4,6 @@ public enum MapNodeType
     Elite, 
     Shop, 
     Boss,
-    Recruitment
+    Recruitment,
+    MidBoss
 }

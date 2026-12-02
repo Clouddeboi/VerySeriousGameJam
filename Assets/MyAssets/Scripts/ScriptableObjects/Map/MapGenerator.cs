@@ -5,6 +5,7 @@ public class MapGenerator : MonoBehaviour
 {
     public MapSectionConfigSO[] Sections;
     public RoomDataSO BossRoom;
+    public RoomDataSO MidBossRoom;
 
     public List<List<MapNode>> GenerateMap(out MapNode startNodeRef, out MapNode bossNodeRef)
     {
@@ -42,6 +43,25 @@ public class MapGenerator : MonoBehaviour
 
                 allLayers.Add(currentLayer);
                 previousLayer = currentLayer;
+                globalLayerIndex++;
+            }
+
+            // A single mid boss node closes the middle section, so every later path passes through it
+            if (MidBossRoom != null && sectionIndex == (Sections.Length - 1) / 2 && sectionIndex < Sections.Length - 1)
+            {
+                var midBoss = new MapNode
+                {
+                    Id = "node_midboss",
+                    Type = MapNodeType.MidBoss,
+                    Room = MidBossRoom,
+                    SectionIndex = sectionIndex,
+                    LayerIndex = globalLayerIndex,
+                    Position = new Vector2(globalLayerIndex, 0f)
+                };
+                var midLayer = new List<MapNode> { midBoss };
+                ConnectLayers(previousLayer, midLayer);
+                allLayers.Add(midLayer);
+                previousLayer = midLayer;
                 globalLayerIndex++;
             }
         }

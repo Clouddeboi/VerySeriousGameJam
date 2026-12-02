@@ -8686,6 +8686,7 @@ MonoBehaviour:
   EliteIcon: {fileID: 21300000, guid: 68bae2986a8902f4185e47a90afce8eb, type: 2}
   ShopIcon: {fileID: 21300000, guid: 1f5a42b3eb67602488d51b5c36414072, type: 2}
   BossIcon: {fileID: 21300000, guid: 6cf43c170343ec949945b1f465ef45d5, type: 2}
+  MidBossIcon: {fileID: 21300000, guid: 549cac9b0a7f41d49a0ec7aba739c0ae, type: 2}
   RecruitmentIcon: {fileID: 21300000, guid: a3683553efdf81f46b81e45892ce5122, type: 2}
 --- !u!1 &1111269860
 GameObject:
@@ -9088,6 +9089,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2ed3b298a9ebb3c4fbd31c37bb322031, type: 2}
   - {fileID: 11400000, guid: 32e3876f99e947641a7265fb393ff217, type: 2}
   BossRoom: {fileID: 11400000, guid: 3eaebead1c1688342b8dafffe33dea63, type: 2}
+  MidBossRoom: {fileID: 11400000, guid: 5a62e4aeb9efddc4ab793bd47554a14f, type: 2}
 --- !u!1 &1201450522
 GameObject:
   m_ObjectHideFlags: 0

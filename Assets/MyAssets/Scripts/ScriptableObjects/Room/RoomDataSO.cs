@@ -5,6 +5,14 @@ public class RoomDataSO : ScriptableObject
 {
     public RoomType Type;
     public EnemyData[] PossibleEnemies;
-    [Range(1, 4)] public int EnemyCount = 1;
+    [Header("Regular enemies (PossibleEnemies)")]
+    [Range(0, 4)] public int EnemyCount = 1;
+
+    [Header("Optional extra tiers (boss rooms); total spawned is capped at 4")]
+    public EnemyData[] ElitePool;
+    [Range(0, 4)] public int EliteCount;
+    public EnemyData[] BossPool;
+    [Range(0, 4)] public int BossCount;
+
     public RoomLayoutPreset Layout;
 }

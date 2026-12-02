@@ -20,6 +20,7 @@ public class MapUI : MonoBehaviour
     public Sprite EliteIcon;
     public Sprite ShopIcon;
     public Sprite BossIcon;
+    public Sprite MidBossIcon;
     public Sprite RecruitmentIcon;
 
     private Dictionary<MapNode, MapNodeButton> nodeButtons = new Dictionary<MapNode, MapNodeButton>();
@@ -54,6 +55,7 @@ public class MapUI : MonoBehaviour
                     MapNodeType.Elite => EliteIcon,
                     MapNodeType.Shop => ShopIcon,
                     MapNodeType.Boss => BossIcon,
+                    MapNodeType.MidBoss => MidBossIcon != null ? MidBossIcon : BossIcon,
                     MapNodeType.Recruitment => RecruitmentIcon != null ? RecruitmentIcon : ShopIcon,
                     _ => null
                 };

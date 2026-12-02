@@ -10,12 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e2c9faa11a4c54e4eb5b10ca8077a3df, type: 3}
-  m_Name: Room_Boss
+  m_Name: Room_MidBoss
   m_EditorClassIdentifier: Assembly-CSharp::RoomDataSO
   Type: 4
-  PossibleEnemies:
-  - {fileID: 11400000, guid: 158f804a0a8e8524bb9828a7b59cbc02, type: 2}
-  - {fileID: 11400000, guid: 3f0c5224b3f3146449ad7349de16eee1, type: 2}
-  - {fileID: 11400000, guid: 51dba267518bc514998e684c02e00a5c, type: 2}
-  EnemyCount: 2
+  PossibleEnemies: []
+  EnemyCount: 3
+  ElitePool: []
+  EliteCount: 0
+  BossPool: []
+  BossCount: 1
   Layout: {fileID: 11400000, guid: f371384cc355d3e4e9581499f91129d8, type: 2}

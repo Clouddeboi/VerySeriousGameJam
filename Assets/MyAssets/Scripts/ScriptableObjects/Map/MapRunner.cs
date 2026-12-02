@@ -87,6 +87,9 @@ public class MapRunner : MonoBehaviour
             return;
         }
 
+        if (node.Type == MapNodeType.MidBoss)
+            Party.HealAllToFull();
+
         AudioManager.Instance.PlayExitRoom();
         RunState.Current.RoomsCleared++;
         GameStateManager.SetState(GameState.Map);
