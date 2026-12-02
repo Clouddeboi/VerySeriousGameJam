@@ -6679,7 +6679,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   musicSource: {fileID: 1530319139}
   SFXSource: {fileID: 307066899}
-  backgroundMusic: {fileID: 8300000, guid: f0cbd7461a73c8d4f83a999075546fbe, type: 3}
+  backgroundTracks:
+  - {fileID: 8300000, guid: f0cbd7461a73c8d4f83a999075546fbe, type: 3}
+  - {fileID: 8300000, guid: af456a6ef05122347911a195a1b1ea25, type: 3}
+  - {fileID: 8300000, guid: 2db1217ba068ba343825e3e541bf859e, type: 3}
+  bossMusic: {fileID: 8300000, guid: 961ff12d85297d145941fbd6193aed1e, type: 3}
   slotReelSpin: {fileID: 8300000, guid: df6b3877029547d428e2655ba13f0cd6, type: 3}
   slotResultShown: {fileID: 8300000, guid: 57ef8e4e8d3673a4ba4bcd2678962085, type: 3}
   playerAttack: {fileID: 8300000, guid: 86ea7c045af840142bb75f4fe19acafc, type: 3}
@@ -6691,6 +6695,7 @@ MonoBehaviour:
   exitRoom: {fileID: 8300000, guid: 94c8292f596c1d8438fe35bcffa9d922, type: 3}
   enemyWheelSpin: {fileID: 8300000, guid: 98a135049a2238649b08fbc906f48137, type: 3}
   enemyWheelResult: {fileID: 8300000, guid: b55b4217b303bbb4697285b05ef21d0a, type: 3}
+  spinReady: {fileID: 8300000, guid: ea7f03fe8f69cc547b5e6b57b5c4ece8, type: 3}
 --- !u!1 &857238760
 GameObject:
   m_ObjectHideFlags: 0
@@ -11668,7 +11673,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.7
   m_Pitch: 1
   Loop: 0
   Mute: 0

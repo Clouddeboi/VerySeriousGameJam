@@ -175,6 +175,7 @@ public class CombatStateMachine : MonoBehaviour
             SlotUI.RefreshLockIcons();
             SlotUI.ResetReelsToIdle();
             CurrentState = CombatState.SelectingTarget;
+            AudioManager.Instance.PlaySpinReady();
             Debug.Log($"[Combat] {CurrentPartyMember?.Data.CharacterName}'s turn — select a target.");
         }
     }
@@ -270,6 +271,7 @@ public class CombatStateMachine : MonoBehaviour
         SlotUI.RefreshLockIcons();
         SlotUI.ResetReelsToIdle();
         CurrentState = CombatState.SelectingTarget;
+        AudioManager.Instance.PlaySpinReady();
         Debug.Log($"[Combat] New round. {CurrentPartyMember?.Data.CharacterName}'s turn — select a target.");
     }
 

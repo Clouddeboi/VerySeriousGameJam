@@ -9,7 +9,9 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioSource SFXSource;
 
     [Header("---Music Clips---")]
-    [SerializeField] private AudioClip backgroundMusic;
+    [Tooltip("Shuffled and played one after another")]
+    [SerializeField] private AudioClip[] backgroundTracks;
+    [SerializeField] private AudioClip bossMusic;
 
     [Header("---SFX Clips---")]
     [SerializeField] private AudioClip slotReelSpin;
@@ -23,6 +25,11 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip exitRoom;
     [SerializeField] private AudioClip enemyWheelSpin;
     [SerializeField] private AudioClip enemyWheelResult;
+    [SerializeField] private AudioClip spinReady;
+
+    private readonly System.Collections.Generic.List<AudioClip> queue = new System.Collections.Generic.List<AudioClip>();
+    private AudioClip lastPlayed;
+    private bool playlistActive;
 
     private void Awake()
     {
@@ -32,13 +39,54 @@ public class AudioManager : MonoBehaviour
 
     private void Start()
     {
-        //Play background music
-        if (backgroundMusic != null)
+        ResumePlaylist();
+    }
+
+    private void Update()
+    {
+        if (playlistActive && !musicSource.isPlaying && Application.isFocused)
+            PlayNextTrack();
+    }
+
+    // Starts the shuffled playlist, or does nothing if it is already running
+    public void ResumePlaylist()
+    {
+        if (playlistActive || backgroundTracks == null || backgroundTracks.Length == 0) return;
+        playlistActive = true;
+        PlayNextTrack();
+    }
+
+    public void PlayBossMusic()
+    {
+        if (bossMusic == null) return;
+        playlistActive = false;
+        musicSource.Stop();
+        musicSource.clip = bossMusic;
+        musicSource.loop = true;
+        musicSource.Play();
+    }
+
+    // Each track plays once per shuffle; no immediate repeat across reshuffles
+    private void PlayNextTrack()
+    {
+        if (queue.Count == 0)
         {
-            musicSource.clip = backgroundMusic;
-            musicSource.loop = true;
-            musicSource.Play();
+            queue.AddRange(backgroundTracks);
+            for (int i = queue.Count - 1; i > 0; i--)
+            {
+                int j = Random.Range(0, i + 1);
+                (queue[i], queue[j]) = (queue[j], queue[i]);
+            }
+            if (queue.Count > 1 && queue[queue.Count - 1] == lastPlayed)
+                (queue[0], queue[queue.Count - 1]) = (queue[queue.Count - 1], queue[0]);
         }
+
+        lastPlayed = queue[queue.Count - 1];
+        queue.RemoveAt(queue.Count - 1);
+        if (lastPlayed == null) return;
+        musicSource.clip = lastPlayed;
+        musicSource.loop = false;
+        musicSource.Play();
     }
 
     //Play a specific music clip
@@ -72,4 +120,5 @@ public class AudioManager : MonoBehaviour
     public void PlayExitRoom() => PlaySFX(exitRoom);
     public void PlayEnemyWheelSpin() => PlaySFX(enemyWheelSpin);
     public void PlayEnemyWheelResult() => PlaySFX(enemyWheelResult);
+    public void PlaySpinReady() => PlaySFX(spinReady);
 }

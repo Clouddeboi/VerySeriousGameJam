@@ -27,7 +27,9 @@ public class RoomSystem : MonoBehaviour
             if (room.Type == RoomType.Recruitment) LayoutController.HideForOverlay();
             else LayoutController.ApplyLayout(room.Layout);
             AudioManager.Instance.PlayEnterRoom();
-            
+            if (room.Type == RoomType.Boss) AudioManager.Instance.PlayBossMusic();
+            else AudioManager.Instance.ResumePlaylist();
+
             if (room.Type == RoomType.Combat || room.Type == RoomType.Elite || room.Type == RoomType.Boss)
             {
                 var enemies = Spawner.SpawnForRoom(room);
