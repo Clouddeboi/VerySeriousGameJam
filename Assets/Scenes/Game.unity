@@ -6680,10 +6680,31 @@ MonoBehaviour:
   musicSource: {fileID: 1530319139}
   SFXSource: {fileID: 307066899}
   backgroundTracks:
-  - {fileID: 8300000, guid: f0cbd7461a73c8d4f83a999075546fbe, type: 3}
-  - {fileID: 8300000, guid: af456a6ef05122347911a195a1b1ea25, type: 3}
-  - {fileID: 8300000, guid: 2db1217ba068ba343825e3e541bf859e, type: 3}
-  bossMusic: {fileID: 8300000, guid: 961ff12d85297d145941fbd6193aed1e, type: 3}
+  - {fileID: 8300000, guid: c04b546e52e18864392b81fbc4948c07, type: 3}
+  - {fileID: 8300000, guid: 720fe73f2118d0c46b99f6626b93333d, type: 3}
+  - {fileID: 8300000, guid: 25ffd9203321b3840a8ded7152394b8f, type: 3}
+  - {fileID: 8300000, guid: ad4a889944bf4e146b7e4fb7302bf36a, type: 3}
+  - {fileID: 8300000, guid: 4f027eba9165bf3408b14a65aed45489, type: 3}
+  - {fileID: 8300000, guid: 95e34e18f2537db40ba9092ccc4234cd, type: 3}
+  - {fileID: 8300000, guid: ffb3bfe114647174e8b3c04271368b5f, type: 3}
+  - {fileID: 8300000, guid: 8204c84809242d64e85cf8b44d93a7f7, type: 3}
+  - {fileID: 8300000, guid: 7b8f235a7b51d294e8db82c536daa582, type: 3}
+  - {fileID: 8300000, guid: 0acef046ce8685647bcb2c61f5db2423, type: 3}
+  - {fileID: 8300000, guid: 2049ec01b0e08f14ba8e8db30172b235, type: 3}
+  - {fileID: 8300000, guid: 1e353e10118f0494fb79fe2873a7c534, type: 3}
+  - {fileID: 8300000, guid: c925a83e509659f45908f4fb7bc4a44a, type: 3}
+  - {fileID: 8300000, guid: ab2d2eca4de67a8429127ed575bd1f9a, type: 3}
+  - {fileID: 8300000, guid: 863ec173cad067446acde262d64770aa, type: 3}
+  - {fileID: 8300000, guid: 2f7fd37bc9994b54281d1b79a8a3fa8f, type: 3}
+  - {fileID: 8300000, guid: 701a2e2b4a61bb24aafffb2f0a522dd3, type: 3}
+  - {fileID: 8300000, guid: 3cb7511e210f26e438d238d0985b0d11, type: 3}
+  - {fileID: 8300000, guid: 9eb1f1be1cee00442a22d93ea940b50b, type: 3}
+  - {fileID: 8300000, guid: de2ee185875139243be3b8ab148b63d7, type: 3}
+  - {fileID: 8300000, guid: 027a66b48e9c28b408a81321741899d4, type: 3}
+  - {fileID: 8300000, guid: fb609a2217a75f74c9fd40a5a11824e2, type: 3}
+  - {fileID: 8300000, guid: 11873d672d92d8245a3fca26ab1a0850, type: 3}
+  - {fileID: 8300000, guid: d5723e1c87df8244f92f38ad969c7a4e, type: 3}
+  bossMusic: {fileID: 8300000, guid: eb7226d3ff8b0824688d389f1dd29ccf, type: 3}
   slotReelSpin: {fileID: 8300000, guid: df6b3877029547d428e2655ba13f0cd6, type: 3}
   slotResultShown: {fileID: 8300000, guid: 57ef8e4e8d3673a4ba4bcd2678962085, type: 3}
   playerAttack: {fileID: 8300000, guid: 86ea7c045af840142bb75f4fe19acafc, type: 3}
