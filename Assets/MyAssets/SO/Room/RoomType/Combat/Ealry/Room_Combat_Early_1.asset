@@ -21,5 +21,15 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3004a5833de03ba4c93fbae70d5c65c0, type: 2}
   - {fileID: 11400000, guid: ff6361d775033f245ab0fbbec8eb66a4, type: 2}
   - {fileID: 11400000, guid: c8659a0ea3c7ede45a6c20718d9cbc1a, type: 2}
+  - {fileID: 11400000, guid: 1b45016bdad72d94fa82cdfba35817ff, type: 2}
+  - {fileID: 11400000, guid: 5947e1ae475864e428f985fe95e05d57, type: 2}
+  - {fileID: 11400000, guid: 351821aba422ec443b1c5a696cac99eb, type: 2}
+  - {fileID: 11400000, guid: 5ddcf7158c9a6064e881abb9edd45a12, type: 2}
+  - {fileID: 11400000, guid: 67128cfd733cdf446919200749c3317c, type: 2}
+  - {fileID: 11400000, guid: 0d2f331feaddfa1439e188195146923d, type: 2}
   EnemyCount: 1
+  ElitePool: []
+  EliteCount: 0
+  BossPool: []
+  BossCount: 0
   Layout: {fileID: 11400000, guid: f371384cc355d3e4e9581499f91129d8, type: 2}

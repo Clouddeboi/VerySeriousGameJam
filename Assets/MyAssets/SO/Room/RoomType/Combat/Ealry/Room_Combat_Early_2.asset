@@ -14,15 +14,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoomDataSO
   Type: 0
   PossibleEnemies:
-  - {fileID: 11400000, guid: 1897899ef5188ff49b309a24f453b2d4, type: 2}
   - {fileID: 11400000, guid: 37fb92d9a2f3aa04e8b8aa48ead32450, type: 2}
+  - {fileID: 11400000, guid: 1897899ef5188ff49b309a24f453b2d4, type: 2}
   - {fileID: 11400000, guid: 79edfa6668126ab489838ffd9f1fb4a7, type: 2}
   - {fileID: 11400000, guid: 9aff522752797d749ad0272d8c33eb29, type: 2}
+  - {fileID: 11400000, guid: 3004a5833de03ba4c93fbae70d5c65c0, type: 2}
+  - {fileID: 11400000, guid: ff6361d775033f245ab0fbbec8eb66a4, type: 2}
+  - {fileID: 11400000, guid: c8659a0ea3c7ede45a6c20718d9cbc1a, type: 2}
+  - {fileID: 11400000, guid: 1b45016bdad72d94fa82cdfba35817ff, type: 2}
+  - {fileID: 11400000, guid: 5947e1ae475864e428f985fe95e05d57, type: 2}
+  - {fileID: 11400000, guid: 351821aba422ec443b1c5a696cac99eb, type: 2}
   - {fileID: 11400000, guid: 5ddcf7158c9a6064e881abb9edd45a12, type: 2}
-  - {fileID: 11400000, guid: 0c12a2908bbfa2a4091db3b2bae160e7, type: 2}
-  - {fileID: 11400000, guid: 1553b0bbfff094b468f15e16df1e0a7e, type: 2}
-  - {fileID: 11400000, guid: 1553b0bbfff094b468f15e16df1e0a7e, type: 2}
-  - {fileID: 11400000, guid: 0d2f331feaddfa1439e188195146923d, type: 2}
   - {fileID: 11400000, guid: 67128cfd733cdf446919200749c3317c, type: 2}
+  - {fileID: 11400000, guid: 0d2f331feaddfa1439e188195146923d, type: 2}
   EnemyCount: 2
+  ElitePool: []
+  EliteCount: 0
+  BossPool: []
+  BossCount: 0
   Layout: {fileID: 11400000, guid: f371384cc355d3e4e9581499f91129d8, type: 2}

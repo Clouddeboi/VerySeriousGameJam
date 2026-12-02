@@ -10,25 +10,30 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 69fc5bc385d25be44baef2a419aa279b, type: 3}
-  m_Name: Enemy_Elite_2
+  m_Name: Enemy_Elite_TheEye
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
-  EnemyName: Goblin King
-  Portrait: {fileID: 21300000, guid: 988508c2edca5124f90ef903484c85f3, type: 2}
-  Types:
-  - {fileID: 11400000, guid: 4573b658234ee164e9b635fda90e407e, type: 2}
+  EnemyName: The Eye
+  Portrait: {fileID: 21300000, guid: e21deb83eb3cec144af380b01b408361, type: 2}
+  Types: []
   Faction: {fileID: 0}
   Role: {fileID: 0}
-  BaseMaxHP: 30
-  BaseAttackDamage: 5
-  HealAmount: 15
-  AttackElement: 5
+  BaseMaxHP: 45
+  BaseAttackDamage: 9
+  HealAmount: 20
+  AttackElement: 0
   ImmuneToOneShot: 0
-  AttackWeight: 60
-  MissWeight: 10
-  HealWeight: 30
+  AttackWeight: 50
+  MissWeight: 25
+  HealWeight: 25
   SupportWeight: 10
   AttackBehavior: {fileID: 0}
   HealBehavior: {fileID: 11400000, guid: a6d431101eb60354b9b721f2833f61b8, type: 2}
   SupportBehavior: {fileID: 11400000, guid: 41e6baa2db90a2042a1fa6b556b6706d, type: 2}
-  AffinityOverrides: []
-  TargetStrategy: 4
+  AffinityOverrides:
+  - Element: 1
+    Response: 1
+  - Element: 6
+    Response: 1
+  - Element: 2
+    Response: 2
+  TargetStrategy: 0

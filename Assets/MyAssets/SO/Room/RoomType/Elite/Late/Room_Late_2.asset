@@ -13,11 +13,14 @@ MonoBehaviour:
   m_Name: Room_Late_2
   m_EditorClassIdentifier: Assembly-CSharp::RoomDataSO
   Type: 1
-  PossibleEnemies:
-  - {fileID: 11400000, guid: bb2197eddfde36f4bacbc31a7b84b69a, type: 2}
-  - {fileID: 11400000, guid: 13db6426681c64b4f8abe6ad1d166ace, type: 2}
-  - {fileID: 11400000, guid: 7aa0e9d10bfcf7644a4568778fd945b8, type: 2}
-  - {fileID: 11400000, guid: ab735c72c432082449f188dba1803e8a, type: 2}
-  - {fileID: 11400000, guid: b3d2dceb463f40f4a9eae79dd85e55b4, type: 2}
+  PossibleEnemies: []
   EnemyCount: 3
+  ElitePool:
+  - {fileID: 11400000, guid: b3d2dceb463f40f4a9eae79dd85e55b4, type: 2}
+  - {fileID: 11400000, guid: ab735c72c432082449f188dba1803e8a, type: 2}
+  - {fileID: 11400000, guid: fc967e18a9be4bd428a0e97f8ec6efc4, type: 2}
+  - {fileID: 11400000, guid: 2084995924c581c4388f5eb31b8231c7, type: 2}
+  EliteCount: 3
+  BossPool: []
+  BossCount: 0
   Layout: {fileID: 11400000, guid: f371384cc355d3e4e9581499f91129d8, type: 2}

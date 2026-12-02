@@ -10,25 +10,25 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 69fc5bc385d25be44baef2a419aa279b, type: 3}
-  m_Name: Enemy_Elite_1
+  m_Name: Enemy_Elite_Angel
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
-  EnemyName: Red Demon Baby
-  Portrait: {fileID: 21300000, guid: cc5f53999106b994aa176e349547d90d, type: 2}
+  EnemyName: Angel
+  Portrait: {fileID: 21300000, guid: fb20eb59ef7a9824bb31fa9aecdf0095, type: 2}
   Types:
-  - {fileID: 11400000, guid: f3c34833d3059f144b1e8e3edcaea80b, type: 2}
+  - {fileID: 11400000, guid: 69e2937962855a24b87f776fa472f553, type: 2}
   Faction: {fileID: 0}
   Role: {fileID: 0}
-  BaseMaxHP: 25
-  BaseAttackDamage: 12
-  HealAmount: 0
-  AttackElement: 0
+  BaseMaxHP: 100
+  BaseAttackDamage: 7
+  HealAmount: 50
+  AttackElement: 6
   ImmuneToOneShot: 0
-  AttackWeight: 80
-  MissWeight: 20
-  HealWeight: 0
-  SupportWeight: 0
-  AttackBehavior: {fileID: 11400000, guid: 9fea9da5d4e3ef64da88420ec2784b75, type: 2}
+  AttackWeight: 45
+  MissWeight: 10
+  HealWeight: 40
+  SupportWeight: 15
+  AttackBehavior: {fileID: 0}
   HealBehavior: {fileID: 0}
   SupportBehavior: {fileID: 0}
   AffinityOverrides: []
-  TargetStrategy: 3
+  TargetStrategy: 2
