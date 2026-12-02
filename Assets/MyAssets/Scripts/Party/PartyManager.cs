@@ -184,13 +184,14 @@ public class PartyManager : MonoBehaviour
     public PartyMember GetLowestHPMember()
     {
         PartyMember lowest = null;
-        int lowestHP = int.MaxValue;
+        float lowestPct = float.MaxValue;
         foreach (var m in ActiveMembers)
         {
             if (m == null || m.Health.IsDead) continue;
-            if (m.Health.CurrentHP < lowestHP)
+            float pct = (float)m.Health.CurrentHP / m.Health.MaxHP;
+            if (pct < lowestPct)
             {
-                lowestHP = m.Health.CurrentHP;
+                lowestPct = pct;
                 lowest = m;
             }
         }

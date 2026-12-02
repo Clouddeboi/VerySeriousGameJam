@@ -197,16 +197,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SlotReelVisual
   IconImage: {fileID: 884776900}
   SpinSprites:
-  - {fileID: 21300000, guid: 3b7dfea0e34700247896a0efdd51cb39, type: 2}
-  - {fileID: 21300000, guid: 21bc92e4fd5617044b57105639458e96, type: 2}
-  - {fileID: 21300000, guid: 75983e2eff5eedb4187d48afa6906b8e, type: 2}
-  - {fileID: 21300000, guid: eee429204dbf8e24b9fc34cb145f30fa, type: 2}
-  - {fileID: 21300000, guid: ebdfc1b900cbb8b41bb855413cb86f1e, type: 2}
-  - {fileID: 21300000, guid: 66c7e49df5d80f0469189f47bfe3508a, type: 2}
-  - {fileID: 21300000, guid: dbf78d05739709e4d893473b149e61be, type: 2}
-  - {fileID: 21300000, guid: 6a8539a102a5d05409e9195e33ad70e5, type: 2}
-  - {fileID: 21300000, guid: 87d78228f4dc7db47b0619ee8ed5affd, type: 2}
-  - {fileID: 21300000, guid: 3c35c45adb08c0644af3c667f4a50c86, type: 2}
+  - {fileID: -7839316960630621059, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
+  - {fileID: 7369050351204292348, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
+  - {fileID: 8849349011847109826, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
+  - {fileID: 4201526245519455962, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
+  - {fileID: 8766881873171096968, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
+  - {fileID: 1911076523570407259, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
+  - {fileID: 5107807210689817074, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
+  - {fileID: 4040790934531324270, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
+  - {fileID: 265318071383432578, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
   SpinDuration: 0.6
   SpinFrameRate: 0.05
   ImpactScaleMultiplier: 1.4
@@ -7183,6 +7182,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: eba465b4ab902074ca60b5c3e3e5759b, type: 2}
   - {fileID: 11400000, guid: e79bb3d34454ecc47bb3b9621d1343dd, type: 2}
   - {fileID: 11400000, guid: c5929b1d9051f2848840588dd04e7680, type: 2}
+  - {fileID: 11400000, guid: a6f5f3c6bbbc86e4eb7a15e7a73c0613, type: 2}
+  - {fileID: 11400000, guid: 30f184e648f59954eb0850ab570f07f0, type: 2}
+  - {fileID: 11400000, guid: d1fa7482f97516049b9a857fdfe28b3b, type: 2}
+  - {fileID: 11400000, guid: 983dc5aa710191b44b9848104467c7c5, type: 2}
   Currency: {fileID: 543704088}
   SlotMachine: {fileID: 2120195890}
   ChoiceUI: {fileID: 364012083}
@@ -7507,21 +7510,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShopSystem
   ShopPool:
-  - {fileID: 11400000, guid: 18f2fe15734c7c047b1dcb2e34ac7d39, type: 2}
-  - {fileID: 11400000, guid: be49de2952a0c87458a22a749b1a62c7, type: 2}
-  - {fileID: 11400000, guid: ff6f1002d82b20648a21477a53965feb, type: 2}
-  - {fileID: 11400000, guid: 3c02b6a7e4fa2684e944f005f68a841a, type: 2}
-  - {fileID: 11400000, guid: da7d1c437a850184aa167f78e3683219, type: 2}
-  - {fileID: 11400000, guid: 44853afdb193a054a9ea1dd87db83693, type: 2}
-  - {fileID: 11400000, guid: efb69d80a38aac347ba411b995066fb1, type: 2}
-  - {fileID: 11400000, guid: bf73f3a9533e66a46a8ed9f508652ebd, type: 2}
-  - {fileID: 11400000, guid: 57ed0c12a2ce14e41afa3c4355b198f0, type: 2}
-  - {fileID: 11400000, guid: 259adb5a9d3cb534c9841c561bdb29dc, type: 2}
   - {fileID: 11400000, guid: 8e5eed9ed728f164583fd21f846734bc, type: 2}
   - {fileID: 11400000, guid: 5158a848de7a6ad48b2f625030fe2ff0, type: 2}
   - {fileID: 11400000, guid: 42bed235859ce8b4393c98854ea7d839, type: 2}
   - {fileID: 11400000, guid: 9a62b3364d9815140b34bf8fc9044699, type: 2}
   - {fileID: 11400000, guid: de5343377d73ba844bfc4044744047f5, type: 2}
+  - {fileID: 11400000, guid: 1254e24d38efa2f4992537d29678327e, type: 2}
+  - {fileID: 11400000, guid: 7ce67ab4c2a58b949beba5f44b2e7d79, type: 2}
+  - {fileID: 11400000, guid: afe245a8ed277464ebe5bc68bbc5cc18, type: 2}
+  - {fileID: 11400000, guid: 28ad694c138053b438566c23cedd66a2, type: 2}
+  - {fileID: 11400000, guid: 96a6f2c1eb9ab7b479e9bc39cf13454a, type: 2}
   Currency: {fileID: 543704088}
   RewardSystem: {fileID: 882142841}
   UI: {fileID: 1526940679}
@@ -8865,13 +8863,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SlotReelVisual
   IconImage: {fileID: 168074113}
   SpinSprites:
-  - {fileID: 21300000, guid: b9887bdcdb00bbc4a873f8201d38deed, type: 2}
-  - {fileID: 21300000, guid: b6b5052d2f90f6b41a70a554623974a7, type: 2}
-  - {fileID: 21300000, guid: bb9d7eb4237da0c4498bacfdadba826f, type: 2}
-  - {fileID: 21300000, guid: dab35d46331bf9b43ae13af624f00fcc, type: 2}
-  - {fileID: 21300000, guid: 4577b00f8c2e25f4380ebaffb28334a7, type: 2}
-  - {fileID: 21300000, guid: b4314aa1079656c4f8f6b37c39bc58e8, type: 2}
-  - {fileID: 21300000, guid: 135b17ce49e1bd84eb6aa0ffb09393fa, type: 2}
+  - {fileID: -7964032654279601083, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
+  - {fileID: 4270320890185062059, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
+  - {fileID: 1623302511147130293, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
+  - {fileID: -936095372398364424, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
+  - {fileID: -764389094587833999, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
+  - {fileID: -5034401008587246926, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
+  - {fileID: 1039208501632033301, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
+  - {fileID: 5778662091005612396, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
   SpinDuration: 0.6
   SpinFrameRate: 0.05
   ImpactScaleMultiplier: 1.4
@@ -11696,7 +11695,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 0.7
+  m_Volume: 0.5
   m_Pitch: 1
   Loop: 0
   Mute: 0

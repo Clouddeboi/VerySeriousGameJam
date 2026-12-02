@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f5b4a19cca13e14eaf845b153cb5fbf, type: 3}
+  m_Name: Reward_ParanormalOdds
+  m_EditorClassIdentifier: Assembly-CSharp::RewardData
+  DisplayName: Paranormal Chance Up +10
+  Type: 1
+  Icon: {fileID: -764389094587833999, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
+  GoldAmount: 0
+  TargetWeapon: {fileID: 0}
+  TargetElement: {fileID: 11400000, guid: cf307215e093f73428b8f14aa3fc12e4, type: 2}
+  WeightDelta: 10
+  HealAmount: 0
