@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69fc5bc385d25be44baef2a419aa279b, type: 3}
+  m_Name: Enemy_Siren
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  EnemyName: Siren
+  Portrait: {fileID: 21300000, guid: ff37e3c5f7370534b994de1eab173cf2, type: 2}
+  Types:
+  - {fileID: 11400000, guid: f3568ba055a7d454cafe40500b397262, type: 2}
+  Faction: {fileID: 0}
+  Role: {fileID: 0}
+  BaseMaxHP: 40
+  BaseAttackDamage: 9
+  HealAmount: 15
+  AttackElement: 4
+  ImmuneToOneShot: 0
+  AttackWeight: 40
+  MissWeight: 20
+  HealWeight: 20
+  SupportWeight: 20
+  AttackBehavior: {fileID: 0}
+  HealBehavior: {fileID: 11400000, guid: a6d431101eb60354b9b721f2833f61b8, type: 2}
+  SupportBehavior: {fileID: 11400000, guid: 41e6baa2db90a2042a1fa6b556b6706d, type: 2}
+  AffinityOverrides: []
+  TargetStrategy: 0

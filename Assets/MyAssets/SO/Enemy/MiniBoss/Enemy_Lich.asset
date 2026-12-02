@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69fc5bc385d25be44baef2a419aa279b, type: 3}
+  m_Name: Enemy_Lich
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  EnemyName: Lich
+  Portrait: {fileID: 21300000, guid: 19f9b6bf7ad0db54ea016636ad22ad23, type: 2}
+  Types:
+  - {fileID: 11400000, guid: 3794553c77c8dea4da3bf3fa5a256cc4, type: 2}
+  Faction: {fileID: 0}
+  Role: {fileID: 0}
+  BaseMaxHP: 95
+  BaseAttackDamage: 40
+  HealAmount: 25
+  AttackElement: 7
+  ImmuneToOneShot: 1
+  AttackWeight: 50
+  MissWeight: 15
+  HealWeight: 20
+  SupportWeight: 15
+  AttackBehavior: {fileID: 0}
+  HealBehavior: {fileID: 11400000, guid: a6d431101eb60354b9b721f2833f61b8, type: 2}
+  SupportBehavior: {fileID: 11400000, guid: 41e6baa2db90a2042a1fa6b556b6706d, type: 2}
+  AffinityOverrides: []
+  TargetStrategy: 0

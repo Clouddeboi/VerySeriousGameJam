@@ -18,8 +18,10 @@ MonoBehaviour:
   Faction: {fileID: 0}
   Role: {fileID: 0}
   BaseMaxHP: 250
-  BaseAttackDamage: 25
+  BaseAttackDamage: 30
   HealAmount: 0
+  AttackElement: 3
+  ImmuneToOneShot: 1
   AttackWeight: 90
   MissWeight: 10
   HealWeight: 0
@@ -27,5 +29,11 @@ MonoBehaviour:
   AttackBehavior: {fileID: 11400000, guid: 2e298c581c229fc418f77ffc942d7007, type: 2}
   HealBehavior: {fileID: 0}
   SupportBehavior: {fileID: 0}
-  AffinityOverrides: []
+  AffinityOverrides:
+  - Element: 1
+    Response: 1
+  - Element: 8
+    Response: 1
+  - Element: 3
+    Response: 2
   TargetStrategy: 0

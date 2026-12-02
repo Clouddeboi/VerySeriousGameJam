@@ -14,12 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   EnemyName: Skeleton
   Portrait: {fileID: 21300000, guid: 480d5af94b2c6f94d9cc86d2b1c7b083, type: 2}
-  Types: []
+  Types:
+  - {fileID: 11400000, guid: 841a9ce58b3b8304f90e7214fdfded83, type: 2}
   Faction: {fileID: 0}
   Role: {fileID: 0}
   BaseMaxHP: 25
   BaseAttackDamage: 5
   HealAmount: 5
+  AttackElement: 5
+  ImmuneToOneShot: 0
   AttackWeight: 70
   MissWeight: 10
   HealWeight: 20

@@ -18,3 +18,7 @@ MonoBehaviour:
     Response: 3
   - Element: 4
     Response: 1
+  - Element: 2
+    Response: 2
+  - Element: 6
+    Response: 1

@@ -14,12 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   EnemyName: Goblin Miner
   Portrait: {fileID: 21300000, guid: 53f508cfa41c26d4d94ee41ff5e50e4f, type: 2}
-  Types: []
+  Types:
+  - {fileID: 11400000, guid: 4573b658234ee164e9b635fda90e407e, type: 2}
   Faction: {fileID: 0}
   Role: {fileID: 0}
   BaseMaxHP: 25
   BaseAttackDamage: 7
   HealAmount: 2
+  AttackElement: 0
+  ImmuneToOneShot: 0
   AttackWeight: 70
   MissWeight: 10
   HealWeight: 20

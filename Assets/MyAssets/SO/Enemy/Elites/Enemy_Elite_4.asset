@@ -14,12 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   EnemyName: Elite Knight
   Portrait: {fileID: 21300000, guid: 882997a92ac9f60418b763adbefc7909, type: 2}
-  Types: []
+  Types:
+  - {fileID: 11400000, guid: 430b626e9ce265b4ba4f4593ead5562c, type: 2}
   Faction: {fileID: 0}
   Role: {fileID: 0}
   BaseMaxHP: 80
-  BaseAttackDamage: 15
+  BaseAttackDamage: 17
   HealAmount: 10
+  AttackElement: 3
+  ImmuneToOneShot: 0
   AttackWeight: 70
   MissWeight: 10
   HealWeight: 20

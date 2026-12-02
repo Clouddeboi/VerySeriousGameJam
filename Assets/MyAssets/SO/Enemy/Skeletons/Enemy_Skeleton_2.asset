@@ -14,12 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   EnemyName: Two-Headed Skeleton
   Portrait: {fileID: 21300000, guid: f84aeb5110f95e145a6ed2acd64151b6, type: 2}
-  Types: []
+  Types:
+  - {fileID: 11400000, guid: 841a9ce58b3b8304f90e7214fdfded83, type: 2}
   Faction: {fileID: 0}
   Role: {fileID: 0}
   BaseMaxHP: 22
   BaseAttackDamage: 5
   HealAmount: 10
+  AttackElement: 7
+  ImmuneToOneShot: 0
   AttackWeight: 70
   MissWeight: 10
   HealWeight: 20

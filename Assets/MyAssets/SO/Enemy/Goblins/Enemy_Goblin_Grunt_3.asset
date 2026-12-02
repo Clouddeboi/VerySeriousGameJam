@@ -14,12 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   EnemyName: Warrior Goblin
   Portrait: {fileID: 21300000, guid: f2cb52ab23b25b241ae3043a97f1a305, type: 2}
-  Types: []
+  Types:
+  - {fileID: 11400000, guid: 4573b658234ee164e9b635fda90e407e, type: 2}
   Faction: {fileID: 0}
   Role: {fileID: 0}
   BaseMaxHP: 40
   BaseAttackDamage: 9
   HealAmount: 5
+  AttackElement: 0
+  ImmuneToOneShot: 0
   AttackWeight: 70
   MissWeight: 10
   HealWeight: 20

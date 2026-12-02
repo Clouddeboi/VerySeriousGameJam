@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69fc5bc385d25be44baef2a419aa279b, type: 3}
+  m_Name: Enemy_DemonMother
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  EnemyName: Demon Mother
+  Portrait: {fileID: -1490557327184632476, guid: adcc0f46a57de574e9205681b0cd8ac7, type: 3}
+  Types:
+  - {fileID: 11400000, guid: f3c34833d3059f144b1e8e3edcaea80b, type: 2}
+  Faction: {fileID: 0}
+  Role: {fileID: 0}
+  BaseMaxHP: 150
+  BaseAttackDamage: 35
+  HealAmount: 0
+  AttackElement: 1
+  ImmuneToOneShot: 1
+  AttackWeight: 60
+  MissWeight: 40
+  HealWeight: 0
+  SupportWeight: 0
+  AttackBehavior: {fileID: 11400000, guid: eff7094391abdb443b59431cde13ac3f, type: 2}
+  HealBehavior: {fileID: 0}
+  SupportBehavior: {fileID: 0}
+  AffinityOverrides: []
+  TargetStrategy: 6

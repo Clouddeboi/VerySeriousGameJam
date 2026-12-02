@@ -16,3 +16,9 @@ MonoBehaviour:
   DefaultAffinities:
   - Element: 1
     Response: 1
+  - Element: 5
+    Response: 1
+  - Element: 8
+    Response: 1
+  - Element: 2
+    Response: 2

@@ -14,12 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   EnemyName: Goblin King
   Portrait: {fileID: 21300000, guid: 988508c2edca5124f90ef903484c85f3, type: 2}
-  Types: []
+  Types:
+  - {fileID: 11400000, guid: 4573b658234ee164e9b635fda90e407e, type: 2}
   Faction: {fileID: 0}
   Role: {fileID: 0}
   BaseMaxHP: 30
   BaseAttackDamage: 5
   HealAmount: 15
+  AttackElement: 5
+  ImmuneToOneShot: 0
   AttackWeight: 60
   MissWeight: 10
   HealWeight: 30

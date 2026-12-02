@@ -14,12 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   EnemyName: Angel
   Portrait: {fileID: 21300000, guid: fb20eb59ef7a9824bb31fa9aecdf0095, type: 2}
-  Types: []
+  Types:
+  - {fileID: 11400000, guid: 69e2937962855a24b87f776fa472f553, type: 2}
   Faction: {fileID: 0}
   Role: {fileID: 0}
   BaseMaxHP: 100
-  BaseAttackDamage: 5
+  BaseAttackDamage: 7
   HealAmount: 50
+  AttackElement: 6
+  ImmuneToOneShot: 0
   AttackWeight: 45
   MissWeight: 10
   HealWeight: 40

@@ -20,12 +20,15 @@ MonoBehaviour:
   Role: {fileID: 11400000, guid: 3a15371fafbb2774eb96d6c8d357cc36, type: 2}
   BaseMaxHP: 20
   BaseAttackDamage: 3
-  HealAmount: 10
-  AttackWeight: 20
-  MissWeight: 15
-  HealWeight: 15
-  SupportWeight: 50
-  AttackBehavior: {fileID: 11400000, guid: 9fea9da5d4e3ef64da88420ec2784b75, type: 2}
+  HealAmount: 5
+  AttackElement: 5
+  ImmuneToOneShot: 0
+  AttackWeight: 27.5
+  MissWeight: 22.5
+  HealWeight: 10
+  SupportWeight: 40
+  AttackBehavior: {fileID: 0}
   HealBehavior: {fileID: 11400000, guid: a6d431101eb60354b9b721f2833f61b8, type: 2}
   SupportBehavior: {fileID: 11400000, guid: 41e6baa2db90a2042a1fa6b556b6706d, type: 2}
   AffinityOverrides: []
+  TargetStrategy: 0
