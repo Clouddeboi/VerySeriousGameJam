@@ -1,0 +1,32 @@
+{
+  "passives": [
+    { "id": "passive_paladin_blessing", "displayName": "Paladin's Blessing", "description": "Regen 15% max HP and a damage-reflecting shield for 1 turn on entering battle.", "trigger": "OnCombatStart", "effects": [
+      { "type": "ApplyBuffToSelf", "effectId": "effect_regen_15", "durationOverride": 1 },
+      { "type": "ApplyBuffToSelf", "effectId": "effect_reflect", "durationOverride": 1 } ] },
+    { "id": "passive_forge_fire", "displayName": "Fire of the Forge", "description": "Attack and defense x1.5 for 1 turn when hit by an element you are weak to.", "trigger": "OnWeakElementHit", "effects": [
+      { "type": "ApplyBuffToSelf", "effectId": "effect_attack_up_1_5", "durationOverride": 1 },
+      { "type": "ApplyBuffToSelf", "effectId": "effect_defense_up_1_5", "durationOverride": 1 } ] },
+    { "id": "passive_oblivious", "displayName": "Oblivious", "description": "Attack x2 for 1 turn when you roll Confusion.", "trigger": "OnConfusionRolled", "effects": [
+      { "type": "ApplyBuffToSelf", "effectId": "effect_attack_up_2", "durationOverride": 1 } ] },
+    { "id": "passive_stealth_attack", "displayName": "Stealth Attack", "description": "Attack x1.5 for 2 turns on entering battle.", "trigger": "OnCombatStart", "effects": [
+      { "type": "ApplyBuffToSelf", "effectId": "effect_attack_up_1_5", "durationOverride": 2 } ] },
+    { "id": "passive_heros_charm", "displayName": "Hero's Charm", "description": "1 turn of immunity and 10% max HP regen on entering battle.", "trigger": "OnCombatStart", "effects": [
+      { "type": "ApplyBuffToSelf", "effectId": "effect_immunity", "durationOverride": 1 },
+      { "type": "ApplyBuffToSelf", "effectId": "effect_regen_10", "durationOverride": 1 } ] },
+    { "id": "passive_anger_point", "displayName": "Anger Point", "description": "Attack x2.5 for 1 turn after missing a hit.", "trigger": "OnMiss", "effects": [
+      { "type": "ApplyBuffToSelf", "effectId": "effect_damage_buff", "durationOverride": 1 } ] },
+    { "id": "passive_wrath", "displayName": "Wrath", "description": "Attack x3.5 and defense x0.5 on entering battle.", "trigger": "OnCombatStart", "effects": [
+      { "type": "ApplyBuffToSelf", "effectId": "effect_attack_up_3_5", "durationOverride": 3 },
+      { "type": "ApplyBuffToSelf", "effectId": "effect_defense_down_0_5", "durationOverride": 3 } ] },
+    { "id": "passive_oceans_calling", "displayName": "Ocean's Calling", "description": "Grants 10% max HP regen to all allies when damaged by Water.", "trigger": "OnDamageTaken", "requiredElement": "Water", "effects": [
+      { "type": "ApplyBuffToAllAllies", "effectId": "effect_regen_10", "durationOverride": 2 } ] },
+    { "id": "passive_dice_roll", "displayName": "Dice Roll", "description": "Gain a random passive on entering battle.", "trigger": "OnCombatStart", "effects": [
+      { "type": "GrantRandomPassive", "randomPoolPassiveIds": [
+        "passive_paladin_blessing", "passive_forge_fire", "passive_oblivious", "passive_stealth_attack", "passive_heros_charm",
+        "passive_anger_point", "passive_wrath", "passive_oceans_calling", "passive_magics_favor", "passive_drunken_help" ] } ] },
+    { "id": "passive_magics_favor", "displayName": "Magic's Favor", "description": "On an enemy kill, heal the lowest-HP% party member for 20% of their max HP.", "trigger": "OnKill", "effects": [
+      { "type": "HealLowestAllyPercent", "healPercentMaxHP": 0.2 } ] },
+    { "id": "passive_drunken_help", "displayName": "Drunken Help", "description": "Grants 2 turns of immunity to a random ally when you roll Confusion.", "trigger": "OnConfusionRolled", "effects": [
+      { "type": "ApplyBuffToRandomAlly", "effectId": "effect_immunity", "durationOverride": 2 } ] }
+  ]
+}

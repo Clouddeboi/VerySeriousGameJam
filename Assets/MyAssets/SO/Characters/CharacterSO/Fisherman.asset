@@ -34,7 +34,7 @@ MonoBehaviour:
   ElementReelConfig: {fileID: 11400000, guid: d1e4e1467ea17fa4e88b232c1dfbd1c6, type: 2}
   ModifierReelConfig: {fileID: 11400000, guid: 15308900fee0e7e4bb2da1d9a12ded8e, type: 2}
   Passives:
-  - {fileID: 11400000, guid: 350bcdd315d95c64f8ef580b42269733, type: 2}
+  - {fileID: 11400000, guid: 9040aa80cefdd654b9ab033b45dba6ce, type: 2}
   Animations:
     Idle: {fileID: 0}
     Attack: {fileID: 0}

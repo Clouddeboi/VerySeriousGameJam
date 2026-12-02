@@ -262,3 +262,102 @@ MonoBehaviour:
   - id: character_mage
     guid: 97279426ef30984408e60618e9133f50
     adopted: 0
+  - id: effect_regen_15
+    guid: 6123ec76cb11df446a23153771922ac3
+    adopted: 0
+  - id: effect_regen_10
+    guid: 28a782447e7be714c941a3f38a940e4d
+    adopted: 0
+  - id: effect_attack_up_1_5
+    guid: c2aa82d0d786b994b8190fe45d31c5c2
+    adopted: 0
+  - id: effect_attack_up_2
+    guid: 69af7c0fd58de8448a059f593e093b4e
+    adopted: 0
+  - id: effect_attack_up_3_5
+    guid: fb37e587d7f079a4bb0b7c18c937b424
+    adopted: 0
+  - id: effect_defense_up_1_5
+    guid: d7c7807647036ad4c9fb09fe3efb93fc
+    adopted: 0
+  - id: effect_defense_down_0_5
+    guid: e5113f28705039245a69561ecc339cdd
+    adopted: 0
+  - id: passive_paladin_blessing
+    guid: a0723a070c31e3248865f0fa32799d72
+    adopted: 0
+  - id: passive_forge_fire
+    guid: 9b653ac3ee7e00f4a999ab0fb329af47
+    adopted: 0
+  - id: passive_oblivious
+    guid: 66bbc2e320c74514cb40e51cd6a130a4
+    adopted: 0
+  - id: passive_stealth_attack
+    guid: 3cdd610caa460174788d3b2dcbb98913
+    adopted: 0
+  - id: passive_heros_charm
+    guid: 867c4488520f4664ca054720b918018c
+    adopted: 0
+  - id: passive_anger_point
+    guid: 68719351ee7b89f4081b86618b4078af
+    adopted: 0
+  - id: passive_wrath
+    guid: 4fff9feb6f507a34ba05e22bd04fd22c
+    adopted: 0
+  - id: passive_oceans_calling
+    guid: a4a09bb177b5727489dae284836a2f38
+    adopted: 0
+  - id: passive_dice_roll
+    guid: 34baa1063cdad7548b330634995432a3
+    adopted: 0
+  - id: passive_magics_favor
+    guid: dfc708213c233aa4e92740879545e882
+    adopted: 0
+  - id: passive_drunken_help
+    guid: 9040aa80cefdd654b9ab033b45dba6ce
+    adopted: 0
+  - id: passive_paladin_blessing#0
+    guid: d76bfbb8251fa8843a04e851bf23a9ea
+    adopted: 0
+  - id: passive_paladin_blessing#1
+    guid: 6a5c5abbfa150ac4ebc5dcf5d4526fba
+    adopted: 0
+  - id: passive_forge_fire#0
+    guid: 5599e3bb4949cc94bb3d68c98b337a7d
+    adopted: 0
+  - id: passive_forge_fire#1
+    guid: 205fea3c36c6f8142a9a9ceabb42c0b5
+    adopted: 0
+  - id: passive_oblivious#0
+    guid: 2abee9b4f039627468cfa2026105be1e
+    adopted: 0
+  - id: passive_stealth_attack#0
+    guid: 6e3b1d740b3141d4ca4fea340d1e72d2
+    adopted: 0
+  - id: passive_heros_charm#0
+    guid: 2ca85ddc710dc1247b539a7fd8c2b659
+    adopted: 0
+  - id: passive_heros_charm#1
+    guid: ef301523a88ce4e4190df72e7d3c4a15
+    adopted: 0
+  - id: passive_anger_point#0
+    guid: 989c92a2aa9f0c54b9432573d10366e9
+    adopted: 0
+  - id: passive_wrath#0
+    guid: 55c5f489d3b32714ebde67fdb27e33d5
+    adopted: 0
+  - id: passive_wrath#1
+    guid: 94a936b6f5dd42a4f8fd889d988f9cfa
+    adopted: 0
+  - id: passive_oceans_calling#0
+    guid: f8a2ccc6d2cc9b741bbdbad4bf3a65de
+    adopted: 0
+  - id: passive_dice_roll#0
+    guid: 4a7b8f3c6190f864bb9f8f43979719e1
+    adopted: 0
+  - id: passive_magics_favor#0
+    guid: 408da0fa2862ed44c8ae1d02ad513686
+    adopted: 0
+  - id: passive_drunken_help#0
+    guid: 118e290bcc4140b43bcfbac06acfad37
+    adopted: 0

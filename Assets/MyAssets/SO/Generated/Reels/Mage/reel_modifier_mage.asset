@@ -13,21 +13,19 @@ MonoBehaviour:
   m_Name: reel_modifier_mage
   m_EditorClassIdentifier: Assembly-CSharp::ModifierReelConfig
   Entries:
-  - Symbol: {fileID: 11400000, guid: 9430f0b94d77a064ea3fbb1710262d29, type: 2}
-    Weight: 1
   - Symbol: {fileID: 11400000, guid: 09308673fabe1784ba4a40dd6bec5dfb, type: 2}
-    Weight: 1
+    Weight: 10
   - Symbol: {fileID: 11400000, guid: d194d8cc7b008d946b9e5373083744f7, type: 2}
-    Weight: 0.2
+    Weight: 0.6
   - Symbol: {fileID: 11400000, guid: 271e50c98143a7f4da9e0da05c0c905e, type: 2}
-    Weight: 1
+    Weight: 20
   - Symbol: {fileID: 11400000, guid: 8ed931f7f266cee419b8b5b2437eba5e, type: 2}
-    Weight: 1
+    Weight: 25
   - Symbol: {fileID: 11400000, guid: 24131ded9a675a74d98ae0ad4a7bf61d, type: 2}
-    Weight: 1
+    Weight: 15
   - Symbol: {fileID: 11400000, guid: 132e692e8104f2b4083c8ea38a51cfd7, type: 2}
-    Weight: 1
+    Weight: 5
   - Symbol: {fileID: 11400000, guid: 4c9a67eb12dd00745b5fd5d279fd81c4, type: 2}
-    Weight: 1
+    Weight: 10
   - Symbol: {fileID: 11400000, guid: ffcec3a146ef26549af9879aee04ece7, type: 2}
-    Weight: 1
+    Weight: 14.4

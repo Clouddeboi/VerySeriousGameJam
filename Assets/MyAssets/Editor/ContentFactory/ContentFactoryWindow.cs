@@ -33,7 +33,7 @@ namespace CasinoDungeon.ContentFactory
             }
             using (new EditorGUILayout.HorizontalScope())
             {
-                foreach (ContentCategory c in new[] { ContentCategory.Reels, ContentCategory.Characters, ContentCategory.Synergies })
+                foreach (ContentCategory c in new[] { ContentCategory.Reels, ContentCategory.Passives, ContentCategory.Characters, ContentCategory.Synergies })
                     if (GUILayout.Button(c.ToString())) Generate(c);
             }
 

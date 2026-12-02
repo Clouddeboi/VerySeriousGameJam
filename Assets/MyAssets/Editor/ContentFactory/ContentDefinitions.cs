@@ -44,6 +44,7 @@ namespace CasinoDungeon.ContentFactory
         public float selfDamagePercent;
         public string selfAppliedEffectId;
         public bool misses;
+        public bool isConfusion;
         public bool oneShot;
         public float lifestealPercent;
         public bool spreads;
@@ -70,6 +71,7 @@ namespace CasinoDungeon.ContentFactory
         public bool escalatingTick;
         public float tickEscalationFactor = 2f;
         public int healPerTurn;
+        public float healPercentMaxHP;
         public bool preventsAction;
         public bool blocksIncomingDamage;
         public bool onlyBlocksEnemyAttacks = true;
@@ -127,7 +129,27 @@ namespace CasinoDungeon.ContentFactory
         public string elementReelId;
         public string modifierReelId;
         public AffinityDef[] damageReceived;
-        public string[] passiveAssetNames;    // existing PassiveSO assets, empty = none
+        public string[] passiveIds;           // passive_* ids, empty = none
+    }
+
+    [Serializable]
+    public class PassiveEffectDef
+    {
+        public string type;                   // PassiveEffectType enum name
+        public string effectId;               // effect_*, for buff/debuff types
+        public int durationOverride;          // 0 = the effect's own duration
+        public int healAmount;
+        public float healPercentMaxHP;
+        public string[] randomPoolPassiveIds; // GrantRandomPassive only
+    }
+
+    [Serializable]
+    public class PassiveDef : DefBase
+    {
+        public string description;
+        public string trigger;                // PassiveTriggerType enum name
+        public string requiredElement;        // ElementType name or empty
+        public PassiveEffectDef[] effects;
     }
 
     [Serializable]
@@ -163,5 +185,6 @@ namespace CasinoDungeon.ContentFactory
     [Serializable] public class ReelFile { public ReelDef[] reels; }
     [Serializable] public class CharacterFile { public CharacterDef[] characters; }
     [Serializable] public class SynergyFile { public SynergyDef[] synergies; }
+    [Serializable] public class PassiveFile { public PassiveDef[] passives; }
     [Serializable] public class StubFile { public StubDef[] items; }
 }

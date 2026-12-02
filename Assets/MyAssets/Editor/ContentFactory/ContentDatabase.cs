@@ -17,6 +17,7 @@ namespace CasinoDungeon.ContentFactory
         public ReelDef[] Reels = new ReelDef[0];
         public CharacterDef[] Characters = new CharacterDef[0];
         public SynergyDef[] Synergies = new SynergyDef[0];
+        public PassiveDef[] Passives = new PassiveDef[0];
         public StubDef[] Enemies = new StubDef[0];
         public StubDef[] Items = new StubDef[0];
         public StubDef[] Rooms = new StubDef[0];
@@ -35,6 +36,7 @@ namespace CasinoDungeon.ContentFactory
             db.Reels = db.Read<ReelFile>("reels.json")?.reels ?? db.Reels;
             db.Characters = db.Read<CharacterFile>("characters.json")?.characters ?? db.Characters;
             db.Synergies = db.Read<SynergyFile>("synergies.json")?.synergies ?? db.Synergies;
+            db.Passives = db.Read<PassiveFile>("passives.json")?.passives ?? db.Passives;
             db.Enemies = db.Read<StubFile>("enemies.json")?.items ?? db.Enemies;
             db.Items = db.Read<StubFile>("items.json")?.items ?? db.Items;
             db.Rooms = db.Read<StubFile>("rooms.json")?.items ?? db.Rooms;
@@ -89,6 +91,7 @@ namespace CasinoDungeon.ContentFactory
             foreach (var d in Reels) yield return d;
             foreach (var d in Characters) yield return d;
             foreach (var d in Synergies) yield return d;
+            foreach (var d in Passives) yield return d;
             foreach (var d in Enemies) yield return d;
             foreach (var d in Items) yield return d;
             foreach (var d in Rooms) yield return d;

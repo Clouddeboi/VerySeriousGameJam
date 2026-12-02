@@ -15,17 +15,7 @@ MonoBehaviour:
   Entries:
   - Symbol: {fileID: 11400000, guid: 7e772b99ab6555940a8ec46014d31a7d, type: 2}
     Weight: 35
-  - Symbol: {fileID: 11400000, guid: 495649c99fab92941ab60e8b37bb4f09, type: 2}
-    Weight: 0
-  - Symbol: {fileID: 11400000, guid: 62708b2ba8185a247aff1a7b47521290, type: 2}
-    Weight: 15
   - Symbol: {fileID: 11400000, guid: f52d0d18d7532f44381ce5a4ab5593a1, type: 2}
-    Weight: 15
-  - Symbol: {fileID: 11400000, guid: 3f764f8ea5aae2b479a286cde1c35c76, type: 2}
     Weight: 35
-  - Symbol: {fileID: 11400000, guid: 0b90fae28b8ab1a49a06930618aa330e, type: 2}
-    Weight: 0
-  - Symbol: {fileID: 11400000, guid: cf307215e093f73428b8f14aa3fc12e4, type: 2}
-    Weight: 0
-  - Symbol: {fileID: 11400000, guid: 6c7a3bb2e4a74784fb46f4354026b3e5, type: 2}
-    Weight: 0
+  - Symbol: {fileID: 11400000, guid: 3f764f8ea5aae2b479a286cde1c35c76, type: 2}
+    Weight: 30

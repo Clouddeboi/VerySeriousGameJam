@@ -9,8 +9,8 @@ namespace CasinoDungeon.ContentFactory
     [Flags]
     public enum ContentCategory
     {
-        Effects = 1, Weapons = 2, Elements = 4, Modifiers = 8, Reels = 16, Characters = 32, Synergies = 64,
-        All = Effects | Weapons | Elements | Modifiers | Reels | Characters | Synergies
+        Effects = 1, Weapons = 2, Elements = 4, Modifiers = 8, Reels = 16, Characters = 32, Synergies = 64, Passives = 128,
+        All = Effects | Weapons | Elements | Modifiers | Reels | Characters | Synergies | Passives
     }
 
     // Creates missing assets and updates owned ones from the definitions.
@@ -38,6 +38,7 @@ namespace CasinoDungeon.ContentFactory
             if (categories.HasFlag(ContentCategory.Elements)) gen.Elements();
             if (categories.HasFlag(ContentCategory.Modifiers)) gen.Modifiers();
             if (categories.HasFlag(ContentCategory.Reels)) gen.Reels();
+            if (categories.HasFlag(ContentCategory.Passives)) gen.Passives();
             if (categories.HasFlag(ContentCategory.Characters)) gen.Characters();
             if (categories.HasFlag(ContentCategory.Synergies)) gen.Synergies();
 
@@ -195,6 +196,7 @@ namespace CasinoDungeon.ContentFactory
                 Set(so, d.id, "EscalatingTick", d.escalatingTick);
                 Set(so, d.id, "TickEscalationFactor", d.tickEscalationFactor);
                 Set(so, d.id, "HealPerTurn", d.healPerTurn);
+                Set(so, d.id, "HealPercentMaxHP", d.healPercentMaxHP);
                 Set(so, d.id, "PreventsAction", d.preventsAction);
                 Set(so, d.id, "BlocksIncomingDamage", d.blocksIncomingDamage);
                 Set(so, d.id, "OnlyBlocksEnemyAttacks", d.onlyBlocksEnemyAttacks);
@@ -280,6 +282,7 @@ namespace CasinoDungeon.ContentFactory
                 Set(so, d.id, "HitCountOverride", d.hitCountOverride);
                 Set(so, d.id, "HitDamageMultiplier", d.hitDamageMultiplier);
                 Set(so, d.id, "Misses", d.misses);
+                Set(so, d.id, "IsConfusion", d.isConfusion);
                 Set(so, d.id, "OneShot", d.oneShot);
                 Set(so, d.id, "LifestealPercent", d.lifestealPercent);
                 Set(so, d.id, "Spreads", d.spreads);
@@ -347,8 +350,18 @@ namespace CasinoDungeon.ContentFactory
                 else Prop(so, d.id, "Role").objectReferenceValue = role;
 
                 WriteAffinities(so, d);
-                if (d.passiveAssetNames != null && d.passiveAssetNames.Length > 0)
-                    report.Warn(d.id, "passiveAssetNames is not applied yet; passives are left as they are.");
+                var passiveIds = d.passiveIds ?? new string[0];
+                var passivesProp = Prop(so, d.id, "Passives");
+                if (passivesProp != null)
+                {
+                    passivesProp.arraySize = passiveIds.Length;
+                    for (int i = 0; i < passiveIds.Length; i++)
+                    {
+                        var passive = registry.Resolve<PassiveSO>(passiveIds[i]);
+                        if (passive == null) report.Error(d.id, $"Passives: '{passiveIds[i]}' has not been generated yet. Generate Passives first.");
+                        passivesProp.GetArrayElementAtIndex(i).objectReferenceValue = passive;
+                    }
+                }
                 Finish(asset, so, created);
             }
         }
@@ -381,6 +394,60 @@ namespace CasinoDungeon.ContentFactory
             return AssetDatabase.FindAssets("t:CharacterRoleSO")
                 .Select(g => AssetDatabase.LoadAssetAtPath<CharacterRoleSO>(AssetDatabase.GUIDToAssetPath(g)))
                 .FirstOrDefault(r => r != null && r.Role == wanted);
+        }
+
+        // Every passive asset is created first so random-pool references can point at any of them
+        void Passives()
+        {
+            var created = db.Passives.ToDictionary(d => d.id, d =>
+            {
+                var a = Ensure<PassiveSO>(d, "Passives", out bool c);
+                return (asset: a, created: c);
+            });
+
+            foreach (var d in db.Passives)
+            {
+                var fx = d.effects ?? new PassiveEffectDef[0];
+                var effectAssets = new PassiveEffect[fx.Length];
+                for (int i = 0; i < fx.Length; i++)
+                {
+                    // Each passive effect is its own asset, owned under the id "<passive id>#<index>"
+                    var fxDef = new DefBase { id = $"{d.id}#{i}", displayName = d.displayName };
+                    var fxAsset = Ensure<PassiveEffect>(fxDef, "Passives/Effects", out bool fxCreated);
+                    var fxSo = new SerializedObject(fxAsset);
+                    Set(fxSo, fxDef.id, "Description", d.displayName);
+                    SetEnum(fxSo, fxDef.id, "Type", fx[i].type);
+                    SetRef<EffectDataSO>(fxSo, fxDef.id, "EffectData", fx[i].effectId);
+                    Set(fxSo, fxDef.id, "DurationOverride", fx[i].durationOverride);
+                    Set(fxSo, fxDef.id, "HealAmount", fx[i].healAmount);
+                    Set(fxSo, fxDef.id, "HealPercentMaxHP", fx[i].healPercentMaxHP);
+
+                    var pool = fx[i].randomPoolPassiveIds ?? new string[0];
+                    var poolProp = Prop(fxSo, fxDef.id, "RandomPool");
+                    if (poolProp != null)
+                    {
+                        poolProp.arraySize = pool.Length;
+                        for (int j = 0; j < pool.Length; j++)
+                            poolProp.GetArrayElementAtIndex(j).objectReferenceValue = created[pool[j]].asset;
+                    }
+                    Finish(fxAsset, fxSo, fxCreated);
+                    effectAssets[i] = fxAsset;
+                }
+
+                var (asset, wasCreated) = created[d.id];
+                var so = new SerializedObject(asset);
+                Set(so, d.id, "PassiveName", d.displayName);
+                Set(so, d.id, "Description", d.description);
+                SetEnum(so, d.id, "Trigger", d.trigger);
+                SetEnum(so, d.id, "RequiredElement", d.requiredElement);
+                var list = Prop(so, d.id, "Effects");
+                if (list != null)
+                {
+                    list.arraySize = effectAssets.Length;
+                    for (int i = 0; i < effectAssets.Length; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = effectAssets[i];
+                }
+                Finish(asset, so, wasCreated);
+            }
         }
 
         void Synergies()

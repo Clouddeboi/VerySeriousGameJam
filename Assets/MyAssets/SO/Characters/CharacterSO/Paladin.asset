@@ -17,7 +17,7 @@ MonoBehaviour:
   Portrait: {fileID: -833229576521281786, guid: f8adecbb5db6d2d41aa713e042d49a44, type: 3}
   Role: {fileID: 11400000, guid: b2f25813df80f4c49b122738e68996e7, type: 2}
   MaxHP: 100
-  DamageMultiplier: 1.1
+  DamageMultiplier: 1
   HealMultiplier: 1.2
   ElementalWeakness: 0
   ElementalAffinities:
@@ -34,8 +34,7 @@ MonoBehaviour:
   ElementReelConfig: {fileID: 11400000, guid: a3f5e427dbf6f4042b149fc845a81689, type: 2}
   ModifierReelConfig: {fileID: 11400000, guid: f8e902c831c5fa34ea886d21ee0ef608, type: 2}
   Passives:
-  - {fileID: 11400000, guid: 7f135cb50e770d5448d0c5e68e08faa8, type: 2}
-  - {fileID: 11400000, guid: dd08472f3b3f1854997d935effd75f21, type: 2}
+  - {fileID: 11400000, guid: a0723a070c31e3248865f0fa32799d72, type: 2}
   Animations:
     Idle: {fileID: 0}
     Attack: {fileID: 0}

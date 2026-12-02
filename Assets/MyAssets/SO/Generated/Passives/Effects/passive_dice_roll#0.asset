@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 663e1386b6fcc4f41b2739cea149d78f, type: 3}
+  m_Name: passive_dice_roll#0
+  m_EditorClassIdentifier: Assembly-CSharp::PassiveEffect
+  Description: Dice Roll
+  Type: 14
+  EffectData: {fileID: 0}
+  DurationOverride: 0
+  FlatDamageBonus: 0
+  PercentDamageBonus: 0
+  HealAmount: 0
+  HealPercentMaxHP: 0
+  RandomPool:
+  - {fileID: 11400000, guid: a0723a070c31e3248865f0fa32799d72, type: 2}
+  - {fileID: 11400000, guid: 9b653ac3ee7e00f4a999ab0fb329af47, type: 2}
+  - {fileID: 11400000, guid: 66bbc2e320c74514cb40e51cd6a130a4, type: 2}
+  - {fileID: 11400000, guid: 3cdd610caa460174788d3b2dcbb98913, type: 2}
+  - {fileID: 11400000, guid: 867c4488520f4664ca054720b918018c, type: 2}
+  - {fileID: 11400000, guid: 68719351ee7b89f4081b86618b4078af, type: 2}
+  - {fileID: 11400000, guid: 4fff9feb6f507a34ba05e22bd04fd22c, type: 2}
+  - {fileID: 11400000, guid: a4a09bb177b5727489dae284836a2f38, type: 2}
+  - {fileID: 11400000, guid: dfc708213c233aa4e92740879545e882, type: 2}
+  - {fileID: 11400000, guid: 9040aa80cefdd654b9ab033b45dba6ce, type: 2}
+  AdditionalStacks: 0

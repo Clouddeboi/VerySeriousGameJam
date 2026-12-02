@@ -37,6 +37,7 @@ namespace CasinoDungeon.ContentFactory
             var elements = Ids(db.Elements);
             var modifiers = Ids(db.Modifiers);
             var effects = Ids(db.Effects);
+            var passives = Ids(db.Passives);
             var reels = db.Reels.Where(x => x != null && !string.IsNullOrEmpty(x.id)).GroupBy(x => x.id).ToDictionary(g => g.Key, g => g.First());
 
             foreach (var w in db.Weapons)
@@ -76,6 +77,7 @@ namespace CasinoDungeon.ContentFactory
                 if (e.tickDamageAmount < 0 || e.tickPercentMaxHP < 0f) r.Error(e.id, "Tick damage cannot be negative.");
                 Range01(r, e.id, "tickPercentMaxHP", e.tickPercentMaxHP);
                 Range01(r, e.id, "reflectPercent", e.reflectPercent);
+                Range01(r, e.id, "healPercentMaxHP", e.healPercentMaxHP);
                 if (e.outgoingDamageMultiplier < 0f || e.incomingDamageMultiplier < 0f) r.Error(e.id, "Damage multipliers cannot be negative.");
                 if (e.escalatingTick && e.tickEscalationFactor <= 1f) r.Warn(e.id, "escalatingTick with tickEscalationFactor <= 1 will not escalate.");
                 if (e.blocksDebuffs && e.category == "Debuff") r.Warn(e.id, "blocksDebuffs on a Debuff is unusual.");
@@ -124,6 +126,7 @@ namespace CasinoDungeon.ContentFactory
                 if (c.maxHP <= 0) r.Error(c.id, "maxHP must be > 0.");
                 if (c.damageMultiplier <= 0f) r.Error(c.id, "damageMultiplier must be > 0.");
                 Ref(r, c.id, "weaponLockId", c.weaponLockId, weapons);
+                foreach (var p in c.passiveIds ?? new string[0]) Ref(r, c.id, "passiveIds", p, passives, true);
                 CheckReel(r, c.id, "weaponReelId", c.weaponReelId, "Weapon", reels);
                 CheckReel(r, c.id, "elementReelId", c.elementReelId, "Element", reels);
                 CheckReel(r, c.id, "modifierReelId", c.modifierReelId, "Modifier", reels);
@@ -141,6 +144,44 @@ namespace CasinoDungeon.ContentFactory
                 }
                 foreach (var el in db.Elements)
                     if (!seenEl.Contains(el.elementType ?? "")) r.Warn(c.id, $"No damageReceived entry for {el.elementType} (treated as x1).");
+            }
+
+            foreach (var p in db.Passives)
+            {
+                if (!Enum.TryParse(p.trigger, out PassiveTriggerType _)) r.Error(p.id, $"Unknown trigger '{p.trigger}'.");
+                CheckElementName(r, p.id, "requiredElement", p.requiredElement);
+                if (p.effects == null || p.effects.Length == 0) { r.Error(p.id, "Passive has no effects."); continue; }
+
+                foreach (var fx in p.effects)
+                {
+                    if (!Enum.TryParse(fx.type, out PassiveEffectType type)) { r.Error(p.id, $"Unknown effect type '{fx.type}'."); continue; }
+                    if (fx.durationOverride < 0) r.Error(p.id, "durationOverride cannot be negative.");
+                    Range01(r, p.id, "healPercentMaxHP", fx.healPercentMaxHP);
+
+                    switch (type)
+                    {
+                        case PassiveEffectType.ApplyBuffToSelf:
+                        case PassiveEffectType.ApplyBuffToAllAllies:
+                        case PassiveEffectType.ApplyBuffToRandomAlly:
+                            Ref(r, p.id, "effectId", fx.effectId, effects, true);
+                            break;
+                        case PassiveEffectType.HealSelf:
+                        case PassiveEffectType.HealLowestAllyPercent:
+                            if (fx.healAmount <= 0 && fx.healPercentMaxHP <= 0f) r.Error(p.id, $"{fx.type} needs healAmount or healPercentMaxHP.");
+                            break;
+                        case PassiveEffectType.GrantRandomPassive:
+                            if (fx.randomPoolPassiveIds == null || fx.randomPoolPassiveIds.Length == 0) r.Error(p.id, "GrantRandomPassive needs randomPoolPassiveIds.");
+                            foreach (var pid in fx.randomPoolPassiveIds ?? new string[0])
+                            {
+                                Ref(r, p.id, "randomPoolPassiveIds", pid, passives, true);
+                                if (pid == p.id) r.Error(p.id, "randomPoolPassiveIds cannot contain the passive itself.");
+                            }
+                            break;
+                        default:
+                            r.Error(p.id, $"Effect type '{fx.type}' is not supported by the Content Factory.");
+                            break;
+                    }
+                }
             }
 
             foreach (var s in db.Synergies)

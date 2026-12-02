@@ -27,7 +27,8 @@ MonoBehaviour:
   WeaponReelConfig: {fileID: 11400000, guid: 769c2ecb32570194c80ba350bce1354b, type: 2}
   ElementReelConfig: {fileID: 11400000, guid: ec7d4086ad5f28041af50aae581d5784, type: 2}
   ModifierReelConfig: {fileID: 11400000, guid: f29a7a738cb954f4c9b35530fbe72461, type: 2}
-  Passives: []
+  Passives:
+  - {fileID: 11400000, guid: 9b653ac3ee7e00f4a999ab0fb329af47, type: 2}
   Animations:
     Idle: {fileID: 0}
     Attack: {fileID: 0}
