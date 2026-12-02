@@ -22,7 +22,7 @@ namespace CasinoDungeon.ContentFactory
         public StubDef[] Rooms = new StubDef[0];
         public StubDef[] Floors = new StubDef[0];
 
-        // Parse failures and missing files; the validator reports these as errors
+        // Parse failures and missing files, the validator reports these as errors
         public readonly List<string> LoadErrors = new List<string>();
 
         public static ContentDatabase Load()

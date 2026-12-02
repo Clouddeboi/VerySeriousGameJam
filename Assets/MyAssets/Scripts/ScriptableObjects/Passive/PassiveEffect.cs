@@ -16,6 +16,12 @@ public class PassiveEffect : ScriptableObject
 
     [Header("Heal")]
     public int HealAmount;
+    [Tooltip("Heal as a fraction of the target's max HP (0.2 = 20%)")]
+    [Range(0f, 1f)] public float HealPercentMaxHP;
+
+    [Header("Grant Random Passive")]
+    [Tooltip("Passives the owner can randomly gain for the battle")]
+    public PassiveSO[] RandomPool;
 
     [Header("Additional Effect Stacks")]
     public int AdditionalStacks;

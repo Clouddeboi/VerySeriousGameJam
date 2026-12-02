@@ -13,5 +13,8 @@ public enum PassiveTriggerType
     OnTurnStart,
     OnTurnEnd,
     OnAllyDeath,
-    OnEnemyDeath
+    OnEnemyDeath,
+    OnWeakElementHit,
+    OnConfusionRolled,
+    OnMiss
 }

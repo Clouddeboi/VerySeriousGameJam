@@ -155,9 +155,11 @@ public class BuffDebuffSystem : MonoBehaviour
             }
             effect.TurnsActive++;
 
-            if (effect.Data.HealPerTurn > 0)
+            int heal = effect.Data.HealPerTurn
+                + Mathf.RoundToInt(target.MaxHP * effect.Data.HealPercentMaxHP);
+            if (heal > 0)
             {
-                target.Heal(effect.Data.HealPerTurn * effect.StackCount);
+                target.Heal(heal * effect.StackCount);
                 OnEffectTick?.Invoke(target, effect);
             }
 

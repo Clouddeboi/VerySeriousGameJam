@@ -10,5 +10,9 @@ public enum PassiveEffectType
     ImmuneToDamageFromType,
     ImmuneToElement,
     ImmuneToEffect,
-    AdditionalEffectStacks
+    AdditionalEffectStacks,
+    ApplyBuffToAllAllies,
+    ApplyBuffToRandomAlly,
+    HealLowestAllyPercent,
+    GrantRandomPassive
 }

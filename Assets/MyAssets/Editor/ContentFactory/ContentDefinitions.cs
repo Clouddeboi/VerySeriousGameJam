@@ -99,11 +99,11 @@ namespace CasinoDungeon.ContentFactory
     public class ReelDef : DefBase
     {
         public string reelType;               // Weapon | Element | Modifier
-        // Templates are never generated; they only supply entries to other reels
+        // Templates are never generated, they only supply entries to other reels
         public bool isTemplate;
-        // Character that owns this reel; decides its folder (Reels/<Character>)
+        // Character that owns this reel, decides its folder (Reels/<Character>)
         public string ownerId;
-        // Starts from another reel's entries; own entries then override weights or add symbols
+        // Starts from another reel's entries, own entries then override weights or add symbols
         public string baseReelId;
         public ReelEntryDef[] entries;
     }

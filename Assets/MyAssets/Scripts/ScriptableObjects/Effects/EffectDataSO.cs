@@ -53,6 +53,8 @@ public class EffectDataSO : ScriptableObject
 
     [Header("Per-Turn Heal (exp. Regeneration)")]
     public int HealPerTurn = 0;
+    [Tooltip("Extra heal per turn as a fraction of the target's max HP (0.15 = 15%)")]
+    [Range(0f, 1f)] public float HealPercentMaxHP = 0f;
 
     [Header("Action Prevention (exp. Freeze)")]
     public bool PreventsAction = false;
