@@ -30,6 +30,7 @@ public class AudioManager : MonoBehaviour
     private readonly System.Collections.Generic.List<AudioClip> queue = new System.Collections.Generic.List<AudioClip>();
     private AudioClip lastPlayed;
     private bool playlistActive;
+    private AudioSource wheelSource;
 
     private void Awake()
     {
@@ -118,7 +119,25 @@ public class AudioManager : MonoBehaviour
     public void PlayBuyItem() => PlaySFX(buyItem);
     public void PlayEnterRoom() => PlaySFX(enterRoom);
     public void PlayExitRoom() => PlaySFX(exitRoom);
-    public void PlayEnemyWheelSpin() => PlaySFX(enemyWheelSpin);
+    // Own source so the spin sound can be cut off the moment the wheel lands
+    public void PlayEnemyWheelSpin()
+    {
+        if (enemyWheelSpin == null) return;
+        if (wheelSource == null)
+        {
+            wheelSource = gameObject.AddComponent<AudioSource>();
+            wheelSource.playOnAwake = false;
+            wheelSource.outputAudioMixerGroup = SFXSource.outputAudioMixerGroup;
+            wheelSource.volume = SFXSource.volume;
+        }
+        wheelSource.clip = enemyWheelSpin;
+        wheelSource.Play();
+    }
+
+    public void StopEnemyWheelSpin()
+    {
+        if (wheelSource != null) wheelSource.Stop();
+    }
     public void PlayEnemyWheelResult() => PlaySFX(enemyWheelResult);
     public void PlaySpinReady() => PlaySFX(spinReady);
 }

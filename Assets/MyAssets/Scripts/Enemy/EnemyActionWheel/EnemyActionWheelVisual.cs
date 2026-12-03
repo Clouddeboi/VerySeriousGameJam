@@ -72,7 +72,8 @@ public class EnemyActionWheelVisual : MonoBehaviour
         }
 
         Hand.localRotation = Quaternion.Euler(0f, 0f, finalTargetAngle);
-AudioManager.Instance.PlayEnemyWheelResult();
+        AudioManager.Instance.StopEnemyWheelSpin();
+        AudioManager.Instance.PlayEnemyWheelResult();
 
         t = 0f;
         while (t < LandEnlargeDuration * 0.5f)

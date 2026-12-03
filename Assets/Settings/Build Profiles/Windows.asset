@@ -18,8 +18,17 @@ MonoBehaviour:
   m_PlatformId: 4e3c793746204150860bf175a9a41a05
   m_PlatformBuildProfile:
     rid: 7208419732972896323
-  m_OverrideGlobalSceneList: 0
-  m_Scenes: []
+  m_OverrideGlobalSceneList: 1
+  m_Scenes:
+  - m_enabled: 1
+    m_path: Assets/Scenes/MainMenu.unity
+    m_guid: 4958272003c5d554a9e67f6a22869054
+  - m_enabled: 1
+    m_path: Assets/Scenes/CharacterSelect.unity
+    m_guid: 6b1d3f5a9c7e4a2b8f0d2c4e6a8b1d93
+  - m_enabled: 1
+    m_path: Assets/Scenes/Game.unity
+    m_guid: 8c9cfa26abfee488c85f1582747f6a02
   m_HasScriptingDefines: 0
   m_ScriptingDefines: []
   m_PlayerSettingsYaml:

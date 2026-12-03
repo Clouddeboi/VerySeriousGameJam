@@ -213,7 +213,6 @@ public class CombatStateMachine : MonoBehaviour
 
             bool wheelDone = false;
             ActionWheel.SpinAndLand(landingAngle, () => wheelDone = true);
-            AudioManager.Instance.PlayEnemyWheelSpin();
             yield return new WaitUntil(() => wheelDone);
 
             TextSpawner.SpawnActionResultText(chosenAction,
