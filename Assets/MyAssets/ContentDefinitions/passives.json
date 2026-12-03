@@ -23,10 +23,15 @@
     { "id": "passive_dice_roll", "displayName": "Dice Roll", "description": "Gain a random passive on entering battle.", "trigger": "OnCombatStart", "effects": [
       { "type": "GrantRandomPassive", "randomPoolPassiveIds": [
         "passive_paladin_blessing", "passive_forge_fire", "passive_oblivious", "passive_stealth_attack", "passive_heros_charm",
-        "passive_anger_point", "passive_wrath", "passive_oceans_calling", "passive_magics_favor", "passive_drunken_help" ] } ] },
+        "passive_anger_point", "passive_wrath", "passive_oceans_calling", "passive_magics_favor", "passive_drunken_help", "passive_sharp_mind", "passive_undead_favour" ] } ] },
     { "id": "passive_magics_favor", "displayName": "Magic's Favor", "description": "On an enemy kill, heal the lowest-HP% party member for 20% of their max HP.", "trigger": "OnKill", "effects": [
       { "type": "HealLowestAllyPercent", "healPercentMaxHP": 0.2 } ] },
     { "id": "passive_drunken_help", "displayName": "Drunken Help", "description": "Grants 2 turns of immunity to a random ally when you roll Confusion.", "trigger": "OnConfusionRolled", "effects": [
-      { "type": "ApplyBuffToRandomAlly", "effectId": "effect_immunity", "durationOverride": 2 } ] }
+      { "type": "ApplyBuffToRandomAlly", "effectId": "effect_immunity", "durationOverride": 2 } ] },
+    { "id": "passive_sharp_mind", "displayName": "Sharp Mind", "description": "Immunity and Attack x1.5 for 1 turn on entering battle.", "trigger": "OnCombatStart", "effects": [
+      { "type": "ApplyBuffToSelf", "effectId": "effect_immunity", "durationOverride": 1 },
+      { "type": "ApplyBuffToSelf", "effectId": "effect_attack_up_1_5", "durationOverride": 1 } ] },
+    { "id": "passive_undead_favour", "displayName": "Undead Favour", "description": "Heal 50% max HP when hit by an element you are weak to.", "trigger": "OnWeakElementHit", "effects": [
+      { "type": "HealSelf", "healPercentMaxHP": 0.5 } ] }
   ]
 }

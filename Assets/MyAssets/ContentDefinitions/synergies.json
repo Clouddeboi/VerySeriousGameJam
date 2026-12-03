@@ -1,3 +1,7 @@
 {
-  "synergies": []
+  "synergies": [
+    { "id": "synergy_blood_sacrifice", "displayName": "Blood Sacrifice", "weaponId": "weapon_katana", "modifierId": "modifier_lifesteal", "effects": [
+      { "type": "PercentDamageBonus", "percentDamageBonus": 4 },
+      { "type": "ApplyEffectToSelf", "effectId": "effect_defense_down_0_5", "durationOverride": 1 } ] }
+  ]
 }

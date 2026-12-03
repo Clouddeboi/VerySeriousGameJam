@@ -9,6 +9,8 @@
     { "id": "weapon_great_sword", "displayName": "Great Sword", "adoptAssetName": "Weapon_Cleaver", "baseDamage": 15, "baseHitCount": 1 },
     { "id": "weapon_staff", "displayName": "Staff", "adoptAssetName": "Weapon_Staff", "baseDamage": 3, "baseHitCount": 1 },
     { "id": "weapon_club", "displayName": "Club", "adoptAssetName": "Weapon_Club", "baseDamage": 16, "baseHitCount": 1 },
-    { "id": "weapon_fishing_rod", "displayName": "Fishing Rod", "adoptAssetName": "Weapon_FishingRod", "baseDamage": 3, "baseHitCount": 1 }
+    { "id": "weapon_fishing_rod", "displayName": "Fishing Rod", "adoptAssetName": "Weapon_FishingRod", "baseDamage": 3, "baseHitCount": 1 },
+    { "id": "weapon_katana", "displayName": "Katana", "baseDamage": 9, "baseHitCount": 1 },
+    { "id": "weapon_amulet", "displayName": "Amulet", "baseDamage": 4, "baseHitCount": 1 }
   ]
 }
