@@ -16,7 +16,7 @@ MonoBehaviour:
   DisplayName: Wet
   Icon: {fileID: 21300000, guid: bb9d7eb4237da0c4498bacfdadba826f, type: 2}
   Category: 1
-  Stacking: 0
+  Stacking: 2
   MaxStacks: 0
   DurationTurns: 1
   TicksDamage: 0
@@ -28,11 +28,11 @@ MonoBehaviour:
   BlocksDebuffs: 0
   BlockedByEffects: []
   ConsumesBlockingEffect: 0
-  BonusDamageElement: 0
-  BonusDamageMultiplier: 1
-  ChanceBoostElement: 0
-  ChanceBoostAmount: 0
-  SpreadsBonusDamageToSameEffect: 0
+  BonusDamageElement: 3
+  BonusDamageMultiplier: 1.5
+  ChanceBoostElement: 2
+  ChanceBoostAmount: 0.3
+  SpreadsBonusDamageToSameEffect: 1
   HealPerTurn: 0
   HealPercentMaxHP: 0
   PreventsAction: 0
@@ -41,4 +41,8 @@ MonoBehaviour:
   OutgoingDamageMultiplier: 1
   IncomingDamageMultiplier: 1
   ReflectPercent: 0
-  Interactions: []
+  Interactions:
+  - TargetEffect: {fileID: 11400000, guid: 45d09d1424f9b424b92b8ff5c2a9aa0c, type: 2}
+    InteractionType: 0
+  - TargetEffect: {fileID: 11400000, guid: e8ac84e2da347984597c5508d3380b1d, type: 2}
+    InteractionType: 0

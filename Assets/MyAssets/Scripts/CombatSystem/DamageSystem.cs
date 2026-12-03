@@ -32,6 +32,8 @@ public class DamageSystem : MonoBehaviour
         float elementBonus = BuffDebuff.GetElementDamageMultiplier(target, element);
         damageF *= incoming * elementBonus;
         int damage = Mathf.RoundToInt(damageF);
+        // Rounding must never turn a real hit into 0 (e.g. 1 damage x 0.5 resistance)
+        if (damage < 1 && baseAmount > 0 && damageF > 0f) damage = 1;
         Debug.Log($"[Damage] {source?.EntityName} -> {target.EntityName}: base {baseAmount} x out {mult} x incoming {incoming} x elementBonus {elementBonus} (after affinity) = {damage}");
 
         // Reflection is independent of blocking: it uses the damage that would have landed

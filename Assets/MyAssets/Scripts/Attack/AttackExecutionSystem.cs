@@ -32,7 +32,7 @@ public class AttackExecutionSystem : MonoBehaviour
             yield return null;
         }
 
-        // Read before damage lands; Wet+Lightning spreads to every other target with the same effect
+        // Read before damage lands, Wet+Lightning spreads to every other target with the same effect
         var spreadingEffect = attack.Misses || attack.Element == null ? null
             : BuffDebuff.GetSpreadingEffect(target, attack.Element.Type);
 
@@ -107,7 +107,7 @@ public class AttackExecutionSystem : MonoBehaviour
         target.ApplyDamage(target.CurrentHP);
     }
 
-    // Other enemies take a reduced share of the hit; element affinities still apply.
+    // Other enemies take a reduced share of the hit, element affinities still apply.
     // With requiredEffect, only enemies that have it are hit (Wet + Lightning).
     private void SpreadToOthers(Attack attack, Health primary, List<EnemyAI> allEnemies,
         EffectDataSO requiredEffect = null, float? percentOverride = null)
@@ -124,6 +124,8 @@ public class AttackExecutionSystem : MonoBehaviour
             if (requiredEffect != null && !BuffDebuff.HasEffect(enemy.Health, requiredEffect)) continue;
             DamageSystem.ResolveDamage(attack.Source, enemy.Health, spreadDamage,
                 isEnemyAttack: false, element, enemy.Data);
+            if (attack.Element == null || !attack.Element.AppliesEffectToAttacker)
+                ApplyElementEffect(attack, enemy.Health);
         }
     }
 }

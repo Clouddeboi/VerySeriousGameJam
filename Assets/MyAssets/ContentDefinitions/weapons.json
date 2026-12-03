@@ -3,7 +3,7 @@
     { "id": "weapon_sword", "displayName": "Sword", "adoptAssetName": "Weapon_Sword", "baseDamage": 8, "baseHitCount": 1 },
     { "id": "weapon_dagger", "displayName": "Dagger", "adoptAssetName": "Weapon_Dagger", "baseDamage": 4, "baseHitCount": 1 },
     { "id": "weapon_hammer", "displayName": "Hammer", "adoptAssetName": "Weapon_Hammer", "baseDamage": 10, "baseHitCount": 1 },
-    { "id": "weapon_trident", "displayName": "Trident", "adoptAssetName": "Weapon_Trident", "baseDamage": 12, "baseHitCount": 1 },
+    { "id": "weapon_trident", "displayName": "Trident", "adoptAssetName": "Weapon_Trident", "baseDamage": 9, "baseHitCount": 1 },
     { "id": "weapon_bow", "displayName": "Bow", "adoptAssetName": "Weapon_Pickaxe", "baseDamage": 6, "baseHitCount": 1 },
     { "id": "weapon_great_axe", "displayName": "Great Axe", "adoptAssetName": "Weapon_GreatAxe", "baseDamage": 13, "baseHitCount": 1 },
     { "id": "weapon_great_sword", "displayName": "Great Sword", "adoptAssetName": "Weapon_Cleaver", "baseDamage": 15, "baseHitCount": 1 },
