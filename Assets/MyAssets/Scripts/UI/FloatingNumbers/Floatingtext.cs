@@ -14,6 +14,15 @@ public class FloatingText : MonoBehaviour
     public float FloatDistance = 1f;
     public float LifeDuration = 1f;
 
+    [Header("Pop style (damage numbers and effects)")]
+    public float PopOvershoot = 1.6f;
+    public float PopDuration = 0.12f;
+    public float PopSettleDuration = 0.1f;
+    public float DriftAngle = 35f;
+
+    // Pop style: punchy scale, then drift in a random upward direction while fading
+    [HideInInspector] public bool PopStyle;
+
     [Header("Typewriter (optional)")]
     public float TypewriterCharDelay = 0.03f;
 
@@ -32,34 +41,63 @@ public class FloatingText : MonoBehaviour
         transform.localScale = Vector3.zero;
 
         float t = 0f;
-        while (t < PunchDuration)
+        if (PopStyle)
         {
-            float scale = Mathf.Lerp(0f, PunchScale, t / PunchDuration);
-            transform.localScale = Vector3.one * scale;
-            t += Time.deltaTime;
-            yield return null;
-        }
-        transform.localScale = Vector3.one;
+            Text.text = content;
 
-        if (TypewriterCharDelay > 0f)
-        {
-            for (int i = 0; i < content.Length; i++)
+            while (t < PopDuration)
             {
-                Text.text = content.Substring(0, i + 1);
-                yield return new WaitForSeconds(TypewriterCharDelay);
+                float p = 1f - Mathf.Pow(1f - t / PopDuration, 3f);
+                transform.localScale = Vector3.one * (PopOvershoot * p);
+                t += Time.deltaTime;
+                yield return null;
             }
+
+            t = 0f;
+            while (t < PopSettleDuration)
+            {
+                transform.localScale = Vector3.one * Mathf.Lerp(PopOvershoot, 1f, t / PopSettleDuration);
+                t += Time.deltaTime;
+                yield return null;
+            }
+            transform.localScale = Vector3.one;
         }
         else
         {
-            Text.text = content;
+            while (t < PunchDuration)
+            {
+                float scale = Mathf.Lerp(0f, PunchScale, t / PunchDuration);
+                transform.localScale = Vector3.one * scale;
+                t += Time.deltaTime;
+                yield return null;
+            }
+            transform.localScale = Vector3.one;
+
+            if (TypewriterCharDelay > 0f)
+            {
+                for (int i = 0; i < content.Length; i++)
+                {
+                    Text.text = content.Substring(0, i + 1);
+                    yield return new WaitForSeconds(TypewriterCharDelay);
+                }
+            }
+            else
+            {
+                Text.text = content;
+            }
         }
+
+        Vector3 direction = PopStyle
+            ? Quaternion.Euler(0f, 0f, Random.Range(-DriftAngle, DriftAngle)) * Vector3.up
+            : Vector3.up;
 
         t = 0f;
         Color startColor = Text.color;
         while (t < LifeDuration)
         {
             float progress = t / LifeDuration;
-            transform.position = startPos + Vector3.up * (FloatDistance * progress);
+            float travel = PopStyle ? 1f - (1f - progress) * (1f - progress) : progress;
+            transform.position = startPos + direction * (FloatDistance * travel);
 
             Color c = startColor;
             c.a = Mathf.Lerp(1f, 0f, progress);

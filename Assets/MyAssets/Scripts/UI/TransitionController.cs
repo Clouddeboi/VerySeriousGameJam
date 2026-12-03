@@ -19,25 +19,41 @@ public class TransitionController : MonoBehaviour
     {
         if (activeTransition != null)
         {
-            Debug.LogWarning("[Transition] PlayTransition called while one was already running — ignoring duplicate call.");
+            // Requested from inside another transition's midpoint (e.g. a room that completes instantly): run it right after
+            queuedMidpoint = onMidpoint;
             return;
         }
         activeTransition = StartCoroutine(TransitionRoutine(onMidpoint));
     }
 
+    private Action queuedMidpoint;
+
     private IEnumerator TransitionRoutine(Action onMidpoint)
     {
-        yield return Fade(0f, 1f);
+        yield return Fade(FadePanel.color.a, 1f);
         onMidpoint?.Invoke();
         yield return null;
         yield return null;
         yield return Fade(1f, 0f);
         activeTransition = null;
+
+        if (queuedMidpoint != null)
+        {
+            var next = queuedMidpoint;
+            queuedMidpoint = null;
+            PlayTransition(next);
+        }
     }
 
     private IEnumerator Fade(float from, float to)
     {
         FadePanel.raycastTarget = true;
+        if (Mathf.Approximately(from, to))
+        {
+            SetAlpha(to);
+            FadePanel.raycastTarget = to > 0.99f;
+            yield break;
+        }
         float t = 0f;
         while (t < FadeDuration)
         {

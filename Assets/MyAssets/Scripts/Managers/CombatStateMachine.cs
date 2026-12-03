@@ -55,6 +55,7 @@ public class CombatStateMachine : MonoBehaviour
         SlotUI.RefreshLockIcons();
         SlotUI.ResetReelsToIdle();
 
+        BuffDebuff.DeferNewBuffTicks = false;
         PassiveHandler.HandleCombatStart(enemies);
 
         CurrentState = CombatState.SelectingTarget;
@@ -133,6 +134,7 @@ public class CombatStateMachine : MonoBehaviour
 
             CurrentPartyMember?.PlayAttackAnimation();
             AudioManager.Instance.PlayPlayerAttack();
+            BuffDebuff.DeferNewBuffTicks = true;
             AttackExecution.Execute(attack, CurrentTarget.Health,
                 synergies, Enemies, CurrentTarget.Data,
                 () => OnPlayerAttackResolved(attack.Misses,
@@ -170,6 +172,7 @@ public class CombatStateMachine : MonoBehaviour
         }
         else
         {
+            BuffDebuff.DeferNewBuffTicks = false;
             CurrentTarget = null;
             LoadCurrentPartyMemberReels();
             SlotUI.RefreshLockIcons();
@@ -242,6 +245,7 @@ public class CombatStateMachine : MonoBehaviour
                 BuffDebuff.TickEffects(member.Health);
         }
         skippedThisRound.Clear();
+        BuffDebuff.DeferNewBuffTicks = false;
 
         if (TryFinishWithVictory()) yield break;
 

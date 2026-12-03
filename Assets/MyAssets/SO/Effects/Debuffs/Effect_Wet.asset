@@ -16,7 +16,7 @@ MonoBehaviour:
   DisplayName: Wet
   Icon: {fileID: 21300000, guid: bb9d7eb4237da0c4498bacfdadba826f, type: 2}
   Category: 1
-  Stacking: 2
+  Stacking: 0
   MaxStacks: 0
   DurationTurns: 1
   TicksDamage: 0
@@ -34,6 +34,7 @@ MonoBehaviour:
   ChanceBoostAmount: 0
   SpreadsBonusDamageToSameEffect: 0
   HealPerTurn: 0
+  HealPercentMaxHP: 0
   PreventsAction: 0
   BlocksIncomingDamage: 0
   OnlyBlocksEnemyAttacks: 1

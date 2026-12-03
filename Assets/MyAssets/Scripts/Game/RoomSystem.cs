@@ -20,10 +20,11 @@ public class RoomSystem : MonoBehaviour
             Recruitment = new GameObject("RecruitmentUI").AddComponent<RecruitmentUI>();
     }
 
-    public void EnterRoom(RoomDataSO room, System.Action onComplete)
+    public void EnterRoom(RoomDataSO room, System.Action onComplete, System.Action onCovered = null)
     {
         Transition.PlayTransition(() =>
         {
+            onCovered?.Invoke();
             if (room.Type == RoomType.Recruitment) LayoutController.HideForOverlay();
             else LayoutController.ApplyLayout(room.Layout);
             AudioManager.Instance.PlayEnterRoom();

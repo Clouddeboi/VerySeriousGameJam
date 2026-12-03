@@ -64,11 +64,13 @@ public class MapRunner : MonoBehaviour
             next.IsAvailable = true;
 
         UI.RefreshAvailability();
-        UI.HideMap();
 
-        GameStateManager.SetState(GameState.Combat);
-
-        RoomSystem.EnterRoom(node.Room, () => OnRoomFinished(node));
+        // The map stays visible until the screen is fully black, so the empty room is never seen
+        RoomSystem.EnterRoom(node.Room, () => OnRoomFinished(node), () =>
+        {
+            UI.HideMap();
+            GameStateManager.SetState(GameState.Combat);
+        });
     }
 
     private void OnRoomFinished(MapNode node)
@@ -92,10 +94,9 @@ public class MapRunner : MonoBehaviour
 
         AudioManager.Instance.PlayExitRoom();
         RunState.Current.RoomsCleared++;
-        GameStateManager.SetState(GameState.Map);
-
-        Transition.FadeToClearOnly(() =>
+        Transition.PlayTransition(() =>
         {
+            GameStateManager.SetState(GameState.Map);
             UI.ShowMap();
             UI.RefreshAvailability();
         });

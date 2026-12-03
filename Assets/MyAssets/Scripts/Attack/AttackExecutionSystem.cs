@@ -59,6 +59,9 @@ public class AttackExecutionSystem : MonoBehaviour
             if (attack.SelfDamageAmount > 0)
                 attack.Source?.ApplyDamage(attack.SelfDamageAmount);
 
+            // Applied on every hit so multi-hit attacks stack their effect (e.g. 3 hits of poison = 3 stacks)
+            ApplyElementEffect(attack, target);
+
             if (target.IsDead) break;
 
             if (i < attack.HitCount - 1)
@@ -66,8 +69,6 @@ public class AttackExecutionSystem : MonoBehaviour
             else
                 yield return null;
         }
-
-        ApplyElementEffect(attack, target);
 
         SynergyResolver.ApplyPostHitEffects(synergies, attack.Source, target, allEnemies, attack.Misses);
 

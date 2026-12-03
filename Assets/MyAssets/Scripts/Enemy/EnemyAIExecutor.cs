@@ -18,8 +18,6 @@ public class EnemyAIExecutor : MonoBehaviour
                 break;
             case EnemyActionType.Miss:
                 Debug.Log($"[EnemyAI] {actor.Data.EnemyName} missed!");
-                TextSpawner?.SpawnEffectAppliedText("Miss!", false,
-                    actor.transform.position + Vector3.up);
                 break;
             case EnemyActionType.Heal:
                 ExecuteHeal(actor, allEnemies);

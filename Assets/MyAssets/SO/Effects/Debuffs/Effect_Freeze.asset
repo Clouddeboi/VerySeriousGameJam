@@ -34,6 +34,7 @@ MonoBehaviour:
   ChanceBoostAmount: 0
   SpreadsBonusDamageToSameEffect: 0
   HealPerTurn: 0
+  HealPercentMaxHP: 0
   PreventsAction: 1
   BlocksIncomingDamage: 0
   OnlyBlocksEnemyAttacks: 1

@@ -38,6 +38,7 @@ public class FloatingTextSpawner : MonoBehaviour
     {
         var instance = Instantiate(FloatingTextPrefab, worldPosition, Quaternion.identity);
         instance.TypewriterCharDelay = 0f;
+        instance.PopStyle = true;
         instance.Play("-" + amount.ToString(), DamageColor);
     }
 
@@ -45,6 +46,7 @@ public class FloatingTextSpawner : MonoBehaviour
     {
         var instance = Instantiate(FloatingTextPrefab, worldPosition, Quaternion.identity);
         instance.TypewriterCharDelay = 0f;
+        instance.PopStyle = true;
         instance.Play($"+{amount}", HealColor);
     }
 
@@ -82,6 +84,7 @@ public class FloatingTextSpawner : MonoBehaviour
     {
         var instance = Instantiate(FloatingTextPrefab, worldPosition, Quaternion.identity);
         instance.TypewriterCharDelay = 0f;
+        instance.PopStyle = true;
         instance.Play(effectName, isBuff ? BuffAppliedColor : DebuffAppliedColor);
     }
 
@@ -89,6 +92,7 @@ public class FloatingTextSpawner : MonoBehaviour
     {
         var instance = Instantiate(FloatingTextPrefab, worldPosition, Quaternion.identity);
         instance.TypewriterCharDelay = 0f;
+        instance.PopStyle = true;
         instance.Play(effectName, EffectTickColor);
     }
 
@@ -96,6 +100,7 @@ public class FloatingTextSpawner : MonoBehaviour
     {
         var instance = Instantiate(FloatingTextPrefab, worldPosition, Quaternion.identity);
         instance.TypewriterCharDelay = 0.03f;
+        instance.PopStyle = true;
         instance.Play(message, InteractionColor);
     }
 }

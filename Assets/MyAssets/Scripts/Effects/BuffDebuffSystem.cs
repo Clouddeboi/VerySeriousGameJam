@@ -67,17 +67,28 @@ public class BuffDebuffSystem : MonoBehaviour
                     break;
             }
             Debug.Log($"[BuffDebuff] {data.DisplayName} stacked on {target.EntityName} -> {existing.RemainingTurns} turns, {existing.StackCount} stacks");
+            MarkDeferred(existing);
             OnEffectApplied?.Invoke(target, existing);
         }
         else
         {
             var effect = new ActiveEffect { Data = data, RemainingTurns = duration, StackCount = 1 };
+            MarkDeferred(effect);
             list.Add(effect);
             Debug.Log($"[BuffDebuff] Applied {data.DisplayName} to {target.EntityName} ({duration} turns)");
             OnEffectApplied?.Invoke(target, effect);
         }
 
         OnEffectsChanged?.Invoke(target);
+    }
+
+    // Set by combat once a party member has acted this round
+    public bool DeferNewBuffTicks;
+
+    private void MarkDeferred(ActiveEffect effect)
+    {
+        if (DeferNewBuffTicks && effect.Data.Category == EffectCategory.Buff)
+            effect.SkipNextTick = true;
     }
 
     // Debuff immunity and "blocked by" rules (e.g. Wet prevents Burn)
@@ -138,6 +149,12 @@ public class BuffDebuffSystem : MonoBehaviour
         for (int i = list.Count - 1; i >= 0; i--)
         {
             var effect = list[i];
+
+            if (effect.SkipNextTick)
+            {
+                effect.SkipNextTick = false;
+                continue;
+            }
 
             if (effect.Data.TicksDamage)
             {
