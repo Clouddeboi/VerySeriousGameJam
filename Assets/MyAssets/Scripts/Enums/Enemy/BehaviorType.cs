@@ -9,5 +9,9 @@ public enum BehaviorType
     ApplyDebuffToPlayer,
     SkipTurn,
     SummonEnemy,
-    ReviveAlly
+    ReviveAlly,
+    ApplyBuffToAllAllies,
+    ApplyDebuffToAllPlayers,
+    CleanseSelf,
+    CleanseAllies
 }

@@ -15,6 +15,7 @@ MonoBehaviour:
   EnemyName: Creature
   Portrait: {fileID: 21300000, guid: c01ef592120017949992d9cc23787fb6, type: 2}
   Types: []
+  Tier: 1
   Faction: {fileID: 0}
   Role: {fileID: 0}
   BaseMaxHP: 55
@@ -22,12 +23,12 @@ MonoBehaviour:
   HealAmount: 5
   AttackElement: 7
   ImmuneToOneShot: 1
-  AttackWeight: 70
+  AttackWeight: 55
   MissWeight: 10
   HealWeight: 10
-  SupportWeight: 0
-  AttackBehavior: {fileID: 0}
+  SupportWeight: 15
+  AttackBehavior: {fileID: 11400000, guid: 3bde207dfd03c2f4e97b79b29baa75fa, type: 2}
   HealBehavior: {fileID: 0}
-  SupportBehavior: {fileID: 0}
+  SupportBehavior: {fileID: 11400000, guid: e7e2d884892633344837a91921fd6d89, type: 2}
   AffinityOverrides: []
   TargetStrategy: 7

@@ -20,6 +20,15 @@ public class SynergyEffect : ScriptableObject
     [Header("Heal")]
     public int HealAmount;
 
+    [Header("Percent of the attacker's max HP (HealSelfPercent / DamageSelfPercent)")]
+    [Range(0f, 1f)] public float PercentMaxHP;
+
+    [Header("GrantModifier: acts as if this modifier was also rolled")]
+    public ModifierSymbol ModifierData;
+
+    [Header("ExtraElementStacks: total applications of the element effect per hit")]
+    public int Stacks;
+
     [Header("Targeting")]
     public bool AffectsAllEnemies;
 }

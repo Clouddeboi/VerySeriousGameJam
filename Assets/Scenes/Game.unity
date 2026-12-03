@@ -5439,11 +5439,30 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SynergyResolver
   AllSynergies:
-  - {fileID: 11400000, guid: f04e0d312af2eed4d8e91669280e4dfd, type: 2}
+  - {fileID: 11400000, guid: 7accc3f53054ef74db9b86d1aa2a0491, type: 2}
+  - {fileID: 11400000, guid: cd47fca28cf07e040bf0a3ae0bf7197a, type: 2}
   - {fileID: 11400000, guid: e023a9c595ded7148864129ca5c7a36b, type: 2}
   - {fileID: 11400000, guid: 465cf75c1cb6f244e93f02576e40adb4, type: 2}
-  - {fileID: 11400000, guid: cd47fca28cf07e040bf0a3ae0bf7197a, type: 2}
-  - {fileID: 11400000, guid: 7accc3f53054ef74db9b86d1aa2a0491, type: 2}
+  - {fileID: 11400000, guid: f04e0d312af2eed4d8e91669280e4dfd, type: 2}
+  - {fileID: 11400000, guid: 1342364ba4d39994cb6e3e20cc900c6b, type: 2}
+  - {fileID: 11400000, guid: 5b32adc31923c65469035f1ab5d9a0ce, type: 2}
+  - {fileID: 11400000, guid: 54ede849364f2194b96e8d782e7b6ff4, type: 2}
+  - {fileID: 11400000, guid: 7b8e39f85337c394baffffa51bbe099a, type: 2}
+  - {fileID: 11400000, guid: 50d75dafa144c6f469de1bf836a76ad5, type: 2}
+  - {fileID: 11400000, guid: 8385c1f3d5cb3ee45910d6f0fbd16c70, type: 2}
+  - {fileID: 11400000, guid: ddc2cba3ecd2b4145bb6f75ba9d39504, type: 2}
+  - {fileID: 11400000, guid: d3e3bbed483f0304daa570cbf9be1c89, type: 2}
+  - {fileID: 11400000, guid: 24fef008825fc1b459235c11847dc6a4, type: 2}
+  - {fileID: 11400000, guid: fe6169bdf38d848439b7742d4b9cc026, type: 2}
+  - {fileID: 11400000, guid: 99936e25b8e13c0488dc5d60b20bd65e, type: 2}
+  - {fileID: 11400000, guid: 81b8269f3270e9a41a2b6e46a2fe9b17, type: 2}
+  - {fileID: 11400000, guid: aed74c59e41989f4fa7b392d960ba305, type: 2}
+  - {fileID: 11400000, guid: 5c7d8dbcd1bfa3241ad9f22fb0d33cd7, type: 2}
+  - {fileID: 11400000, guid: 42f7bec0040fc814283f6ef42d9959d7, type: 2}
+  - {fileID: 11400000, guid: d2255319a29ab8a48b09161e48216f31, type: 2}
+  - {fileID: 11400000, guid: dda40d66e91c9b04dacf480f2764bd9b, type: 2}
+  - {fileID: 11400000, guid: cd2a8678429a2c449acb7b859d2f90ee, type: 2}
+  - {fileID: 11400000, guid: d869451bc9c409448816244f8b475f38, type: 2}
   BuffDebuff: {fileID: 906467901}
 --- !u!1 &659990893
 GameObject:
@@ -7415,6 +7434,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de851ddf528224445b8e10b6cda5775d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuffDebuffSystem
+  DeferNewBuffTicks: 0
 --- !u!4 &906467902
 Transform:
   m_ObjectHideFlags: 0

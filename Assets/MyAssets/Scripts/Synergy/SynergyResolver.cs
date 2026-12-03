@@ -41,6 +41,21 @@ public class SynergyResolver : MonoBehaviour
             case SynergyEffectType.HealSelf:
                 resolved.HealSelfAmount += effect.HealAmount;
                 break;
+            case SynergyEffectType.HealSelfPercent:
+                resolved.HealSelfPercent += effect.PercentMaxHP;
+                break;
+            case SynergyEffectType.DamageSelfPercent:
+                resolved.DamageSelfPercent += effect.PercentMaxHP;
+                break;
+            case SynergyEffectType.GrantModifier:
+                if (effect.ModifierData != null) resolved.GrantedModifiers.Add(effect.ModifierData);
+                break;
+            case SynergyEffectType.ReplaceElementEffect:
+                resolved.ElementEffectOverride = effect.EffectData;
+                break;
+            case SynergyEffectType.ExtraElementStacks:
+                resolved.ElementEffectStacks = Mathf.Max(resolved.ElementEffectStacks, effect.Stacks);
+                break;
             // Everything else deferred until after damage lands
             default:
                 resolved.PostHitEffects.Add(effect);
@@ -92,8 +107,16 @@ public class SynergyResolver : MonoBehaviour
                 BuffDebuff.RemoveEffect(attacker, effect.EffectData);
         }
 
-        if (resolved.HealSelfAmount > 0)
-            attacker?.Heal(resolved.HealSelfAmount);
+        if (attacker != null)
+        {
+            int heal = resolved.HealSelfAmount
+                + Mathf.RoundToInt(attacker.MaxHP * resolved.HealSelfPercent);
+            if (heal > 0) attacker.Heal(heal);
+
+            if (resolved.DamageSelfPercent > 0f)
+                attacker.ApplyDamage(Mathf.Max(1,
+                    Mathf.RoundToInt(attacker.MaxHP * resolved.DamageSelfPercent)));
+        }
     }
 
     private List<Health> ResolveTargets(SynergyEffect effect,

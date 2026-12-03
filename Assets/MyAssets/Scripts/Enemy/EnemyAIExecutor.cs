@@ -188,8 +188,35 @@ public class EnemyAIExecutor : MonoBehaviour
                     BuffDebuff.ApplyEffect(partyTarget.Health,
                         actor.Data.SupportBehavior.BuffToApply, dur);
                 break;
+
+            case BehaviorType.ApplyBuffToAllAllies:
+                if (actor.Data.SupportBehavior.BuffToApply != null)
+                    foreach (var other in allEnemies)
+                        if (IsLivingAlly(actor, other))
+                            BuffDebuff.ApplyEffect(other.Health, actor.Data.SupportBehavior.BuffToApply, dur);
+                break;
+
+            case BehaviorType.ApplyDebuffToAllPlayers:
+                if (actor.Data.SupportBehavior.BuffToApply != null)
+                    foreach (var member in GetLivingPartyMembers())
+                        if (!PassiveHandler.IsImmuneToEffect(member, actor.Data.SupportBehavior.BuffToApply))
+                            BuffDebuff.ApplyEffect(member.Health, actor.Data.SupportBehavior.BuffToApply, dur);
+                break;
+
+            case BehaviorType.CleanseSelf:
+                BuffDebuff.CleanseDebuffs(actor.Health);
+                break;
+
+            case BehaviorType.CleanseAllies:
+                foreach (var other in allEnemies)
+                    if (IsLivingAlly(actor, other))
+                        BuffDebuff.CleanseDebuffs(other.Health);
+                break;
         }
     }
+
+    private static bool IsLivingAlly(EnemyAI actor, EnemyAI other) =>
+        other != null && !other.Health.IsDead && other.Data.Faction == actor.Data.Faction;
 
     private EnemyAI FindHostileTarget(EnemyAI actor, List<EnemyAI> all)
     {

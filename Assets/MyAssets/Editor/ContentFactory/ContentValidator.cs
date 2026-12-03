@@ -197,6 +197,7 @@ namespace CasinoDungeon.ContentFactory
                     if (!Enum.TryParse(fx.type, out SynergyEffectType _)) { r.Error(s.id, $"Unknown synergy effect type '{fx.type}'."); continue; }
                     bool needsEffect = fx.type.Contains("Effect");
                     if (needsEffect) Ref(r, s.id, "effectId", fx.effectId, effects, true);
+                    if (fx.type == "GrantModifier") Ref(r, s.id, "modifierId", fx.modifierId, modifiers, true);
                 }
             }
 

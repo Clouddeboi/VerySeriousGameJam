@@ -15,6 +15,7 @@ MonoBehaviour:
   EnemyName: Executioner
   Portrait: {fileID: 21300000, guid: 57798af6472a6e447b1318728f78de30, type: 2}
   Types: []
+  Tier: 1
   Faction: {fileID: 0}
   Role: {fileID: 0}
   BaseMaxHP: 70
@@ -28,6 +29,6 @@ MonoBehaviour:
   SupportWeight: 0
   AttackBehavior: {fileID: 0}
   HealBehavior: {fileID: 0}
-  SupportBehavior: {fileID: 11400000, guid: 41e6baa2db90a2042a1fa6b556b6706d, type: 2}
+  SupportBehavior: {fileID: 0}
   AffinityOverrides: []
   TargetStrategy: 1

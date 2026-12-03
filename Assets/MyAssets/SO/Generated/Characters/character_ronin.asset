@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b9bac694761abd4ca97a13e38c894b8, type: 3}
+  m_Name: character_ronin
+  m_EditorClassIdentifier: Assembly-CSharp::Character
+  CharacterName: Ronin
+  Description: A wandering swordsman from a distant land in the East, Ronan has spent
+    years searching for meaning beyond the blade. His journey has led him to the
+    dungeon, though even he may not know what awaits him there.
+  Portrait: {fileID: -8602620856765892560, guid: 838205cdf1f851848a956695ca4cdba9, type: 3}
+  Role: {fileID: 11400000, guid: 01279030102757f42a236dc5ca26dfab, type: 2}
+  MaxHP: 70
+  DamageMultiplier: 1.5
+  HealMultiplier: 1
+  ElementalWeakness: 0
+  ElementalAffinities:
+  - Element: 1
+    Response: 2
+  - Element: 2
+    Response: 1
+  - Element: 5
+    Response: 1
+  WeaponLock: {fileID: 11400000, guid: c9217041935f4bf42a9863aa8ff1616a, type: 2}
+  WeaponReelConfig: {fileID: 11400000, guid: 294166d6f2954574199b354db7a52bc9, type: 2}
+  ElementReelConfig: {fileID: 11400000, guid: e0094bf073c074741b2a9a1f6c7da506, type: 2}
+  ModifierReelConfig: {fileID: 11400000, guid: 89d177bde4d07c640a68b80ea406f0de, type: 2}
+  Passives:
+  - {fileID: 11400000, guid: 40ed8ddc2cf644345a4ecc4f2c65b703, type: 2}
+  Animations:
+    Idle: {fileID: 0}
+    Attack: {fileID: 0}
+    Heal: {fileID: 0}
+    Support: {fileID: 0}
+    TakeDamage: {fileID: 0}
+    Death: {fileID: 0}

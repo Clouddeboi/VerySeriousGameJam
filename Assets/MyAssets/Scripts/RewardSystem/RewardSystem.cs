@@ -56,6 +56,8 @@ public class RewardSystem : MonoBehaviour
             case RewardType.WeightAdjustment:
                 if (reward.TargetElement != null)
                     SlotMachine.AdjustElementWeight(reward.TargetElement, reward.WeightDelta);
+                else if (reward.TargetModifier != null)
+                    SlotMachine.AdjustModifierWeight(reward.TargetModifier, reward.WeightDelta);
                 else if (reward.TargetWeapon != null)
                     SlotMachine.AdjustWeaponWeight(reward.TargetWeapon, reward.WeightDelta);
                 break;

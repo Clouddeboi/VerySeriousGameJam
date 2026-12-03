@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEditor;
@@ -340,6 +341,7 @@ namespace CasinoDungeon.ContentFactory
                 if (!string.IsNullOrEmpty(d.description)) Set(so, d.id, "Description", d.description);
                 Set(so, d.id, "MaxHP", d.maxHP);
                 Set(so, d.id, "DamageMultiplier", d.damageMultiplier);
+                Set(so, d.id, "HealMultiplier", d.healMultiplier);
                 SetRef<WeaponSymbol>(so, d.id, "WeaponLock", d.weaponLockId);
                 SetRef<WeaponReelConfig>(so, d.id, "WeaponReelConfig", d.weaponReelId);
                 SetRef<ElementReelConfig>(so, d.id, "ElementReelConfig", d.elementReelId);
@@ -364,6 +366,30 @@ namespace CasinoDungeon.ContentFactory
                 }
                 Finish(asset, so, created);
             }
+            AddToRoster();
+        }
+
+        // New characters are appended to the Resources roster so recruitment and unlocks can find them
+        void AddToRoster()
+        {
+            var guid = AssetDatabase.FindAssets("t:CharacterRoster").FirstOrDefault();
+            if (guid == null) { report.Warn("roster", "No CharacterRoster asset found; add new characters to it by hand."); return; }
+
+            var roster = AssetDatabase.LoadAssetAtPath<CharacterRoster>(AssetDatabase.GUIDToAssetPath(guid));
+            var so = new SerializedObject(roster);
+            var list = so.FindProperty("Characters");
+            var present = new HashSet<UnityEngine.Object>();
+            for (int i = 0; i < list.arraySize; i++) present.Add(list.GetArrayElementAtIndex(i).objectReferenceValue);
+
+            foreach (var d in db.Characters)
+            {
+                var c = registry.Resolve<Character>(d.id);
+                if (c == null || present.Contains(c)) continue;
+                list.arraySize++;
+                list.GetArrayElementAtIndex(list.arraySize - 1).objectReferenceValue = c;
+            }
+            so.ApplyModifiedProperties();
+            EditorUtility.SetDirty(roster);
         }
 
         // The GDD chart only has x0 / x0.5 / x1 / x2. They map onto the existing
@@ -470,6 +496,9 @@ namespace CasinoDungeon.ContentFactory
                     SetRef<EffectDataSO>(fxSo, fxDef.id, "EffectData", fx[i].effectId);
                     Set(fxSo, fxDef.id, "DurationOverride", fx[i].durationOverride);
                     Set(fxSo, fxDef.id, "HealAmount", fx[i].healAmount);
+                    Set(fxSo, fxDef.id, "PercentMaxHP", fx[i].percentMaxHP);
+                    SetRef<ModifierSymbol>(fxSo, fxDef.id, "ModifierData", fx[i].modifierId);
+                    Set(fxSo, fxDef.id, "Stacks", fx[i].stacks);
                     Set(fxSo, fxDef.id, "AffectsAllEnemies", fx[i].affectsAllEnemies);
                     Finish(fxAsset, fxSo, fxCreated);
                     effectAssets[i] = fxAsset;

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce8c523e51a5fb64d94383b5a6a9bfa8, type: 3}
+  m_Name: synergy_rage
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponSynergy
+  SynergyName: Rage
+  RequiredWeapon: {fileID: 11400000, guid: 46b09c1055836af4395d246c85581dbe, type: 2}
+  RequiredElement: {fileID: 0}
+  RequiredModifier: {fileID: 11400000, guid: 132e692e8104f2b4083c8ea38a51cfd7, type: 2}
+  Effects:
+  - {fileID: 11400000, guid: a8a53d26e672c824a8960a337ba88758, type: 2}

@@ -13,12 +13,14 @@ MonoBehaviour:
   m_Name: character_neanderthal
   m_EditorClassIdentifier: Assembly-CSharp::Character
   CharacterName: Neanderthal
-  Description: 
+  Description: His real name is Julian, but Ooga is convinced he's a caveman. He
+    has ventured into the dungeon to prove that he's the greatest caveman of all
+    time.
   Portrait: {fileID: 6200211510334129478, guid: f8adecbb5db6d2d41aa713e042d49a44, type: 3}
   Role: {fileID: 11400000, guid: b2f25813df80f4c49b122738e68996e7, type: 2}
-  MaxHP: 100
-  DamageMultiplier: 1
-  HealMultiplier: 1
+  MaxHP: 110
+  DamageMultiplier: 1.4
+  HealMultiplier: 0.85
   ElementalWeakness: 0
   ElementalAffinities:
   - Element: 1

@@ -22,10 +22,15 @@ public class EnemySpawner : MonoBehaviour
 
         // Bosses first so they take the front slot, then elites, then regular enemies, max 4 total
         var picks = new List<EnemyData>();
-        AddPicks(picks, room.BossPool, room.BossCount);
-        AddPicks(picks, room.ElitePool, room.EliteCount);
-        AddPicks(picks, room.PossibleEnemies, room.EnemyCount);
-        if (picks.Count > 4) picks.RemoveRange(4, picks.Count - 4);
+        var tiers = new List<EnemyTier>();
+        AddPicks(picks, tiers, room.BossPool, room.BossCount, EnemyTier.Boss);
+        AddPicks(picks, tiers, room.ElitePool, room.EliteCount, EnemyTier.Elite);
+        AddPicks(picks, tiers, room.PossibleEnemies, room.EnemyCount, EnemyTier.Normal);
+        if (picks.Count > 4)
+        {
+            picks.RemoveRange(4, picks.Count - 4);
+            tiers.RemoveRange(4, tiers.Count - 4);
+        }
 
         int count = picks.Count;
         if (count == 0) return spawned;
@@ -41,7 +46,7 @@ public class EnemySpawner : MonoBehaviour
 
             EnemyAI ai = go.GetComponent<EnemyAI>();
             ai.Health.TextSpawner = TextSpawner;
-            ai.Initialize(data, CameraShake);
+            ai.Initialize(data, CameraShake, data.Tier != EnemyTier.Normal ? data.Tier : tiers[i]);
             ai.InitializeStatusVisual(BuffDebuff);
 
             EnemyClickTarget clickTarget = go.GetComponent<EnemyClickTarget>();
@@ -54,11 +59,14 @@ public class EnemySpawner : MonoBehaviour
         return spawned;
     }
 
-    private static void AddPicks(List<EnemyData> picks, EnemyData[] pool, int count)
+    private static void AddPicks(List<EnemyData> picks, List<EnemyTier> tiers, EnemyData[] pool, int count, EnemyTier tier)
     {
         if (pool == null || pool.Length == 0) return;
         for (int i = 0; i < count; i++)
+        {
             picks.Add(pool[Random.Range(0, pool.Length)]);
+            tiers.Add(tier);
+        }
     }
 
     private List<Vector3> GetLayoutPositions(int count)

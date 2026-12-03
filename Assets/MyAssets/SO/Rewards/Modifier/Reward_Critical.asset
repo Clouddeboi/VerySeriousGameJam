@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f5b4a19cca13e14eaf845b153cb5fbf, type: 3}
+  m_Name: Reward_Critical
+  m_EditorClassIdentifier: Assembly-CSharp::RewardData
+  DisplayName: Critical Chance up +10
+  Type: 1
+  Icon: {fileID: 21300000, guid: 3b7dfea0e34700247896a0efdd51cb39, type: 2}
+  GoldAmount: 0
+  TargetWeapon: {fileID: 0}
+  TargetElement: {fileID: 0}
+  TargetModifier: {fileID: 11400000, guid: 9430f0b94d77a064ea3fbb1710262d29, type: 2}
+  WeightDelta: 10
+  HealAmount: 0

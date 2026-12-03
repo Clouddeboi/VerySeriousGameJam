@@ -124,6 +124,7 @@ namespace CasinoDungeon.ContentFactory
         public string description;
         public int maxHP;
         public float damageMultiplier = 1f;   // "base attack" scaling
+        public float healMultiplier = 1f;
         public string weaponLockId;           // weapon_*, empty = no lock
         public string weaponReelId;
         public string elementReelId;
@@ -171,6 +172,9 @@ namespace CasinoDungeon.ContentFactory
         public string effectId;
         public int durationOverride;
         public int healAmount;
+        public float percentMaxHP;            // HealSelfPercent / DamageSelfPercent
+        public string modifierId;             // GrantModifier
+        public int stacks;                    // ExtraElementStacks
         public bool affectsAllEnemies;
     }
 

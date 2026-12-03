@@ -13,12 +13,14 @@ MonoBehaviour:
   m_Name: character_gambler
   m_EditorClassIdentifier: Assembly-CSharp::Character
   CharacterName: Gambler
-  Description: 
+  Description: Jeremy has spent his entire life betting on the unlikely, and this
+    expedition is no different. Whether he's chasing fortune, fame, or simply the
+    thrill of it all is anyone's guess.
   Portrait: {fileID: 1823825429013385305, guid: f8adecbb5db6d2d41aa713e042d49a44, type: 3}
   Role: {fileID: 11400000, guid: 7e4ed024855e2c24f9c0404372e3e942, type: 2}
-  MaxHP: 70
-  DamageMultiplier: 1
-  HealMultiplier: 1
+  MaxHP: 80
+  DamageMultiplier: 1.15
+  HealMultiplier: 1.15
   ElementalWeakness: 0
   ElementalAffinities: []
   WeaponLock: {fileID: 0}

@@ -15,6 +15,7 @@ MonoBehaviour:
   EnemyName: Great Worm
   Portrait: {fileID: 21300000, guid: 38f7a57ee4deceb4d9a91ec425435cd2, type: 2}
   Types: []
+  Tier: 3
   Faction: {fileID: 0}
   Role: {fileID: 0}
   BaseMaxHP: 250
@@ -26,7 +27,7 @@ MonoBehaviour:
   MissWeight: 10
   HealWeight: 0
   SupportWeight: 0
-  AttackBehavior: {fileID: 11400000, guid: 2e298c581c229fc418f77ffc942d7007, type: 2}
+  AttackBehavior: {fileID: 11400000, guid: fc0be2e9de26e1e41aaebbe05ce40bc6, type: 2}
   HealBehavior: {fileID: 0}
   SupportBehavior: {fileID: 0}
   AffinityOverrides:

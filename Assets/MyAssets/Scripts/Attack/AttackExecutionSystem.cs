@@ -83,7 +83,11 @@ public class AttackExecutionSystem : MonoBehaviour
     private void ApplyElementEffect(Attack attack, Health target)
     {
         var element = attack.Element;
-        if (attack.Misses || element == null || element.AppliedEffect == null) return;
+        // A jackpot can swap the element's effect (e.g. Inferno instead of Burn)
+        var effect = attack.ElementEffectOverride != null && element != null && element.AppliedEffect != null
+            ? attack.ElementEffectOverride
+            : element?.AppliedEffect;
+        if (attack.Misses || element == null || effect == null) return;
 
         Health recipient = element.AppliesEffectToAttacker ? attack.Source : target;
         if (recipient == null || recipient.IsDead) return;
@@ -92,7 +96,9 @@ public class AttackExecutionSystem : MonoBehaviour
         float chance = element.AppliedEffectChance + BuffDebuff.GetChanceBoost(target, element.Type);
         if (chance < 1f && UnityEngine.Random.value > chance) return;
 
-        BuffDebuff.ApplyEffect(recipient, element.AppliedEffect);
+        int stacks = Mathf.Max(1, attack.ElementEffectStacks);
+        for (int s = 0; s < stacks; s++)
+            BuffDebuff.ApplyEffect(recipient, effect);
     }
 
     private void ResolveOneShot(Health target, EnemyData targetData)

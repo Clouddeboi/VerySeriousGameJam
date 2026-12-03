@@ -16,6 +16,7 @@
     { "id": "effect_regen_10", "displayName": "Regen 10%", "category": "Buff", "stacking": "StackDuration", "durationTurns": 1, "healPercentMaxHP": 0.10 },
     { "id": "effect_attack_up_1_5", "displayName": "Attack Up x1.5", "category": "Buff", "stacking": "RefreshDuration", "durationTurns": 1, "outgoingDamageMultiplier": 1.5 },
     { "id": "effect_attack_up_2", "displayName": "Attack Up x2", "category": "Buff", "stacking": "RefreshDuration", "durationTurns": 1, "outgoingDamageMultiplier": 2 },
+    { "id": "effect_attack_up_3", "displayName": "Attack Up x3", "category": "Buff", "stacking": "RefreshDuration", "durationTurns": 1, "outgoingDamageMultiplier": 3 },
     { "id": "effect_attack_up_3_5", "displayName": "Attack Up x3.5", "category": "Buff", "stacking": "RefreshDuration", "durationTurns": 1, "outgoingDamageMultiplier": 3.5 },
     { "id": "effect_defense_up_1_5", "displayName": "Defense Up x1.5", "category": "Buff", "stacking": "RefreshDuration", "durationTurns": 1, "incomingDamageMultiplier": 0.6667 },
     { "id": "effect_defense_down_0_5", "displayName": "Defense Down x0.5", "category": "Debuff", "stacking": "RefreshDuration", "durationTurns": 1, "incomingDamageMultiplier": 2 }

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce8c523e51a5fb64d94383b5a6a9bfa8, type: 3}
+  m_Name: synergy_magic_burst
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponSynergy
+  SynergyName: Magic Burst
+  RequiredWeapon: {fileID: 11400000, guid: d66f7701973641546a08a4adb5828945, type: 2}
+  RequiredElement: {fileID: 11400000, guid: 6c7a3bb2e4a74784fb46f4354026b3e5, type: 2}
+  RequiredModifier: {fileID: 11400000, guid: 9430f0b94d77a064ea3fbb1710262d29, type: 2}
+  Effects:
+  - {fileID: 11400000, guid: bfb1e633ea8f20744aa348501d6c475f, type: 2}

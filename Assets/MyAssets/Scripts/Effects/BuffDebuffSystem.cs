@@ -239,10 +239,16 @@ public class BuffDebuffSystem : MonoBehaviour
     public float GetOutgoingDamageMultiplier(Health source)
     {
         if (source == null || !activeEffects.ContainsKey(source)) return 1f;
+        // Attack buffs never multiply each other: only the strongest applies. Debuffs (<1) still multiply.
         float mult = 1f;
+        float bestBuff = 1f;
         foreach (var e in activeEffects[source])
-            mult *= e.Data.OutgoingDamageMultiplier;
-        return mult;
+        {
+            float m = e.Data.OutgoingDamageMultiplier;
+            if (m > 1f) bestBuff = Mathf.Max(bestBuff, m);
+            else mult *= m;
+        }
+        return mult * bestBuff;
     }
 
     public float GetIncomingDamageMultiplier(Health target)

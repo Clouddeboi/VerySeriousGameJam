@@ -13,12 +13,14 @@ MonoBehaviour:
   m_Name: character_sea_lady
   m_EditorClassIdentifier: Assembly-CSharp::Character
   CharacterName: Sea-Lady
-  Description: 
+  Description: Born deep within the dungeon and abandoned at its entrance as an infant,
+    Marina has returned to uncover the truth behind her mysterious origins. Perhaps
+    the answers she's searching for lie somewhere in its depths.
   Portrait: {fileID: 233534664194125711, guid: f8adecbb5db6d2d41aa713e042d49a44, type: 3}
   Role: {fileID: 11400000, guid: 7e4ed024855e2c24f9c0404372e3e942, type: 2}
-  MaxHP: 70
-  DamageMultiplier: 1
-  HealMultiplier: 1
+  MaxHP: 85
+  DamageMultiplier: 1.1
+  HealMultiplier: 1.3
   ElementalWeakness: 0
   ElementalAffinities:
   - Element: 1

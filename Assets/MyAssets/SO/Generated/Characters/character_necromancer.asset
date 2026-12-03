@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b9bac694761abd4ca97a13e38c894b8, type: 3}
+  m_Name: character_necromancer
+  m_EditorClassIdentifier: Assembly-CSharp::Character
+  CharacterName: Necromancer
+  Description: 'Fremantine ventures into the dungeon with one goal in mind: to prove
+    herself worthy in the eyes of her covenant. Whether the dead will help her earn
+    their approval remains to be seen.'
+  Portrait: {fileID: 526724250294892486, guid: 838205cdf1f851848a956695ca4cdba9, type: 3}
+  Role: {fileID: 11400000, guid: 7e4ed024855e2c24f9c0404372e3e942, type: 2}
+  MaxHP: 75
+  DamageMultiplier: 1.1
+  HealMultiplier: 1.4
+  ElementalWeakness: 0
+  ElementalAffinities:
+  - Element: 2
+    Response: 1
+  - Element: 6
+    Response: 1
+  - Element: 7
+    Response: 3
+  WeaponLock: {fileID: 11400000, guid: 4587788c97ff12d4abdef7feb1e93979, type: 2}
+  WeaponReelConfig: {fileID: 11400000, guid: f439081b1443c1e4dbb980f040447d5e, type: 2}
+  ElementReelConfig: {fileID: 11400000, guid: 71a0869c9e6f8f44d96e8d189eb7862a, type: 2}
+  ModifierReelConfig: {fileID: 11400000, guid: dffe11cc9438e674f9f2570316b0fa50, type: 2}
+  Passives:
+  - {fileID: 11400000, guid: 44e38963b15964940a9d2900581a8417, type: 2}
+  Animations:
+    Idle: {fileID: 0}
+    Attack: {fileID: 0}
+    Heal: {fileID: 0}
+    Support: {fileID: 0}
+    TakeDamage: {fileID: 0}
+    Death: {fileID: 0}

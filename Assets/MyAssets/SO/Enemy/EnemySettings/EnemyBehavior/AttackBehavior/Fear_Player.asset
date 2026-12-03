@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7447b9ff89857c54e875cf4fb9660bfe, type: 3}
+  m_Name: Fear_Player
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyBehaviorSO
+  BehaviorName: Attack Player (Fear 60%)
+  Type: 0
+  DebuffsOnHit:
+  - Chance: 0.6
+    Debuff: {fileID: 11400000, guid: 2260e753bc86c13419832a378e29c144, type: 2}
+    DurationOverride: 2
+  BuffToApply: {fileID: 0}
+  BuffDurationOverride: 0
+  EnemyToSummon: {fileID: 0}

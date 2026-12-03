@@ -13,12 +13,14 @@ MonoBehaviour:
   m_Name: Paladin
   m_EditorClassIdentifier: Assembly-CSharp::Character
   CharacterName: Paladin
-  Description: 'A Devoted Holy Paladin. '
+  Description: Marcel, a devoted Holy Knight of the King's Royal Guard, has ventured
+    into the depths of the dungeon on a mission to rescue the maiden that came to
+    him in a dream.
   Portrait: {fileID: -833229576521281786, guid: f8adecbb5db6d2d41aa713e042d49a44, type: 3}
   Role: {fileID: 11400000, guid: b2f25813df80f4c49b122738e68996e7, type: 2}
-  MaxHP: 100
-  DamageMultiplier: 1
-  HealMultiplier: 1.2
+  MaxHP: 125
+  DamageMultiplier: 1.15
+  HealMultiplier: 1.5
   ElementalWeakness: 0
   ElementalAffinities:
   - Element: 1

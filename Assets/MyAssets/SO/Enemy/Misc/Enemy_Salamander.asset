@@ -15,6 +15,7 @@ MonoBehaviour:
   EnemyName: Salamander
   Portrait: {fileID: 21300000, guid: 2b941a1e9b9464c4a9e0deecd86524c8, type: 2}
   Types: []
+  Tier: 0
   Faction: {fileID: 0}
   Role: {fileID: 0}
   BaseMaxHP: 40
@@ -26,7 +27,7 @@ MonoBehaviour:
   MissWeight: 35
   HealWeight: 0
   SupportWeight: 0
-  AttackBehavior: {fileID: 0}
+  AttackBehavior: {fileID: 11400000, guid: eff7094391abdb443b59431cde13ac3f, type: 2}
   HealBehavior: {fileID: 0}
   SupportBehavior: {fileID: 0}
   AffinityOverrides:

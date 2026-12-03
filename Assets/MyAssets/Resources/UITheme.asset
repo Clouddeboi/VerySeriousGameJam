@@ -38,6 +38,9 @@ MonoBehaviour:
   HPTextColor: {r: 1, g: 1, b: 1, a: 1}
   HPTextOutlineColor: {r: 0, g: 0, b: 0, a: 1}
   HPTextOutlineWidth: 0.3
+  EliteIcon: {fileID: 2771946003740386973, guid: adcc0f46a57de574e9205681b0cd8ac7, type: 3}
+  MiniBossIcon: {fileID: 2395951957167131935, guid: adcc0f46a57de574e9205681b0cd8ac7, type: 3}
+  BossIcon: {fileID: 7989541086800246485, guid: adcc0f46a57de574e9205681b0cd8ac7, type: 3}
   TargetBorderSprite: {fileID: 0}
   TargetBorderColor: {r: 0.24147382, g: 0.3207547, b: 0.31792325, a: 0.73333335}
   TargetBorderWidth: 0.05

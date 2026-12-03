@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public static class AttackBuilder
@@ -11,9 +12,18 @@ public static class AttackBuilder
         EffectDataSO selfAppliedEffect = null;
         int selfDamage = 0;
 
-        if (result.Modifier != null)
+        bool spreads = false;
+        float spreadPercent = 0f;
+        float lifesteal = 0f;
+
+        // The rolled modifier plus any a jackpot grants; a granted copy of the rolled one is ignored
+        var modifiers = new List<ModifierSymbol>(1 + synergies.GrantedModifiers.Count);
+        if (result.Modifier != null) modifiers.Add(result.Modifier);
+        foreach (var granted in synergies.GrantedModifiers)
+            if (granted != null && !modifiers.Contains(granted)) modifiers.Add(granted);
+
+        foreach (var mod in modifiers)
         {
-            var mod = result.Modifier;
             if (mod.OverrideDamage > 0)
             {
                 baseDamage = mod.OverrideDamage;
@@ -32,9 +42,15 @@ public static class AttackBuilder
             if (mod.HitDamageMultiplier != 1f)
                 baseDamage = Mathf.RoundToInt(baseDamage * mod.HitDamageMultiplier);
             if (mod.SelfDamagePercent > 0f)
-                selfDamage = Mathf.Max(1, Mathf.RoundToInt(baseDamage * mod.SelfDamagePercent));
+                selfDamage = Mathf.Max(selfDamage, Mathf.Max(1, Mathf.RoundToInt(baseDamage * mod.SelfDamagePercent)));
 
-            selfAppliedEffect = mod.SelfAppliedEffect;
+            if (mod.SelfAppliedEffect != null) selfAppliedEffect = mod.SelfAppliedEffect;
+            lifesteal = Mathf.Max(lifesteal, mod.LifestealPercent);
+            if (mod.Spreads)
+            {
+                spreads = true;
+                spreadPercent = Mathf.Max(spreadPercent, mod.SpreadDamagePercent);
+            }
         }
 
         if (result.Element != null && result.Weapon != null
@@ -76,9 +92,11 @@ public static class AttackBuilder
             SelfAppliedEffect = selfAppliedEffect,
             Misses = result.Modifier != null && result.Modifier.Misses,
             OneShot = result.Modifier != null && result.Modifier.OneShot,
-            LifestealPercent = result.Modifier != null ? result.Modifier.LifestealPercent : 0f,
-            Spreads = result.Modifier != null && result.Modifier.Spreads,
-            SpreadDamagePercent = result.Modifier != null ? result.Modifier.SpreadDamagePercent : 0f
+            LifestealPercent = lifesteal,
+            Spreads = spreads,
+            SpreadDamagePercent = spreadPercent,
+            ElementEffectOverride = synergies.ElementEffectOverride,
+            ElementEffectStacks = synergies.ElementEffectStacks
         };
     }
 }

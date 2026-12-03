@@ -15,6 +15,7 @@ public class RewardData : ScriptableObject
     [Header("Weight Adjustment")]
     public WeaponSymbol TargetWeapon;
     public ElementSymbol TargetElement;
+    public ModifierSymbol TargetModifier;
     public float WeightDelta;
 
     [Header("Heal")]

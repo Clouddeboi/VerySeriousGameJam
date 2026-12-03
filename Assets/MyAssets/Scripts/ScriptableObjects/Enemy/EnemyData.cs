@@ -10,6 +10,9 @@ public class EnemyData : ScriptableObject
     [Header("Types / Tags (can have multiple)")]
     public EnemyType[] Types;
 
+    [Tooltip("Normal = take the tier from the room pool the enemy was picked from (Elite/Boss pool). Set MiniBoss here.")]
+    public EnemyTier Tier = EnemyTier.Normal;
+
     [Header("Faction")]
     public EnemyFaction Faction;
 

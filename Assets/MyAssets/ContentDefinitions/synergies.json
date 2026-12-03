@@ -1,7 +1,67 @@
 {
   "synergies": [
+    { "id": "synergy_sword_of_flame", "displayName": "Sword of Flame", "adoptAssetName": "Synergy_Sword1", "weaponId": "weapon_sword", "elementId": "element_fire", "effects": [
+      { "type": "ReplaceElementEffect", "effectId": "effect_inferno" } ] },
+    { "id": "synergy_paladins_blade", "displayName": "Paladin's Blade", "adoptAssetName": "Synergy_Sword2", "weaponId": "weapon_sword", "elementId": "element_water", "modifierId": "modifier_heal", "effects": [
+      { "type": "HealSelfPercent", "percentMaxHP": 0.25 } ] },
+
+    { "id": "synergy_poison_slash", "displayName": "Poison Slash", "weaponId": "weapon_dagger", "elementId": "element_poison", "effects": [
+      { "type": "ExtraElementStacks", "stacks": 3 } ] },
+    { "id": "synergy_lightning_stab", "displayName": "Lightning Stab", "weaponId": "weapon_dagger", "elementId": "element_lightning", "modifierId": "modifier_rapid", "effects": [
+      { "type": "AdditionalHits", "additionalHits": 7 } ] },
+
+    { "id": "synergy_god_of_thunder", "displayName": "God of Thunder", "adoptAssetName": "Synergy_Hammer1", "weaponId": "weapon_hammer", "elementId": "element_lightning", "effects": [
+      { "type": "PercentDamageBonus", "percentDamageBonus": 1 } ] },
+    { "id": "synergy_hammer_of_the_forge", "displayName": "Hammer of the Forge", "weaponId": "weapon_hammer", "elementId": "element_fire", "modifierId": "modifier_crit", "effects": [
+      { "type": "GrantModifier", "modifierId": "modifier_spread" } ] },
+
+    { "id": "synergy_god_of_the_sea", "displayName": "God of the Sea", "adoptAssetName": "Synergy_Trident1", "weaponId": "weapon_trident", "elementId": "element_water", "effects": [
+      { "type": "GrantModifier", "modifierId": "modifier_spread" } ] },
+    { "id": "synergy_seas_fury", "displayName": "Sea's Fury", "weaponId": "weapon_trident", "elementId": "element_water", "modifierId": "modifier_rapid", "effects": [
+      { "type": "AdditionalHits", "additionalHits": 2 } ] },
+
+    { "id": "synergy_flame_arrow", "displayName": "Flame Arrow", "weaponId": "weapon_bow", "elementId": "element_fire", "effects": [
+      { "type": "ReplaceElementEffect", "effectId": "effect_inferno" } ] },
+    { "id": "synergy_poison_pool", "displayName": "Poison Pool", "weaponId": "weapon_bow", "elementId": "element_poison", "modifierId": "modifier_double", "effects": [
+      { "type": "GrantModifier", "modifierId": "modifier_spread" } ] },
+
+    { "id": "synergy_great_slam", "displayName": "Great Slam", "weaponId": "weapon_great_axe", "modifierId": "modifier_double", "effects": [
+      { "type": "PercentDamageBonus", "percentDamageBonus": 1 } ] },
+    { "id": "synergy_ultimate_freeze", "displayName": "Ultimate Freeze", "weaponId": "weapon_great_axe", "elementId": "element_ice", "modifierId": "modifier_crit", "effects": [
+      { "type": "ApplyEffectToTarget", "effectId": "effect_freeze", "durationOverride": 3 } ] },
+
+    { "id": "synergy_rage", "displayName": "Rage", "weaponId": "weapon_great_sword", "modifierId": "modifier_miss", "effects": [
+      { "type": "ApplyEffectToSelf", "effectId": "effect_damage_buff", "durationOverride": 5 } ] },
+    { "id": "synergy_great_flame", "displayName": "Great Flame", "weaponId": "weapon_great_sword", "elementId": "element_fire", "modifierId": "modifier_double", "effects": [
+      { "type": "ReplaceElementEffect", "effectId": "effect_inferno" } ] },
+
+    { "id": "synergy_elemental_fury", "displayName": "Elemental Fury", "weaponId": "weapon_staff", "modifierId": "modifier_spread", "effects": [
+      { "type": "GrantModifier", "modifierId": "modifier_rapid" } ] },
+    { "id": "synergy_magic_burst", "displayName": "Magic Burst", "weaponId": "weapon_staff", "elementId": "element_magic", "modifierId": "modifier_crit", "effects": [
+      { "type": "GrantModifier", "modifierId": "modifier_double" } ] },
+
+    { "id": "synergy_big_bonk", "displayName": "Big Bonk", "weaponId": "weapon_club", "modifierId": "modifier_double", "effects": [
+      { "type": "PercentDamageBonus", "percentDamageBonus": 1.5 } ] },
+    { "id": "synergy_biggest_bonk", "displayName": "BIGGEST BONK", "weaponId": "weapon_club", "elementId": "element_lightning", "modifierId": "modifier_ohko", "effects": [
+      { "type": "ApplyEffectToSelf", "effectId": "effect_attack_up_3", "durationOverride": 1 },
+      { "type": "DamageSelfPercent", "percentMaxHP": 0.25 } ] },
+
+    { "id": "synergy_savage_fishing", "displayName": "Savage Fishing", "adoptAssetName": "Synergy_FishingRod1", "weaponId": "weapon_fishing_rod", "elementId": "element_water", "effects": [
+      { "type": "AdditionalHits", "additionalHits": 9 } ] },
+    { "id": "synergy_group_fishing", "displayName": "Group Fishing", "weaponId": "weapon_fishing_rod", "elementId": "element_water", "modifierId": "modifier_spread", "effects": [
+      { "type": "GrantModifier", "modifierId": "modifier_rapid" } ] },
+
     { "id": "synergy_blood_sacrifice", "displayName": "Blood Sacrifice", "weaponId": "weapon_katana", "modifierId": "modifier_lifesteal", "effects": [
       { "type": "PercentDamageBonus", "percentDamageBonus": 4 },
-      { "type": "ApplyEffectToSelf", "effectId": "effect_defense_down_0_5", "durationOverride": 1 } ] }
+      { "type": "ApplyEffectToSelf", "effectId": "effect_defense_down_0_5", "durationOverride": 1 } ] },
+    { "id": "synergy_seppuku", "displayName": "Seppuku", "weaponId": "weapon_katana", "elementId": "element_fire", "modifierId": "modifier_lifesteal", "effects": [
+      { "type": "GrantModifier", "modifierId": "modifier_confusion" },
+      { "type": "GrantModifier", "modifierId": "modifier_spread" } ] },
+
+    { "id": "synergy_undead_revenge", "displayName": "Undead Revenge", "weaponId": "weapon_amulet", "elementId": "element_paranormal", "effects": [
+      { "type": "GrantModifier", "modifierId": "modifier_rapid" } ] },
+    { "id": "synergy_undead_warning", "displayName": "Undead Warning", "weaponId": "weapon_amulet", "elementId": "element_paranormal", "modifierId": "modifier_miss", "effects": [
+      { "type": "HealSelfPercent", "percentMaxHP": 0.2 },
+      { "type": "ApplyEffectToSelf", "effectId": "effect_reflect", "durationOverride": 1 } ] }
   ]
 }

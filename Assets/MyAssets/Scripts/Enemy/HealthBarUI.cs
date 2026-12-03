@@ -11,6 +11,7 @@ public class HealthBarUI : MonoBehaviour
     private float fullWidth;
     private bool captured;
     private TextMeshPro hpText;
+    private SpriteRenderer tierIcon;
 
     public void Initialize(Health target, Transform followTarget)
     {
@@ -32,6 +33,43 @@ public class HealthBarUI : MonoBehaviour
         Target.OnMaxHPChanged += RefreshFill;
 
         RefreshFill(); // show correct value immediately on initialization
+    }
+
+    // Icon sits just left of the bar, sized to the bar's height
+    public void SetTierIcon(EnemyTier tier)
+    {
+        var theme = UITheme.Instance;
+        Sprite sprite = tier == EnemyTier.Elite ? theme.EliteIcon
+                      : tier == EnemyTier.MiniBoss ? theme.MiniBossIcon
+                      : tier == EnemyTier.Boss ? theme.BossIcon : null;
+
+        if (sprite == null)
+        {
+            if (tierIcon != null) tierIcon.enabled = false;
+            return;
+        }
+
+        if (tierIcon == null)
+        {
+            var go = new GameObject("TierIcon");
+            go.transform.SetParent(FillTransform.parent != null ? FillTransform.parent : transform, false);
+            tierIcon = go.AddComponent<SpriteRenderer>();
+            var fillRenderer = FillTransform.GetComponent<SpriteRenderer>();
+            if (fillRenderer != null)
+            {
+                tierIcon.sortingLayerID = fillRenderer.sortingLayerID;
+                tierIcon.sortingOrder = fillRenderer.sortingOrder + 1;
+            }
+        }
+
+        float barHeight = FillTransform.localScale.y;
+        float size = barHeight * 1.6f;
+        float scale = size / Mathf.Max(0.0001f, sprite.bounds.size.y);
+        tierIcon.sprite = sprite;
+        tierIcon.enabled = true;
+        tierIcon.transform.localScale = new Vector3(scale, scale, 1f);
+        float leftEdge = FillTransform.localPosition.x - fullWidth * 0.5f;
+        tierIcon.transform.localPosition = new Vector3(leftEdge - size * 0.5f - 0.05f, FillTransform.localPosition.y, -0.01f);
     }
 
     private void LateUpdate()

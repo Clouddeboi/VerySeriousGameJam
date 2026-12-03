@@ -10,6 +10,7 @@ public class EnemyAI : MonoBehaviour
     private CameraShake cameraShake;
     public StatusEffectVisual StatusVisual;
     public EffectGridUI EffectGrid;
+    public EnemyTier Tier { get; private set; }
 
     [Header("Damage Shake")]
     public float DamageShakeDuration = 0.15f;
@@ -17,10 +18,11 @@ public class EnemyAI : MonoBehaviour
 
     private bool deathHandled = false;
 
-    public void Initialize(EnemyData data, CameraShake shake)
+    public void Initialize(EnemyData data, CameraShake shake, EnemyTier tier = EnemyTier.Normal)
     {
         Data = data;
         cameraShake = shake;
+        Tier = tier;
 
         Health.EntityName = data.EnemyName;
         Health.SetMaxHP(data.MaxHP);
@@ -34,6 +36,7 @@ public class EnemyAI : MonoBehaviour
         Health.OnDamaged += HandleDamaged;
 
         HealthBar.Initialize(Health, transform);
+        HealthBar.SetTierIcon(tier);
         deathHandled = false;
     }
 
@@ -45,7 +48,7 @@ public class EnemyAI : MonoBehaviour
         }
 
         if (EffectGrid != null)
-            EffectGrid.Initialize(buffDebuff, Health, transform); // new
+            EffectGrid.Initialize(buffDebuff, Health, transform);
     }
 
     private void HandleDamaged()

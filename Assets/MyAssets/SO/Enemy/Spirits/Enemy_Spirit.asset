@@ -16,6 +16,7 @@ MonoBehaviour:
   Portrait: {fileID: 21300000, guid: 235b0e4da96735f49baea2b1b0f96b7c, type: 2}
   Types:
   - {fileID: 11400000, guid: 3794553c77c8dea4da3bf3fa5a256cc4, type: 2}
+  Tier: 0
   Faction: {fileID: 0}
   Role: {fileID: 0}
   BaseMaxHP: 40
@@ -24,11 +25,11 @@ MonoBehaviour:
   AttackElement: 7
   ImmuneToOneShot: 1
   AttackWeight: 50
-  MissWeight: 50
+  MissWeight: 40
   HealWeight: 10
-  SupportWeight: 10
+  SupportWeight: 20
   AttackBehavior: {fileID: 11400000, guid: 2e298c581c229fc418f77ffc942d7007, type: 2}
   HealBehavior: {fileID: 0}
-  SupportBehavior: {fileID: 0}
+  SupportBehavior: {fileID: 11400000, guid: e7e2d884892633344837a91921fd6d89, type: 2}
   AffinityOverrides: []
   TargetStrategy: 0

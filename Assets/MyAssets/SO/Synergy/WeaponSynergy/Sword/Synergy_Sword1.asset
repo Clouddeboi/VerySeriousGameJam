@@ -17,4 +17,4 @@ MonoBehaviour:
   RequiredElement: {fileID: 11400000, guid: 7e772b99ab6555940a8ec46014d31a7d, type: 2}
   RequiredModifier: {fileID: 0}
   Effects:
-  - {fileID: 11400000, guid: 97fcc738ef63dc04985d2d5c5afa43ed, type: 2}
+  - {fileID: 11400000, guid: 6586de482a33376469e7bf855e493e5a, type: 2}

@@ -1011,7 +1011,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 0, y: -300}
-  m_SizeDelta: {x: 1000, y: 500}
+  m_SizeDelta: {x: 1500, y: 500}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1418134386
 MonoBehaviour:
@@ -1033,7 +1033,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Casino Dungeon
+  m_text: DUNJO
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1d58bfbe90e475e4b9d1c68ef94282c4, type: 2}
   m_sharedMaterial: {fileID: -296868587327741258, guid: 1d58bfbe90e475e4b9d1c68ef94282c4, type: 2}
@@ -1060,10 +1060,10 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 123.2
-  m_fontSizeBase: 36
+  m_fontSize: 200
+  m_fontSizeBase: 200
   m_fontWeight: 400
-  m_enableAutoSizing: 1
+  m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 123.2
   m_fontStyle: 0
@@ -1245,6 +1245,7 @@ MonoBehaviour:
   hoverScale: 1.1
   scaleSpeed: 10
   hoverSound: {fileID: 8300000, guid: 2835774f9c1b5204886f989416ad1225, type: 3}
+  audioSource: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

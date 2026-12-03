@@ -361,3 +361,207 @@ MonoBehaviour:
   - id: passive_drunken_help#0
     guid: 118e290bcc4140b43bcfbac06acfad37
     adopted: 0
+  - id: effect_attack_up_3
+    guid: d85763d3d8b0c0042b3e5a2bde7d49a2
+    adopted: 0
+  - id: weapon_katana
+    guid: c9217041935f4bf42a9863aa8ff1616a
+    adopted: 0
+  - id: weapon_amulet
+    guid: 4587788c97ff12d4abdef7feb1e93979
+    adopted: 0
+  - id: reel_weapon_ronin
+    guid: 294166d6f2954574199b354db7a52bc9
+    adopted: 0
+  - id: reel_element_ronin
+    guid: e0094bf073c074741b2a9a1f6c7da506
+    adopted: 0
+  - id: reel_modifier_ronin
+    guid: 89d177bde4d07c640a68b80ea406f0de
+    adopted: 0
+  - id: reel_weapon_necromancer
+    guid: f439081b1443c1e4dbb980f040447d5e
+    adopted: 0
+  - id: reel_element_necromancer
+    guid: 71a0869c9e6f8f44d96e8d189eb7862a
+    adopted: 0
+  - id: reel_modifier_necromancer
+    guid: dffe11cc9438e674f9f2570316b0fa50
+    adopted: 0
+  - id: passive_sharp_mind
+    guid: 40ed8ddc2cf644345a4ecc4f2c65b703
+    adopted: 0
+  - id: passive_undead_favour
+    guid: 44e38963b15964940a9d2900581a8417
+    adopted: 0
+  - id: passive_sharp_mind#0
+    guid: fd9f2cee7f794d94898f3c4c1aea6c75
+    adopted: 0
+  - id: passive_sharp_mind#1
+    guid: 58d58f7405dc2264f950763c6769eae7
+    adopted: 0
+  - id: passive_undead_favour#0
+    guid: d4c53cf02570dbb43ad5c471dbe147b0
+    adopted: 0
+  - id: character_ronin
+    guid: 0f1daffabb9f7aa45a9d4fb4d81889ec
+    adopted: 0
+  - id: character_necromancer
+    guid: c6a1be8bcebe7b34a839c82242bfdba2
+    adopted: 0
+  - id: synergy_sword_of_flame#0
+    guid: 6586de482a33376469e7bf855e493e5a
+    adopted: 0
+  - id: synergy_sword_of_flame
+    guid: e023a9c595ded7148864129ca5c7a36b
+    adopted: 1
+  - id: synergy_paladins_blade#0
+    guid: 9fdff57056bf32c4e9e89e2f36c166bc
+    adopted: 0
+  - id: synergy_paladins_blade
+    guid: 465cf75c1cb6f244e93f02576e40adb4
+    adopted: 1
+  - id: synergy_poison_slash#0
+    guid: 96fffa84d9baad246ae4ad5fcad9108c
+    adopted: 0
+  - id: synergy_poison_slash
+    guid: aed74c59e41989f4fa7b392d960ba305
+    adopted: 0
+  - id: synergy_lightning_stab#0
+    guid: e657cb285e6efdb42a8add75b9e4105a
+    adopted: 0
+  - id: synergy_lightning_stab
+    guid: fe6169bdf38d848439b7742d4b9cc026
+    adopted: 0
+  - id: synergy_god_of_thunder#0
+    guid: f3c4650b7a17e9f47a17c1a2643b030c
+    adopted: 0
+  - id: synergy_god_of_thunder
+    guid: cd47fca28cf07e040bf0a3ae0bf7197a
+    adopted: 1
+  - id: synergy_hammer_of_the_forge#0
+    guid: d2f34c1863bc7b04aaf0fc053e558216
+    adopted: 0
+  - id: synergy_hammer_of_the_forge
+    guid: 24fef008825fc1b459235c11847dc6a4
+    adopted: 0
+  - id: synergy_god_of_the_sea#0
+    guid: da68686984918714fa3d8bc552be879b
+    adopted: 0
+  - id: synergy_god_of_the_sea
+    guid: f04e0d312af2eed4d8e91669280e4dfd
+    adopted: 1
+  - id: synergy_seas_fury#0
+    guid: 9c5e1ac4582a6ca41a9da2babcf2a8f1
+    adopted: 0
+  - id: synergy_seas_fury
+    guid: 42f7bec0040fc814283f6ef42d9959d7
+    adopted: 0
+  - id: synergy_flame_arrow#0
+    guid: c72d62d2bba43454b9ec41db8f5e35f5
+    adopted: 0
+  - id: synergy_flame_arrow
+    guid: 50d75dafa144c6f469de1bf836a76ad5
+    adopted: 0
+  - id: synergy_poison_pool#0
+    guid: e7740fc0dfa75e14d8bb793b19937dc1
+    adopted: 0
+  - id: synergy_poison_pool
+    guid: 81b8269f3270e9a41a2b6e46a2fe9b17
+    adopted: 0
+  - id: synergy_great_slam#0
+    guid: cd29084830d1da04abf501d774659a19
+    adopted: 0
+  - id: synergy_great_slam
+    guid: ddc2cba3ecd2b4145bb6f75ba9d39504
+    adopted: 0
+  - id: synergy_ultimate_freeze#0
+    guid: 4adb82e68635b8841ae82a2dc31a33a6
+    adopted: 0
+  - id: synergy_ultimate_freeze
+    guid: dda40d66e91c9b04dacf480f2764bd9b
+    adopted: 0
+  - id: synergy_rage#0
+    guid: a8a53d26e672c824a8960a337ba88758
+    adopted: 0
+  - id: synergy_rage
+    guid: 5c7d8dbcd1bfa3241ad9f22fb0d33cd7
+    adopted: 0
+  - id: synergy_great_flame#0
+    guid: 7d87f70eedec4db4a869d5275d38caaf
+    adopted: 0
+  - id: synergy_great_flame
+    guid: 8385c1f3d5cb3ee45910d6f0fbd16c70
+    adopted: 0
+  - id: synergy_elemental_fury#0
+    guid: 995428c22a485764bb96b8b33393c2bf
+    adopted: 0
+  - id: synergy_elemental_fury
+    guid: 7b8e39f85337c394baffffa51bbe099a
+    adopted: 0
+  - id: synergy_magic_burst#0
+    guid: bfb1e633ea8f20744aa348501d6c475f
+    adopted: 0
+  - id: synergy_magic_burst
+    guid: 99936e25b8e13c0488dc5d60b20bd65e
+    adopted: 0
+  - id: synergy_big_bonk#0
+    guid: 8967d8181cdb53a4bbd1936e4abe3007
+    adopted: 0
+  - id: synergy_big_bonk
+    guid: 1342364ba4d39994cb6e3e20cc900c6b
+    adopted: 0
+  - id: synergy_biggest_bonk#0
+    guid: 14c628d34e4861240ab06e30e073c6f3
+    adopted: 0
+  - id: synergy_biggest_bonk#1
+    guid: 4b4b533fd4f4e4d469d2a1ba3fe9cd14
+    adopted: 0
+  - id: synergy_biggest_bonk
+    guid: 5b32adc31923c65469035f1ab5d9a0ce
+    adopted: 0
+  - id: synergy_savage_fishing#0
+    guid: fbb051febf3cc7142bdafcbc8ed24660
+    adopted: 0
+  - id: synergy_savage_fishing
+    guid: 7accc3f53054ef74db9b86d1aa2a0491
+    adopted: 1
+  - id: synergy_group_fishing#0
+    guid: 147a3f7aa640bf940a821c1df7c1f35c
+    adopted: 0
+  - id: synergy_group_fishing
+    guid: d3e3bbed483f0304daa570cbf9be1c89
+    adopted: 0
+  - id: synergy_blood_sacrifice#0
+    guid: e0041f718545dee42a450b56802822eb
+    adopted: 0
+  - id: synergy_blood_sacrifice#1
+    guid: db8fc02cfd6903340a63bba9d76f8948
+    adopted: 0
+  - id: synergy_blood_sacrifice
+    guid: 54ede849364f2194b96e8d782e7b6ff4
+    adopted: 0
+  - id: synergy_seppuku#0
+    guid: c34990024ee1a614395be59c19ba3037
+    adopted: 0
+  - id: synergy_seppuku#1
+    guid: 9352c9b2c10aade428ce9748e02bff32
+    adopted: 0
+  - id: synergy_seppuku
+    guid: d2255319a29ab8a48b09161e48216f31
+    adopted: 0
+  - id: synergy_undead_revenge#0
+    guid: 3c15607c5f170184dabefa270cba8ee3
+    adopted: 0
+  - id: synergy_undead_revenge
+    guid: cd2a8678429a2c449acb7b859d2f90ee
+    adopted: 0
+  - id: synergy_undead_warning#0
+    guid: dc2c3dc385adb524889263ee323fbc06
+    adopted: 0
+  - id: synergy_undead_warning#1
+    guid: c27286def3298ff40b05208bb13c224d
+    adopted: 0
+  - id: synergy_undead_warning
+    guid: d869451bc9c409448816244f8b475f38
+    adopted: 0

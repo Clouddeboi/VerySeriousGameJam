@@ -13,11 +13,13 @@ MonoBehaviour:
   m_Name: character_berserker
   m_EditorClassIdentifier: Assembly-CSharp::Character
   CharacterName: Berserker
-  Description: 
+  Description: Nobody knows where Fredrick came from or what drives him. All that
+    is certain is his insatiable rage and his willingness to unleash it on anything
+    that stands in his way.
   Portrait: {fileID: 6557562396653418400, guid: f8adecbb5db6d2d41aa713e042d49a44, type: 3}
-  Role: {fileID: 11400000, guid: 01279030102757f42a236dc5ca26dfab, type: 2}
-  MaxHP: 60
-  DamageMultiplier: 1
+  Role: {fileID: 11400000, guid: b2f25813df80f4c49b122738e68996e7, type: 2}
+  MaxHP: 120
+  DamageMultiplier: 1.5
   HealMultiplier: 1
   ElementalWeakness: 0
   ElementalAffinities:

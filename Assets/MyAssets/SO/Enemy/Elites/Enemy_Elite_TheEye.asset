@@ -15,6 +15,7 @@ MonoBehaviour:
   EnemyName: The Eye
   Portrait: {fileID: 21300000, guid: e21deb83eb3cec144af380b01b408361, type: 2}
   Types: []
+  Tier: 1
   Faction: {fileID: 0}
   Role: {fileID: 0}
   BaseMaxHP: 45
@@ -26,9 +27,9 @@ MonoBehaviour:
   MissWeight: 25
   HealWeight: 25
   SupportWeight: 10
-  AttackBehavior: {fileID: 0}
+  AttackBehavior: {fileID: 11400000, guid: a29bb68bf41bc1d4890da5eab3cba9ae, type: 2}
   HealBehavior: {fileID: 11400000, guid: a6d431101eb60354b9b721f2833f61b8, type: 2}
-  SupportBehavior: {fileID: 11400000, guid: 41e6baa2db90a2042a1fa6b556b6706d, type: 2}
+  SupportBehavior: {fileID: 11400000, guid: f1157ea613975e74a9280a5642804ea5, type: 2}
   AffinityOverrides:
   - Element: 1
     Response: 1

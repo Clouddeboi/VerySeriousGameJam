@@ -49,6 +49,11 @@ public class UITheme : ScriptableObject
     public Color HPTextOutlineColor = Color.black;
     [Range(0f, 1f)] public float HPTextOutlineWidth = 0.3f;
 
+    [Header("Enemy tier icons (shown right of the enemy health bar, empty = none)")]
+    public Sprite EliteIcon;
+    public Sprite MiniBossIcon;
+    public Sprite BossIcon;
+
     [Header("Selected enemy border")]
     [Tooltip("Optional frame sprite (ideally 9-sliced) stretched around the enemy. Empty = coloured line.")]
     public Sprite TargetBorderSprite;

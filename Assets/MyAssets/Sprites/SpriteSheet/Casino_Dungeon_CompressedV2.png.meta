@@ -1,0 +1,2666 @@
+fileFormatVersion: 2
+guid: 838205cdf1f851848a956695ca4cdba9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7775895946225684693
+    second: Casino_Dungeon_CompressedV2_0
+  - first:
+      213: 4989504691738230607
+    second: Casino_Dungeon_CompressedV2_1
+  - first:
+      213: -530360813101160789
+    second: Casino_Dungeon_CompressedV2_2
+  - first:
+      213: 8247300539355652283
+    second: Casino_Dungeon_CompressedV2_3
+  - first:
+      213: -271925083832864620
+    second: Casino_Dungeon_CompressedV2_4
+  - first:
+      213: 9044599258366129261
+    second: Casino_Dungeon_CompressedV2_5
+  - first:
+      213: 4262222653199904510
+    second: Casino_Dungeon_CompressedV2_6
+  - first:
+      213: 5339529073289852980
+    second: Casino_Dungeon_CompressedV2_7
+  - first:
+      213: -2044092781084459497
+    second: Casino_Dungeon_CompressedV2_8
+  - first:
+      213: -1450844241456802535
+    second: Casino_Dungeon_CompressedV2_9
+  - first:
+      213: 8102168785545119365
+    second: Casino_Dungeon_CompressedV2_10
+  - first:
+      213: 5192496520541464181
+    second: Casino_Dungeon_CompressedV2_11
+  - first:
+      213: -8602620856765892560
+    second: Casino_Dungeon_CompressedV2_12
+  - first:
+      213: 526724250294892486
+    second: Casino_Dungeon_CompressedV2_13
+  - first:
+      213: -7009846021014664483
+    second: Casino_Dungeon_CompressedV2_14
+  - first:
+      213: -5712646532864861311
+    second: Casino_Dungeon_CompressedV2_15
+  - first:
+      213: 8818098659743550217
+    second: Casino_Dungeon_CompressedV2_16
+  - first:
+      213: 3610405230710270499
+    second: Casino_Dungeon_CompressedV2_17
+  - first:
+      213: 7774796969820093777
+    second: Casino_Dungeon_CompressedV2_18
+  - first:
+      213: -5499550088109994879
+    second: Casino_Dungeon_CompressedV2_19
+  - first:
+      213: -7490267355708529916
+    second: Casino_Dungeon_CompressedV2_20
+  - first:
+      213: -6389225201008695467
+    second: Casino_Dungeon_CompressedV2_21
+  - first:
+      213: 1239616348033536473
+    second: Casino_Dungeon_CompressedV2_22
+  - first:
+      213: 8891990933360679158
+    second: Casino_Dungeon_CompressedV2_23
+  - first:
+      213: 5467429864118711583
+    second: Casino_Dungeon_CompressedV2_24
+  - first:
+      213: -7172188833002963798
+    second: Casino_Dungeon_CompressedV2_25
+  - first:
+      213: 5368974219461562283
+    second: Casino_Dungeon_CompressedV2_26
+  - first:
+      213: -8638180949665196372
+    second: Casino_Dungeon_CompressedV2_27
+  - first:
+      213: -8876046418941509914
+    second: Casino_Dungeon_CompressedV2_28
+  - first:
+      213: -6175495770746340390
+    second: Casino_Dungeon_CompressedV2_29
+  - first:
+      213: -6900703944732366916
+    second: Casino_Dungeon_CompressedV2_30
+  - first:
+      213: 883208802434688550
+    second: Casino_Dungeon_CompressedV2_31
+  - first:
+      213: 6062974942420688101
+    second: Casino_Dungeon_CompressedV2_32
+  - first:
+      213: -1601618777982675887
+    second: Casino_Dungeon_CompressedV2_33
+  - first:
+      213: 3347158375983835541
+    second: Casino_Dungeon_CompressedV2_34
+  - first:
+      213: -780655562909150616
+    second: Casino_Dungeon_CompressedV2_35
+  - first:
+      213: 5824093400204803930
+    second: Casino_Dungeon_CompressedV2_36
+  - first:
+      213: -1596507124168775130
+    second: Casino_Dungeon_CompressedV2_37
+  - first:
+      213: -1138360161149804243
+    second: Casino_Dungeon_CompressedV2_38
+  - first:
+      213: -7493845417866640501
+    second: Casino_Dungeon_CompressedV2_39
+  - first:
+      213: 7631913834964275824
+    second: Casino_Dungeon_CompressedV2_40
+  - first:
+      213: -7470298219265041945
+    second: Casino_Dungeon_CompressedV2_41
+  - first:
+      213: -5226013416511951140
+    second: Casino_Dungeon_CompressedV2_42
+  - first:
+      213: -7435455325070302864
+    second: Casino_Dungeon_CompressedV2_43
+  - first:
+      213: 6184702361880612088
+    second: Casino_Dungeon_CompressedV2_44
+  - first:
+      213: 3624450928602796267
+    second: Casino_Dungeon_CompressedV2_45
+  - first:
+      213: 5250737651885925584
+    second: Casino_Dungeon_CompressedV2_46
+  - first:
+      213: 829515949975945697
+    second: Casino_Dungeon_CompressedV2_47
+  - first:
+      213: -1492486983041230001
+    second: Casino_Dungeon_CompressedV2_48
+  - first:
+      213: -7732930877387844189
+    second: Casino_Dungeon_CompressedV2_49
+  - first:
+      213: 4815895291957766783
+    second: Casino_Dungeon_CompressedV2_50
+  - first:
+      213: 4736663796852450284
+    second: Casino_Dungeon_CompressedV2_51
+  - first:
+      213: -3275899024170066000
+    second: Casino_Dungeon_CompressedV2_52
+  - first:
+      213: -7403271004232475733
+    second: Casino_Dungeon_CompressedV2_53
+  - first:
+      213: -5104038494330245530
+    second: Casino_Dungeon_CompressedV2_54
+  - first:
+      213: 5183698531721034001
+    second: Casino_Dungeon_CompressedV2_55
+  - first:
+      213: -1093389556474338443
+    second: Casino_Dungeon_CompressedV2_56
+  - first:
+      213: 143413694842966644
+    second: Casino_Dungeon_CompressedV2_57
+  - first:
+      213: -5689884108658207487
+    second: Casino_Dungeon_CompressedV2_58
+  - first:
+      213: 699059122032918027
+    second: Casino_Dungeon_CompressedV2_59
+  - first:
+      213: -5691742987032202375
+    second: Casino_Dungeon_CompressedV2_60
+  - first:
+      213: 6991317893111016061
+    second: Casino_Dungeon_CompressedV2_61
+  - first:
+      213: -349435215772589391
+    second: Casino_Dungeon_CompressedV2_62
+  - first:
+      213: 5931417948949772616
+    second: Casino_Dungeon_CompressedV2_63
+  - first:
+      213: -7870728697127298519
+    second: Casino_Dungeon_CompressedV2_64
+  - first:
+      213: -2852664797163629955
+    second: Casino_Dungeon_CompressedV2_65
+  - first:
+      213: -2688694219238867241
+    second: Casino_Dungeon_CompressedV2_66
+  - first:
+      213: -5029127272776983821
+    second: Casino_Dungeon_CompressedV2_67
+  - first:
+      213: -5159053527055800478
+    second: Casino_Dungeon_CompressedV2_68
+  - first:
+      213: -6578148292496387840
+    second: Casino_Dungeon_CompressedV2_69
+  - first:
+      213: -826172790873377100
+    second: Casino_Dungeon_CompressedV2_70
+  - first:
+      213: 9120899690817798277
+    second: Casino_Dungeon_CompressedV2_71
+  - first:
+      213: 5630586048763891041
+    second: Casino_Dungeon_CompressedV2_72
+  - first:
+      213: -1682207783076200895
+    second: Casino_Dungeon_CompressedV2_73
+  - first:
+      213: -9110972615227551195
+    second: Casino_Dungeon_CompressedV2_74
+  - first:
+      213: -1802087073096278373
+    second: Casino_Dungeon_CompressedV2_75
+  - first:
+      213: 3892141516480551645
+    second: Casino_Dungeon_CompressedV2_76
+  - first:
+      213: 7640501233220626392
+    second: Casino_Dungeon_CompressedV2_77
+  - first:
+      213: -3757945797201043606
+    second: Casino_Dungeon_CompressedV2_78
+  - first:
+      213: -8127339043748654979
+    second: Casino_Dungeon_CompressedV2_79
+  - first:
+      213: -6616849334144749054
+    second: Casino_Dungeon_CompressedV2_80
+  - first:
+      213: 3113826283579139556
+    second: Casino_Dungeon_CompressedV2_81
+  - first:
+      213: 2493907404947081609
+    second: Casino_Dungeon_CompressedV2_82
+  - first:
+      213: 3227516149689926596
+    second: Casino_Dungeon_CompressedV2_83
+  - first:
+      213: 3397789450635598218
+    second: Casino_Dungeon_CompressedV2_84
+  - first:
+      213: -6915716160375908630
+    second: Casino_Dungeon_CompressedV2_85
+  - first:
+      213: -8381645444958523993
+    second: Casino_Dungeon_CompressedV2_86
+  - first:
+      213: -2051649205039477925
+    second: Casino_Dungeon_CompressedV2_87
+  - first:
+      213: -2826371147190082974
+    second: Casino_Dungeon_CompressedV2_88
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 12
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 108
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d09e252a2889eb60800000000000000
+      internalID: 7775895946225684693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_1
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 108
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4fb334e4184e3540800000000000000
+      internalID: 4989504691738230607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_2
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 108
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba6615486a7c3a8f0800000000000000
+      internalID: -530360813101160789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_3
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 108
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb06e2cf42c447270800000000000000
+      internalID: 8247300539355652283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_4
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 108
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 490bf94b39de93cf0800000000000000
+      internalID: -271925083832864620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_5
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 108
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d64bcaaea1fd48d70800000000000000
+      internalID: 9044599258366129261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_6
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 108
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efe6a9dbbe4762b30800000000000000
+      internalID: 4262222653199904510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_7
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 108
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 438ff41f661d91a40800000000000000
+      internalID: 5339529073289852980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_8
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 108
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71e3587127ce1a3e0800000000000000
+      internalID: -2044092781084459497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_9
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 108
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 915db8b69d09ddbe0800000000000000
+      internalID: -1450844241456802535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_10
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 108
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 586cca4559fa07070800000000000000
+      internalID: 8102168785545119365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_11
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 108
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 576635c03147f0840800000000000000
+      internalID: 5192496520541464181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_12
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 108
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0383a1fc8e95d9880800000000000000
+      internalID: -8602620856765892560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_13
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 108
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c739693aec4f4700800000000000000
+      internalID: 526724250294892486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_14
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 96
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dda4c330f2608be90800000000000000
+      internalID: -7009846021014664483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_15
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 96
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18b1939ce3a98b0b0800000000000000
+      internalID: -5712646532864861311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_16
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 96
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90bcc50c20e206a70800000000000000
+      internalID: 8818098659743550217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_17
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 96
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32aa2b7bd6cba1230800000000000000
+      internalID: 3610405230710270499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_18
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 96
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15df8e2c6a0a5eb60800000000000000
+      internalID: 7774796969820093777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_19
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 96
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18c4cbd255cada3b0800000000000000
+      internalID: -5499550088109994879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_20
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 96
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 403e94e66893d0890800000000000000
+      internalID: -7490267355708529916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_21
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 96
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55727eff789e457a0800000000000000
+      internalID: -6389225201008695467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_22
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 96
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d15e423080043110800000000000000
+      internalID: 1239616348033536473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_23
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 96
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f815f064a2b66b70800000000000000
+      internalID: 8891990933360679158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_24
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 96
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1578256e7630eb40800000000000000
+      internalID: 5467429864118711583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_25
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 96
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aacb5da9144477c90800000000000000
+      internalID: -7172188833002963798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_26
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 84
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baf8c374b9d628a40800000000000000
+      internalID: 5368974219461562283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_27
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 84
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca6d8ad71340f1880800000000000000
+      internalID: -8638180949665196372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_28
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 84
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6eefc1d2fc2f1d480800000000000000
+      internalID: -8876046418941509914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_29
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 84
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adbbcb0d05b3c4aa0800000000000000
+      internalID: -6175495770746340390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_30
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 84
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb72712e256cb30a0800000000000000
+      internalID: -6900703944732366916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_31
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 84
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6262e93f9b9c14c00800000000000000
+      internalID: 883208802434688550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_32
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 84
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ec541d4693042450800000000000000
+      internalID: 6062974942420688101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_33
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 84
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1545fb80538e5c9e0800000000000000
+      internalID: -1601618777982675887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_34
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 84
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5996d771fce737e20800000000000000
+      internalID: 3347158375983835541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_35
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 84
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8621ed0d6ed8a25f0800000000000000
+      internalID: -780655562909150616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_36
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 84
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5f77e1171653d050800000000000000
+      internalID: 5824093400204803930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_37
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 84
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62a2a8eaa3118d9e0800000000000000
+      internalID: -1596507124168775130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_38
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 84
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d21a538f67bb330f0800000000000000
+      internalID: -1138360161149804243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_39
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 84
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b83ce5aeb43800890800000000000000
+      internalID: -7493845417866640501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 72
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0725f6182310ae960800000000000000
+      internalID: 7631913834964275824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_41
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 72
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e95972595b245890800000000000000
+      internalID: -7470298219265041945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_42
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 72
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cde216d7c787977b0800000000000000
+      internalID: -5226013416511951140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_43
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 72
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 071e5edc6c4ffc890800000000000000
+      internalID: -7435455325070302864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_44
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 72
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fcc969b70a74d550800000000000000
+      internalID: 6184702361880612088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_45
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 72
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be054399ae2ac4230800000000000000
+      internalID: 3624450928602796267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_46
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 72
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d4ed65231e5ed840800000000000000
+      internalID: 5250737651885925584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_47
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 72
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e146dd8c58038b00800000000000000
+      internalID: 829515949975945697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_48
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 72
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4bdee71ffe994be0800000000000000
+      internalID: -1492486983041230001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_49
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 72
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a5d5ac765c1fa490800000000000000
+      internalID: -7732930877387844189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_50
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 72
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7a6e98904f75d240800000000000000
+      internalID: 4815895291957766783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_51
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 72
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce3e7d790a20cb140800000000000000
+      internalID: 4736663796852450284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_52
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 72
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bf5b48a13ba982d0800000000000000
+      internalID: -3275899024170066000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_53
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 60
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bab16c0fe3c424990800000000000000
+      internalID: -7403271004232475733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_54
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 60
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66ea6812800da29b0800000000000000
+      internalID: -5104038494330245530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_55
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 60
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11932f5a95230f740800000000000000
+      internalID: 5183698531721034001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_56
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 60
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 573a93dcdff73d0f0800000000000000
+      internalID: -1093389556474338443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_57
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 60
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4729a01eef18df100800000000000000
+      internalID: 143413694842966644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_58
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 36
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 105994aac887901b0800000000000000
+      internalID: -5689884108658207487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_59
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 36
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0eb4c5519e83b900800000000000000
+      internalID: 699059122032918027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_60
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 36
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 973ff11d8edd201b0800000000000000
+      internalID: -5691742987032202375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_61
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 36
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7ae6ba0596260160800000000000000
+      internalID: 6991317893111016061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_62
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 36
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b2ecdbc58e862bf0800000000000000
+      internalID: -349435215772589391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_63
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 36
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 849f685d231a05250800000000000000
+      internalID: 5931417948949772616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_64
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 24
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92a114c63fd85c290800000000000000
+      internalID: -7870728697127298519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_65
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 24
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d72dcc52b7c4968d0800000000000000
+      internalID: -2852664797163629955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_66
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 24
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7defe985ad6dfaad0800000000000000
+      internalID: -2688694219238867241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_67
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 24
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fa16ef0463f43ab0800000000000000
+      internalID: -5029127272776983821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_68
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 24
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 267ec96a62c5768b0800000000000000
+      internalID: -5159053527055800478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_69
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 24
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00119e10bf8b5b4a0800000000000000
+      internalID: -6578148292496387840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_70
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 12
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b636e45938d884f0800000000000000
+      internalID: -826172790873377100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_71
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 12
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5804a27b1f1f39e70800000000000000
+      internalID: 9120899690817798277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_72
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 12
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16d87d1ed2cd32e40800000000000000
+      internalID: 5630586048763891041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_73
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 12
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14e785b1fe897a8e0800000000000000
+      internalID: -1682207783076200895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_74
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 12
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 522dc0fada25f8180800000000000000
+      internalID: -9110972615227551195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_75
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 12
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9ed5c9da53bdf6e0800000000000000
+      internalID: -1802087073096278373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_76
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 12
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dda9f59761aa30630800000000000000
+      internalID: 3892141516480551645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_77
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 12
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d7ac08f363880a60800000000000000
+      internalID: 7640501233220626392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_78
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 12
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6fd8a8353819dbc0800000000000000
+      internalID: -3757945797201043606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_79
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 12
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d70d2304334e53f80800000000000000
+      internalID: -8127339043748654979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_80
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 12
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 202b502969a3c24a0800000000000000
+      internalID: -6616849334144749054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_81
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 12
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e56205d188863b20800000000000000
+      internalID: 3113826283579139556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_82
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 12
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 989469e42932c9220800000000000000
+      internalID: 2493907404947081609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_83
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 12
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c3ca1986d07acc20800000000000000
+      internalID: 3227516149689926596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_84
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8954bac08f572f20800000000000000
+      internalID: 3397789450635598218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_85
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 0
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae69d5d0bc07600a0800000000000000
+      internalID: -6915716160375908630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_86
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 0
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ade9fb20e96eab80800000000000000
+      internalID: -8381645444958523993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_87
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 0
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5bc8e90be31783e0800000000000000
+      internalID: -2051649205039477925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_88
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26262589a66b6c8d0800000000000000
+      internalID: -2826371147190082974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_89
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 0
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 937cd26edf3cd3e4bbc140447be64944
+      internalID: 1260744976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_90
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 0
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9db73ce4e7482cc42887d942b34d4031
+      internalID: 526873890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_91
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 0
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed4429af74b34f04c9c8c63b975ea4fd
+      internalID: -128483548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_92
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07e7a807e2d4166449c336d469d774a8
+      internalID: 766460156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_93
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 0
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4d673721aa99dc48ac5403a70cb2c37
+      internalID: -1700695840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_94
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 0
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc0e3680d6a87ba49904e5a17ba02d93
+      internalID: -20301149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_95
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 0
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc36161304bbeae4da4a34ac88287416
+      internalID: -440081211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_96
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 0
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a374ac10c2017a945abc3c280aafc785
+      internalID: 918856103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Casino_Dungeon_CompressedV2_97
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 0
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b949e1fe0163794429ecb80026e1c4a9
+      internalID: 338850367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 3427273a887f5c645b469f9c6deae7f6
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":12.0,"y":12.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Casino_Dungeon_CompressedV2_0: 7775895946225684693
+      Casino_Dungeon_CompressedV2_1: 4989504691738230607
+      Casino_Dungeon_CompressedV2_10: 8102168785545119365
+      Casino_Dungeon_CompressedV2_11: 5192496520541464181
+      Casino_Dungeon_CompressedV2_12: -8602620856765892560
+      Casino_Dungeon_CompressedV2_13: 526724250294892486
+      Casino_Dungeon_CompressedV2_14: -7009846021014664483
+      Casino_Dungeon_CompressedV2_15: -5712646532864861311
+      Casino_Dungeon_CompressedV2_16: 8818098659743550217
+      Casino_Dungeon_CompressedV2_17: 3610405230710270499
+      Casino_Dungeon_CompressedV2_18: 7774796969820093777
+      Casino_Dungeon_CompressedV2_19: -5499550088109994879
+      Casino_Dungeon_CompressedV2_2: -530360813101160789
+      Casino_Dungeon_CompressedV2_20: -7490267355708529916
+      Casino_Dungeon_CompressedV2_21: -6389225201008695467
+      Casino_Dungeon_CompressedV2_22: 1239616348033536473
+      Casino_Dungeon_CompressedV2_23: 8891990933360679158
+      Casino_Dungeon_CompressedV2_24: 5467429864118711583
+      Casino_Dungeon_CompressedV2_25: -7172188833002963798
+      Casino_Dungeon_CompressedV2_26: 5368974219461562283
+      Casino_Dungeon_CompressedV2_27: -8638180949665196372
+      Casino_Dungeon_CompressedV2_28: -8876046418941509914
+      Casino_Dungeon_CompressedV2_29: -6175495770746340390
+      Casino_Dungeon_CompressedV2_3: 8247300539355652283
+      Casino_Dungeon_CompressedV2_30: -6900703944732366916
+      Casino_Dungeon_CompressedV2_31: 883208802434688550
+      Casino_Dungeon_CompressedV2_32: 6062974942420688101
+      Casino_Dungeon_CompressedV2_33: -1601618777982675887
+      Casino_Dungeon_CompressedV2_34: 3347158375983835541
+      Casino_Dungeon_CompressedV2_35: -780655562909150616
+      Casino_Dungeon_CompressedV2_36: 5824093400204803930
+      Casino_Dungeon_CompressedV2_37: -1596507124168775130
+      Casino_Dungeon_CompressedV2_38: -1138360161149804243
+      Casino_Dungeon_CompressedV2_39: -7493845417866640501
+      Casino_Dungeon_CompressedV2_4: -271925083832864620
+      Casino_Dungeon_CompressedV2_40: 7631913834964275824
+      Casino_Dungeon_CompressedV2_41: -7470298219265041945
+      Casino_Dungeon_CompressedV2_42: -5226013416511951140
+      Casino_Dungeon_CompressedV2_43: -7435455325070302864
+      Casino_Dungeon_CompressedV2_44: 6184702361880612088
+      Casino_Dungeon_CompressedV2_45: 3624450928602796267
+      Casino_Dungeon_CompressedV2_46: 5250737651885925584
+      Casino_Dungeon_CompressedV2_47: 829515949975945697
+      Casino_Dungeon_CompressedV2_48: -1492486983041230001
+      Casino_Dungeon_CompressedV2_49: -7732930877387844189
+      Casino_Dungeon_CompressedV2_5: 9044599258366129261
+      Casino_Dungeon_CompressedV2_50: 4815895291957766783
+      Casino_Dungeon_CompressedV2_51: 4736663796852450284
+      Casino_Dungeon_CompressedV2_52: -3275899024170066000
+      Casino_Dungeon_CompressedV2_53: -7403271004232475733
+      Casino_Dungeon_CompressedV2_54: -5104038494330245530
+      Casino_Dungeon_CompressedV2_55: 5183698531721034001
+      Casino_Dungeon_CompressedV2_56: -1093389556474338443
+      Casino_Dungeon_CompressedV2_57: 143413694842966644
+      Casino_Dungeon_CompressedV2_58: -5689884108658207487
+      Casino_Dungeon_CompressedV2_59: 699059122032918027
+      Casino_Dungeon_CompressedV2_6: 4262222653199904510
+      Casino_Dungeon_CompressedV2_60: -5691742987032202375
+      Casino_Dungeon_CompressedV2_61: 6991317893111016061
+      Casino_Dungeon_CompressedV2_62: -349435215772589391
+      Casino_Dungeon_CompressedV2_63: 5931417948949772616
+      Casino_Dungeon_CompressedV2_64: -7870728697127298519
+      Casino_Dungeon_CompressedV2_65: -2852664797163629955
+      Casino_Dungeon_CompressedV2_66: -2688694219238867241
+      Casino_Dungeon_CompressedV2_67: -5029127272776983821
+      Casino_Dungeon_CompressedV2_68: -5159053527055800478
+      Casino_Dungeon_CompressedV2_69: -6578148292496387840
+      Casino_Dungeon_CompressedV2_7: 5339529073289852980
+      Casino_Dungeon_CompressedV2_70: -826172790873377100
+      Casino_Dungeon_CompressedV2_71: 9120899690817798277
+      Casino_Dungeon_CompressedV2_72: 5630586048763891041
+      Casino_Dungeon_CompressedV2_73: -1682207783076200895
+      Casino_Dungeon_CompressedV2_74: -9110972615227551195
+      Casino_Dungeon_CompressedV2_75: -1802087073096278373
+      Casino_Dungeon_CompressedV2_76: 3892141516480551645
+      Casino_Dungeon_CompressedV2_77: 7640501233220626392
+      Casino_Dungeon_CompressedV2_78: -3757945797201043606
+      Casino_Dungeon_CompressedV2_79: -8127339043748654979
+      Casino_Dungeon_CompressedV2_8: -2044092781084459497
+      Casino_Dungeon_CompressedV2_80: -6616849334144749054
+      Casino_Dungeon_CompressedV2_81: 3113826283579139556
+      Casino_Dungeon_CompressedV2_82: 2493907404947081609
+      Casino_Dungeon_CompressedV2_83: 3227516149689926596
+      Casino_Dungeon_CompressedV2_84: 3397789450635598218
+      Casino_Dungeon_CompressedV2_85: -6915716160375908630
+      Casino_Dungeon_CompressedV2_86: -8381645444958523993
+      Casino_Dungeon_CompressedV2_87: -2051649205039477925
+      Casino_Dungeon_CompressedV2_88: -2826371147190082974
+      Casino_Dungeon_CompressedV2_89: 1260744976
+      Casino_Dungeon_CompressedV2_9: -1450844241456802535
+      Casino_Dungeon_CompressedV2_90: 526873890
+      Casino_Dungeon_CompressedV2_91: -128483548
+      Casino_Dungeon_CompressedV2_92: 766460156
+      Casino_Dungeon_CompressedV2_93: -1700695840
+      Casino_Dungeon_CompressedV2_94: -20301149
+      Casino_Dungeon_CompressedV2_95: -440081211
+      Casino_Dungeon_CompressedV2_96: 918856103
+      Casino_Dungeon_CompressedV2_97: 338850367
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
