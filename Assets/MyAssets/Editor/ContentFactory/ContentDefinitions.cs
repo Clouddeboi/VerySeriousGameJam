@@ -125,6 +125,7 @@ namespace CasinoDungeon.ContentFactory
         public int maxHP;
         public float damageMultiplier = 1f;   // "base attack" scaling
         public float healMultiplier = 1f;
+        public float baseDefense;             // 0.2 = 20% less incoming damage
         public string weaponLockId;           // weapon_*, empty = no lock
         public string weaponReelId;
         public string elementReelId;
@@ -191,4 +192,27 @@ namespace CasinoDungeon.ContentFactory
     [Serializable] public class SynergyFile { public SynergyDef[] synergies; }
     [Serializable] public class PassiveFile { public PassiveDef[] passives; }
     [Serializable] public class StubFile { public StubDef[] items; }
+
+    [Serializable]
+    public class ItemDef : DefBase
+    {
+        public string description;
+        public string effectDescription;      // plain-language effect text for tooltips
+        public string rarity;                 // Rarity enum name
+        public int maxStack;                  // 0 = unlimited
+        public ItemEffectDef[] effects;
+    }
+
+    [Serializable]
+    public class ItemEffectDef
+    {
+        public string type;                   // ItemEffectType enum name
+        public float value, value2, value3;
+        public float chance = 1f;
+        public int duration;
+        public string effectId;
+        public string modifierId;
+    }
+
+    [Serializable] public class ItemFile { public ItemDef[] items; }
 }

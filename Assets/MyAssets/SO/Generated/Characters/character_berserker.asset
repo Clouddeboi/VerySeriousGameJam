@@ -17,10 +17,12 @@ MonoBehaviour:
     is certain is his insatiable rage and his willingness to unleash it on anything
     that stands in his way.
   Portrait: {fileID: 6557562396653418400, guid: f8adecbb5db6d2d41aa713e042d49a44, type: 3}
+  RewardCardPortrait: {fileID: 0}
   Role: {fileID: 11400000, guid: b2f25813df80f4c49b122738e68996e7, type: 2}
   MaxHP: 120
-  DamageMultiplier: 1.4
+  DamageMultiplier: 1.5
   HealMultiplier: 1
+  BaseDefense: 0
   ElementalWeakness: 0
   ElementalAffinities:
   - Element: 8

@@ -40,6 +40,25 @@ public class UITheme : ScriptableObject
     public Color TextColor = Color.white;
     public Color WarningTextColor = new Color(1f, 0.5f, 0.4f, 1f);
 
+    [Header("Item rarity colours (card borders)")]
+    public Color CommonColor = new Color(0.65f, 0.65f, 0.65f, 1f);
+    public Color RareColor = new Color(0.25f, 0.5f, 0.95f, 1f);
+    public Color EpicColor = new Color(0.65f, 0.3f, 0.85f, 1f);
+    public Color LegendaryColor = new Color(1f, 0.8f, 0.15f, 1f);
+    public Color MythicalColor = new Color(0.9f, 0.2f, 0.2f, 1f);
+
+    public Color GetRarityColor(Rarity rarity)
+    {
+        switch (rarity)
+        {
+            case Rarity.Rare: return RareColor;
+            case Rarity.Epic: return EpicColor;
+            case Rarity.Legendary: return LegendaryColor;
+            case Rarity.Mythical: return MythicalColor;
+            default: return CommonColor;
+        }
+    }
+
     [Header("Reward character picker (room rewards and shop)")]
     [Tooltip("Optional full-screen background. Empty = flat colour.")]
     public Sprite PickerBackgroundSprite;
@@ -57,6 +76,16 @@ public class UITheme : ScriptableObject
     public float PickerLabelStripHeight = 100f;
     public float PickerNameSize = 34f;
     public Color PickerNameColor = Color.white;
+
+    [Header("Shop reroll button")]
+    [Tooltip("{0} is replaced with the current cost.")]
+    public string RerollButtonLabel = "Reroll ({0}g)";
+    public Sprite RerollButtonSprite;
+    public Color RerollButtonColor = new Color(0.25f, 0.4f, 0.6f, 1f);
+    public Vector2 RerollButtonSize = new Vector2(360f, 80f);
+    public float RerollButtonFontSize = 36f;
+    [Tooltip("Offset from the bottom centre of the shop panel.")]
+    public Vector2 RerollButtonOffset = new Vector2(0f, 140f);
 
     [Header("Skip rewards button (room reward screen)")]
     public string SkipButtonLabel = "Skip Rewards";

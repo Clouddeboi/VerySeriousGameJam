@@ -13,6 +13,8 @@ public class ShopUI : MonoBehaviour
     private ShopSystem shop;
     private CurrencySystem currency;
     private System.Action pendingExit;
+    private UnityEngine.UI.Button rerollButton;
+    private TMP_Text rerollLabel;
 
     public void Show(List<ShopItemSO> stock, ShopSystem shopSystem, System.Action onExit)
     {
@@ -22,7 +24,16 @@ public class ShopUI : MonoBehaviour
 
         PanelRoot.SetActive(true);
         RefreshGoldText();
+        ShowStock(stock);
+        EnsureRerollButton();
+        RefreshReroll();
 
+        ExitButton.onClick.RemoveAllListeners();
+        ExitButton.onClick.AddListener(HandleExitClicked);
+    }
+
+    private void ShowStock(List<ShopItemSO> stock)
+    {
         for (int i = 0; i < ItemButtons.Length; i++)
         {
             if (i < stock.Count)
@@ -35,9 +46,37 @@ public class ShopUI : MonoBehaviour
                 ItemButtons[i].gameObject.SetActive(false);
             }
         }
+    }
 
-        ExitButton.onClick.RemoveAllListeners();
-        ExitButton.onClick.AddListener(HandleExitClicked);
+    // Built in code and styled by UITheme, so no scene setup is needed
+    private void EnsureRerollButton()
+    {
+        if (rerollButton != null) return;
+
+        var theme = UITheme.Instance;
+        rerollButton = RuntimeUI.CreateButton(PanelRoot.transform, "", theme.RerollButtonSize,
+            theme.RerollButtonColor, theme.RerollButtonFontSize, theme.RerollButtonSprite);
+        rerollButton.name = "RerollButton";
+        rerollLabel = rerollButton.GetComponentInChildren<TMP_Text>();
+        RuntimeUI.Anchor(rerollButton.GetComponent<RectTransform>(), new Vector2(0.5f, 0f), theme.RerollButtonOffset, theme.RerollButtonSize);
+        rerollButton.onClick.AddListener(HandleRerollClicked);
+    }
+
+    private void RefreshReroll()
+    {
+        if (rerollButton == null) return;
+        rerollLabel.text = string.Format(UITheme.Instance.RerollButtonLabel, shop.RerollCost);
+        rerollButton.interactable = shop.CanReroll;
+    }
+
+    private void HandleRerollClicked()
+    {
+        var stock = shop.TryReroll();
+        if (stock == null) return;
+
+        ShowStock(stock);
+        RefreshGoldText();
+        RefreshReroll();
     }
 
     private void HandleExitClicked()
@@ -69,6 +108,7 @@ public class ShopUI : MonoBehaviour
         if (success)
         {
             RefreshGoldText();
+            RefreshReroll();
             foreach (var btn in ItemButtons)
                 if (btn.CurrentItem == item) btn.SetPurchased();
         }

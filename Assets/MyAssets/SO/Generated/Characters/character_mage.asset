@@ -17,10 +17,12 @@ MonoBehaviour:
     secrets that have yet to be discovered by mankind. The dungeon holds mysteries
     that even the greatest scholars could only dream of uncovering.
   Portrait: {fileID: -3107137129156220050, guid: f8adecbb5db6d2d41aa713e042d49a44, type: 3}
+  RewardCardPortrait: {fileID: 0}
   Role: {fileID: 11400000, guid: 7e4ed024855e2c24f9c0404372e3e942, type: 2}
   MaxHP: 80
-  DamageMultiplier: 1.25
+  DamageMultiplier: 1.2
   HealMultiplier: 1.35
+  BaseDefense: 0
   ElementalWeakness: 0
   ElementalAffinities:
   - Element: 6

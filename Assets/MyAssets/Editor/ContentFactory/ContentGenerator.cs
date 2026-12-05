@@ -10,8 +10,8 @@ namespace CasinoDungeon.ContentFactory
     [Flags]
     public enum ContentCategory
     {
-        Effects = 1, Weapons = 2, Elements = 4, Modifiers = 8, Reels = 16, Characters = 32, Synergies = 64, Passives = 128,
-        All = Effects | Weapons | Elements | Modifiers | Reels | Characters | Synergies | Passives
+        Effects = 1, Weapons = 2, Elements = 4, Modifiers = 8, Reels = 16, Characters = 32, Synergies = 64,         Passives = 128, Items = 256,
+                All = Effects | Weapons | Elements | Modifiers | Reels | Characters | Synergies | Passives | Items
     }
 
     // Creates missing assets and updates owned ones from the definitions.
@@ -42,6 +42,7 @@ namespace CasinoDungeon.ContentFactory
             if (categories.HasFlag(ContentCategory.Passives)) gen.Passives();
             if (categories.HasFlag(ContentCategory.Characters)) gen.Characters();
             if (categories.HasFlag(ContentCategory.Synergies)) gen.Synergies();
+            if (categories.HasFlag(ContentCategory.Items)) gen.Items();
 
             EditorUtility.SetDirty(registry);
             AssetDatabase.SaveAssets();
@@ -342,6 +343,7 @@ namespace CasinoDungeon.ContentFactory
                 Set(so, d.id, "MaxHP", d.maxHP);
                 Set(so, d.id, "DamageMultiplier", d.damageMultiplier);
                 Set(so, d.id, "HealMultiplier", d.healMultiplier);
+                Set(so, d.id, "BaseDefense", d.baseDefense);
                 SetRef<WeaponSymbol>(so, d.id, "WeaponLock", d.weaponLockId);
                 SetRef<WeaponReelConfig>(so, d.id, "WeaponReelConfig", d.weaponReelId);
                 SetRef<ElementReelConfig>(so, d.id, "ElementReelConfig", d.elementReelId);
@@ -473,6 +475,40 @@ namespace CasinoDungeon.ContentFactory
                     for (int i = 0; i < effectAssets.Length; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = effectAssets[i];
                 }
                 Finish(asset, so, wasCreated);
+            }
+        }
+
+        // Item effects are inline data on the item, so only the item asset is generated
+        void Items()
+        {
+            foreach (var d in db.Items)
+            {
+                var asset = Ensure<UniqueItemSO>(d, $"Items/{d.rarity}", out bool created);
+                var so = new SerializedObject(asset);
+                Set(so, d.id, "ItemName", d.displayName);
+                Set(so, d.id, "Description", d.description);
+                Set(so, d.id, "EffectDescription", d.effectDescription);
+                SetEnum(so, d.id, "Rarity", d.rarity);
+                Set(so, d.id, "MaxStack", d.maxStack);
+                var fx = d.effects ?? new ItemEffectDef[0];
+                var list = Prop(so, d.id, "Effects");
+                if (list != null)
+                {
+                    list.arraySize = fx.Length;
+                    for (int i = 0; i < fx.Length; i++)
+                    {
+                        var e = list.GetArrayElementAtIndex(i);
+                        SetEnumRelative(e.FindPropertyRelative("Type"), fx[i].type);
+                        e.FindPropertyRelative("Value").floatValue = fx[i].value;
+                        e.FindPropertyRelative("Value2").floatValue = fx[i].value2;
+                        e.FindPropertyRelative("Value3").floatValue = fx[i].value3;
+                        e.FindPropertyRelative("Chance").floatValue = fx[i].chance;
+                        e.FindPropertyRelative("Duration").intValue = fx[i].duration;
+                        e.FindPropertyRelative("Effect").objectReferenceValue = string.IsNullOrEmpty(fx[i].effectId) ? null : registry.Resolve<EffectDataSO>(fx[i].effectId);
+                        e.FindPropertyRelative("Modifier").objectReferenceValue = string.IsNullOrEmpty(fx[i].modifierId) ? null : registry.Resolve<ModifierSymbol>(fx[i].modifierId);
+                    }
+                }
+                Finish(asset, so, created);
             }
         }
 

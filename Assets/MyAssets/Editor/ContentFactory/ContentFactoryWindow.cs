@@ -35,6 +35,7 @@ namespace CasinoDungeon.ContentFactory
             {
                 foreach (ContentCategory c in new[] { ContentCategory.Reels, ContentCategory.Passives, ContentCategory.Characters, ContentCategory.Synergies })
                     if (GUILayout.Button(c.ToString())) Generate(c);
+                                if (GUILayout.Button("Items")) Generate(ContentCategory.Items);
             }
 
             EditorGUILayout.Space();

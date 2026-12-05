@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa76617c4bc210e44b685c8b48cc4a3c, type: 3}
+  m_Name: item_cursed_dagger
+  m_EditorClassIdentifier: Assembly-CSharp::UniqueItemSO
+  ItemName: Cursed Dagger
+  Description: A small rusty blade that whispers of blood. It rewards precision and
+    punishes failure.
+  EffectDescription: Each attack that connects grants +5% base damage. Missing resets
+    this bonus to 0.
+  Icon: {fileID: 0}
+  Rarity: 3
+  MaxStack: 0
+  Effects:
+  - Type: 11
+    Value: 0.05
+    Value2: 0
+    Value3: 0
+    Chance: 1
+    Duration: 0
+    Effect: {fileID: 0}
+    Modifier: {fileID: 0}

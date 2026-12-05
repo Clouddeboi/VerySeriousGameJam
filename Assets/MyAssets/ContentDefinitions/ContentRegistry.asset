@@ -565,3 +565,60 @@ MonoBehaviour:
   - id: synergy_undead_warning
     guid: d869451bc9c409448816244f8b475f38
     adopted: 0
+  - id: item_lucky_coin
+    guid: c5a072efb437def4ca66f5057ef68e33
+    adopted: 0
+  - id: item_red_magic_beans
+    guid: 9bb319510efc6994385fdabf5a414bb7
+    adopted: 0
+  - id: item_blue_magic_beans
+    guid: e3f5159451d832c4c926a4895bd61be5
+    adopted: 0
+  - id: item_cursed_tabloid
+    guid: 8dd34ccf084f0c64498a6f87d338a037
+    adopted: 0
+  - id: item_cold_rocks
+    guid: e60c245fcc207654a9ccfaf42ed32b27
+    adopted: 0
+  - id: item_moldy_bread
+    guid: f6739d2e76e8f564b895518f037c8770
+    adopted: 0
+  - id: item_magic_toad
+    guid: 8b62a6418ada2564cb2422ec2400d6b7
+    adopted: 0
+  - id: item_wooden_stake
+    guid: 946ac7d8d9feac04eb78bc8b68683159
+    adopted: 0
+  - id: item_jar_of_leeches
+    guid: d5f520cc432200a4bb00d0cdf48c4dc6
+    adopted: 0
+  - id: item_shield
+    guid: 7c621ff13a30bf44ca729ba66340afb7
+    adopted: 0
+  - id: item_ring_sacrifice_red
+    guid: fa69c9f20a3682f4da1caf2d9857fcfd
+    adopted: 0
+  - id: item_ring_sacrifice_blue
+    guid: 65cabac6606fa2e4085639df9d0af881
+    adopted: 0
+  - id: item_ring_sacrifice_yellow
+    guid: 19625a3899569f246863c740555df4a8
+    adopted: 0
+  - id: item_rose
+    guid: ccf06e9a77b4ba645959dd606bedcf20
+    adopted: 0
+  - id: item_cursed_dagger
+    guid: 4b81cc2e2e362a3438fbac7cb4fe7dad
+    adopted: 0
+  - id: item_relic_of_gousmont
+    guid: 4491d1b561a61b44cb2bbd0bf759c9ea
+    adopted: 0
+  - id: item_cobra
+    guid: eb39201e1e3a32e438e51c91924e06e6
+    adopted: 0
+  - id: item_totem_of_revenge
+    guid: 3baa59b25deda42448643d71261af10d
+    adopted: 0
+  - id: item_fat_hungry_toad
+    guid: 4409aa4c243e80949819ab4d6a497911
+    adopted: 0

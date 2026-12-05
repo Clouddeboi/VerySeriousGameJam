@@ -17,10 +17,12 @@ MonoBehaviour:
     herself worthy in the eyes of her covenant. Whether the dead will help her earn
     their approval remains to be seen.'
   Portrait: {fileID: 526724250294892486, guid: 838205cdf1f851848a956695ca4cdba9, type: 3}
+  RewardCardPortrait: {fileID: 0}
   Role: {fileID: 11400000, guid: 7e4ed024855e2c24f9c0404372e3e942, type: 2}
   MaxHP: 75
-  DamageMultiplier: 1.2
+  DamageMultiplier: 1.1
   HealMultiplier: 1.4
+  BaseDefense: 0
   ElementalWeakness: 0
   ElementalAffinities:
   - Element: 2

@@ -31,6 +31,10 @@ public class DamageSystem : MonoBehaviour
         float incoming = BuffDebuff.GetIncomingDamageMultiplier(target);
         float elementBonus = BuffDebuff.GetElementDamageMultiplier(target, element);
         damageF *= incoming * elementBonus;
+
+        // Base Defense multiplies with buffs/debuffs; clamped so extreme values never heal
+        if (targetCharacter != null)
+            damageF *= Mathf.Max(0f, 1f - targetCharacter.BaseDefense);
         int damage = Mathf.RoundToInt(damageF);
         // Rounding must never turn a real hit into 0 (e.g. 1 damage x 0.5 resistance)
         if (damage < 1 && baseAmount > 0 && damageF > 0f) damage = 1;

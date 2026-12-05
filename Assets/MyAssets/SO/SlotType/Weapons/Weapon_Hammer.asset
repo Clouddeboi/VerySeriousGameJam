@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Weapon_Hammer
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSymbol
   DisplayName: Hammer
-  BaseDamage: 9
+  BaseDamage: 10
   BaseHitCount: 1
   Icon: {fileID: 7373958630393123675, guid: f8adecbb5db6d2d41aa713e042d49a44, type: 3}

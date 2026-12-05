@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa76617c4bc210e44b685c8b48cc4a3c, type: 3}
+  m_Name: item_fat_hungry_toad
+  m_EditorClassIdentifier: Assembly-CSharp::UniqueItemSO
+  ItemName: Fat Hungry Toad
+  Description: A big, fat, hungry toad. He really, really wants you to choose him.
+  EffectDescription: On attack, 50% chance to steal all of the target's buffs and
+    deal extra damage equal to 15% of the holder's max HP.
+  Icon: {fileID: 0}
+  Rarity: 4
+  MaxStack: 0
+  Effects:
+  - Type: 15
+    Value: 0.15
+    Value2: 0
+    Value3: 0
+    Chance: 0.5
+    Duration: 0
+    Effect: {fileID: 0}
+    Modifier: {fileID: 0}

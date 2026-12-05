@@ -201,6 +201,20 @@ namespace CasinoDungeon.ContentFactory
                 }
             }
 
+            foreach (var it in db.Items)
+            {
+                if (!Enum.TryParse(it.rarity, out Rarity _)) r.Error(it.id, $"Unknown rarity '{it.rarity}'.");
+                if (it.maxStack < 0) r.Error(it.id, "maxStack cannot be negative (0 = unlimited).");
+                if (it.effects == null || it.effects.Length == 0) { r.Error(it.id, "Item has no effects."); continue; }
+                foreach (var fx in it.effects)
+                {
+                    if (!Enum.TryParse(fx.type, out ItemEffectType _)) r.Error(it.id, $"Unknown effect type '{fx.type}'.");
+                    Range01(r, it.id, "chance", fx.chance);
+                    Ref(r, it.id, "effectId", fx.effectId, effects);
+                    Ref(r, it.id, "modifierId", fx.modifierId, modifiers);
+                }
+            }
+
             return r;
         }
 

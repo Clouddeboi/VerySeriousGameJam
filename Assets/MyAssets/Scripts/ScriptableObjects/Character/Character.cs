@@ -17,6 +17,8 @@ public class Character : ScriptableObject
     public int MaxHP = 50;
     public float DamageMultiplier = 1f;
     public float HealMultiplier = 1f;
+    [Tooltip("Fraction of incoming damage ignored: 0.2 = 20% less damage. Negative = takes extra damage.")]
+    public float BaseDefense = 0f;
 
     [Header("Elemental Weakness (legacy single weakness, still honoured)")]
     public ElementType ElementalWeakness = ElementType.None;

@@ -108,7 +108,7 @@ public static class RuntimeUI
         sb.AppendLine($"<b>{c.CharacterName}</b>");
         sb.AppendLine($"Role: {(c.Role != null ? c.Role.RoleName : "-")}");
         sb.AppendLine($"Weapon: {(c.WeaponLock != null ? c.WeaponLock.DisplayName : "Random")}");
-        sb.AppendLine($"HP: {c.MaxHP}   Damage x{c.DamageMultiplier:0.##}   Heal x{c.HealMultiplier:0.##}");
+        sb.AppendLine($"HP: {c.MaxHP}   Damage x{c.DamageMultiplier:0.##}   Heal x{c.HealMultiplier:0.##}   Defense {c.BaseDefense * 100f:0.#}%");
 
         if (!string.IsNullOrWhiteSpace(c.Description))
             sb.AppendLine().AppendLine(c.Description);

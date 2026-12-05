@@ -17,10 +17,12 @@ MonoBehaviour:
     years searching for meaning beyond the blade. His journey has led him to the
     dungeon, though even he may not know what awaits him there.
   Portrait: {fileID: -8602620856765892560, guid: 838205cdf1f851848a956695ca4cdba9, type: 3}
+  RewardCardPortrait: {fileID: 0}
   Role: {fileID: 11400000, guid: 01279030102757f42a236dc5ca26dfab, type: 2}
   MaxHP: 70
-  DamageMultiplier: 1.35
+  DamageMultiplier: 1.5
   HealMultiplier: 1
+  BaseDefense: 0
   ElementalWeakness: 0
   ElementalAffinities:
   - Element: 1

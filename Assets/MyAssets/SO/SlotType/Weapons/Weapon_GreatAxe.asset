@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Weapon_GreatAxe
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSymbol
   DisplayName: Great Axe
-  BaseDamage: 11
+  BaseDamage: 13
   BaseHitCount: 1
   Icon: {fileID: -4281352089246985354, guid: f8adecbb5db6d2d41aa713e042d49a44, type: 3}

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa76617c4bc210e44b685c8b48cc4a3c, type: 3}
+  m_Name: item_magic_toad
+  m_EditorClassIdentifier: Assembly-CSharp::UniqueItemSO
+  ItemName: Magic Toad
+  Description: So tempting to lick. Its fumes weave an irresistible aura.
+  EffectDescription: Starts each battle with 1 turn of Attack Up. Permanently raises
+    the Confusion chance on this character's reel by +10.
+  Icon: {fileID: 0}
+  Rarity: 1
+  MaxStack: 0
+  Effects:
+  - Type: 6
+    Value: 0
+    Value2: 0
+    Value3: 0
+    Chance: 1
+    Duration: 1
+    Effect: {fileID: 11400000, guid: ae68de5d54d86504784320650587b20b, type: 2}
+    Modifier: {fileID: 0}
+  - Type: 7
+    Value: 10
+    Value2: 0
+    Value3: 0
+    Chance: 1
+    Duration: 0
+    Effect: {fileID: 0}
+    Modifier: {fileID: 11400000, guid: 271e50c98143a7f4da9e0da05c0c905e, type: 2}

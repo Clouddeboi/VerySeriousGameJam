@@ -19,7 +19,7 @@ namespace CasinoDungeon.ContentFactory
         public SynergyDef[] Synergies = new SynergyDef[0];
         public PassiveDef[] Passives = new PassiveDef[0];
         public StubDef[] Enemies = new StubDef[0];
-        public StubDef[] Items = new StubDef[0];
+        public ItemDef[] Items = new ItemDef[0];
         public StubDef[] Rooms = new StubDef[0];
         public StubDef[] Floors = new StubDef[0];
 
@@ -38,7 +38,7 @@ namespace CasinoDungeon.ContentFactory
             db.Synergies = db.Read<SynergyFile>("synergies.json")?.synergies ?? db.Synergies;
             db.Passives = db.Read<PassiveFile>("passives.json")?.passives ?? db.Passives;
             db.Enemies = db.Read<StubFile>("enemies.json")?.items ?? db.Enemies;
-            db.Items = db.Read<StubFile>("items.json")?.items ?? db.Items;
+            db.Items = db.Read<ItemFile>("items.json")?.items ?? db.Items;
             db.Rooms = db.Read<StubFile>("rooms.json")?.items ?? db.Rooms;
             db.Floors = db.Read<StubFile>("floors.json")?.items ?? db.Floors;
             return db;
