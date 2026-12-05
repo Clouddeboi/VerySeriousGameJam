@@ -5,5 +5,6 @@ public enum RoomType
     Shop, 
     Event, 
     Boss,
-    Recruitment
+    Recruitment,
+    MiniBoss
 }

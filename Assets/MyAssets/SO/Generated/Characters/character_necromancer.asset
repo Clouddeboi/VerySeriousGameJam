@@ -19,7 +19,7 @@ MonoBehaviour:
   Portrait: {fileID: 526724250294892486, guid: 838205cdf1f851848a956695ca4cdba9, type: 3}
   Role: {fileID: 11400000, guid: 7e4ed024855e2c24f9c0404372e3e942, type: 2}
   MaxHP: 75
-  DamageMultiplier: 1.1
+  DamageMultiplier: 1.2
   HealMultiplier: 1.4
   ElementalWeakness: 0
   ElementalAffinities:

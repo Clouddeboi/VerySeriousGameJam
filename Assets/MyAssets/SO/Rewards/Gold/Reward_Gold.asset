@@ -15,8 +15,9 @@ MonoBehaviour:
   DisplayName: Gold
   Type: 0
   Icon: {fileID: 21300000, guid: d2e9f9361fb3d674eab5c6e3431d7b2c, type: 2}
-  GoldAmount: 15
+  GoldAmount: 30
   TargetWeapon: {fileID: 0}
   TargetElement: {fileID: 0}
+  TargetModifier: {fileID: 0}
   WeightDelta: 0
   HealAmount: 0

@@ -40,6 +40,34 @@ public class UITheme : ScriptableObject
     public Color TextColor = Color.white;
     public Color WarningTextColor = new Color(1f, 0.5f, 0.4f, 1f);
 
+    [Header("Reward character picker (room rewards and shop)")]
+    [Tooltip("Optional full-screen background. Empty = flat colour.")]
+    public Sprite PickerBackgroundSprite;
+    public Color PickerBackgroundColor = new Color(0f, 0f, 0f, 0.8f);
+    public float PickerTitleSize = 50f;
+    public Vector2 PickerCardSize = new Vector2(300f, 420f);
+    public float PickerCardSpacing = 20f;
+    [Tooltip("Frame drawn behind the portrait. Empty = CardSprite.")]
+    public Sprite PickerCardFrameSprite;
+    public Color PickerCardColor = Color.white;
+    public Color PickerFallenColor = new Color(0.3f, 0.3f, 0.3f, 1f);
+    [Tooltip("Keep the portrait's aspect ratio instead of stretching it over the whole card.")]
+    public bool PickerPortraitPreserveAspect;
+    public Color PickerLabelStripColor = new Color(0f, 0f, 0f, 0.6f);
+    public float PickerLabelStripHeight = 100f;
+    public float PickerNameSize = 34f;
+    public Color PickerNameColor = Color.white;
+
+    [Header("Skip rewards button (room reward screen)")]
+    public string SkipButtonLabel = "Skip Rewards";
+    [Tooltip("Empty = ButtonSprite.")]
+    public Sprite SkipButtonSprite;
+    public Color SkipButtonColor = new Color(0.5f, 0.25f, 0.25f, 1f);
+    public Vector2 SkipButtonSize = new Vector2(360f, 80f);
+    public float SkipButtonFontSize = 36f;
+    [Tooltip("Offset from the bottom centre of the reward screen.")]
+    public Vector2 SkipButtonOffset = new Vector2(0f, 60f);
+
     [Header("Health bars (optional sprite overrides — leave empty to keep the prefab's art)")]
     public Sprite HealthBarBackgroundSprite;
     public Sprite HealthBarFillSprite;

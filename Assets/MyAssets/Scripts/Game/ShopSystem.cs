@@ -30,7 +30,10 @@ public class ShopSystem : MonoBehaviour
         Debug.Log($"[Shop] UI.Show finished. Time: {Time.time}");
     }
 
-    public bool TryPurchase(ShopItemSO item)
+    public bool CanAfford(ShopItemSO item) => Currency.Gold >= item.Price;
+
+    // target is the chosen recipient for character-scoped rewards (null for party-wide ones)
+    public bool TryPurchase(ShopItemSO item, PartyMember target = null)
     {
         if (!Currency.SpendGold(item.Price))
         {
@@ -38,7 +41,7 @@ public class ShopSystem : MonoBehaviour
             return false;
         }
 
-        RewardSystem.ApplyReward(item.Reward);
+        RewardSystem.ApplyReward(item.Reward, target);
         AudioManager.Instance.PlayBuyItem();
         Debug.Log($"[Shop] Purchased {item.Reward.DisplayName} for {item.Price} gold.");
         return true;

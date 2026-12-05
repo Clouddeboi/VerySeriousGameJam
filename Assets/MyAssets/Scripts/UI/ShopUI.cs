@@ -54,7 +54,18 @@ public class ShopUI : MonoBehaviour
 
     private void HandlePurchaseClicked(ShopItemSO item)
     {
-        bool success = shop.TryPurchase(item);
+        if (!shop.CanAfford(item)) return;
+
+        // Pick the recipient first, so backing out never costs gold
+        if (item.Reward.NeedsTarget)
+            shop.RewardSystem.ChooseTarget(item.Reward, member => CompletePurchase(item, member));
+        else
+            CompletePurchase(item, null);
+    }
+
+    private void CompletePurchase(ShopItemSO item, PartyMember target)
+    {
+        bool success = shop.TryPurchase(item, target);
         if (success)
         {
             RefreshGoldText();

@@ -13,6 +13,17 @@ public class RoomSystem : MonoBehaviour
 
     public System.Action OnRoomComplete;
     private System.Action pendingRoomComplete;
+    private RoomType currentRoomType;
+    private bool goldAwarded;
+
+    public static int GoldForRoom(RoomType type) => type switch
+    {
+        RoomType.Combat => 10,
+        RoomType.Elite => 20,
+        RoomType.MiniBoss => 30,
+        RoomType.Boss => 50,
+        _ => 0
+    };
 
     private void Awake()
     {
@@ -22,6 +33,8 @@ public class RoomSystem : MonoBehaviour
 
     public void EnterRoom(RoomDataSO room, System.Action onComplete, System.Action onCovered = null)
     {
+        currentRoomType = room.Type;
+        goldAwarded = false;
         Transition.PlayTransition(() =>
         {
             onCovered?.Invoke();
@@ -31,7 +44,8 @@ public class RoomSystem : MonoBehaviour
             if (room.Type == RoomType.Boss) AudioManager.Instance.PlayBossMusic();
             else AudioManager.Instance.ResumePlaylist();
 
-            if (room.Type == RoomType.Combat || room.Type == RoomType.Elite || room.Type == RoomType.Boss)
+            if (room.Type == RoomType.Combat || room.Type == RoomType.Elite
+                || room.Type == RoomType.MiniBoss || room.Type == RoomType.Boss)
             {
                 var enemies = Spawner.SpawnForRoom(room);
                 Combat.StartCombat(enemies);
@@ -54,7 +68,15 @@ public class RoomSystem : MonoBehaviour
 
     public void OnCombatVictory()
     {
-        Rewards.PresentChoices(() =>
+        int gold = 0;
+        if (!goldAwarded)
+        {
+            goldAwarded = true;
+            gold = GoldForRoom(currentRoomType);
+            if (gold > 0) Rewards.Currency.AddGold(gold);
+        }
+
+        Rewards.PresentChoices(gold, () =>
         {
             pendingRoomComplete?.Invoke();
             pendingRoomComplete = null;

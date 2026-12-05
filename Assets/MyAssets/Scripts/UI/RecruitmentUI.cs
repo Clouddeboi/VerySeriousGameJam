@@ -86,8 +86,7 @@ public class RecruitmentUI : MonoBehaviour
         RuntimeUI.Stretch(dim);
 
         var panel = RuntimeUI.CreatePanel(dim, "Panel", Theme.PanelSprite != null ? Color.white : Theme.PanelColor, Theme.PanelSprite);
-        RuntimeUI.Anchor(panel, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1400f, 820f));
-        panel.pivot = new Vector2(0.5f, 0.5f);
+        RuntimeUI.Stretch(panel);
 
         titleText = RuntimeUI.CreateText(panel, "", 50f, TextAlignmentOptions.Center);
         RuntimeUI.Anchor(titleText.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -20f), new Vector2(1300f, 80f));

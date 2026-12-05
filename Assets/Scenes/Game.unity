@@ -7252,6 +7252,14 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 30f184e648f59954eb0850ab570f07f0, type: 2}
   - {fileID: 11400000, guid: d1fa7482f97516049b9a857fdfe28b3b, type: 2}
   - {fileID: 11400000, guid: 983dc5aa710191b44b9848104467c7c5, type: 2}
+  - {fileID: 11400000, guid: 806c7c8d2e6f33447a45e432960a5d27, type: 2}
+  - {fileID: 11400000, guid: b97b5527b9705a742af77d48bd042f6c, type: 2}
+  - {fileID: 11400000, guid: c499b5e24f016764c9cee78f13f57c99, type: 2}
+  - {fileID: 11400000, guid: b60f9fbd9516f8a41a32d856252f50d1, type: 2}
+  - {fileID: 11400000, guid: a9e5735155b658c4e8c215ee103b5677, type: 2}
+  - {fileID: 11400000, guid: 54ceb03c54dc9484baaf372546810969, type: 2}
+  - {fileID: 11400000, guid: d880828535f302f458746c72df9f8f96, type: 2}
+  - {fileID: 11400000, guid: 77c784f7200774a4da800e443d87d023, type: 2}
   Currency: {fileID: 543704088}
   SlotMachine: {fileID: 2120195890}
   ChoiceUI: {fileID: 364012083}
@@ -7587,6 +7595,14 @@ MonoBehaviour:
   - {fileID: 11400000, guid: afe245a8ed277464ebe5bc68bbc5cc18, type: 2}
   - {fileID: 11400000, guid: 28ad694c138053b438566c23cedd66a2, type: 2}
   - {fileID: 11400000, guid: 96a6f2c1eb9ab7b479e9bc39cf13454a, type: 2}
+  - {fileID: 11400000, guid: 20cbdf20c566f274088665680bd1226a, type: 2}
+  - {fileID: 11400000, guid: 10b612d54131f5f499cc7730d3b15747, type: 2}
+  - {fileID: 11400000, guid: 4830d2abf1bd81e46b86d6f40470717a, type: 2}
+  - {fileID: 11400000, guid: 265c7a27c00290b4798a071c3a8e1a5f, type: 2}
+  - {fileID: 11400000, guid: fa858504a645b4a49ac36ba674269707, type: 2}
+  - {fileID: 11400000, guid: 2fd3420fa8b8f0d4b85c2ddc89a288a7, type: 2}
+  - {fileID: 11400000, guid: 979d73da81dec65449c8fc894c202415, type: 2}
+  - {fileID: 11400000, guid: 5c91413a2d32b4345a877cdaabead484, type: 2}
   Currency: {fileID: 543704088}
   RewardSystem: {fileID: 882142841}
   UI: {fileID: 1526940679}

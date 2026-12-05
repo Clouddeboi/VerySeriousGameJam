@@ -7,6 +7,8 @@ public class Character : ScriptableObject
     public string CharacterName;
     [TextArea] public string Description;
     public Sprite Portrait;
+    [Tooltip("Shown as the card background when this character is picked as a reward recipient. Empty = Portrait.")]
+    public Sprite RewardCardPortrait;
 
     [Header("Role")]
     public CharacterRoleSO Role;
