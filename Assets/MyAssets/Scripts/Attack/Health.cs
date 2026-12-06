@@ -30,6 +30,17 @@ public class Health : MonoBehaviour
         OnMaxHPChanged?.Invoke();
     }
 
+    // Changes max HP mid-run without a full heal: gains also raise current HP, losses clamp it
+    public void ChangeMaxHP(int newMax)
+    {
+        newMax = Mathf.Max(1, newMax);
+        if (newMax == MaxHP) return;
+        int gain = newMax - MaxHP;
+        MaxHP = newMax;
+        if (!IsDead) CurrentHP = Mathf.Clamp(CurrentHP + Mathf.Max(0, gain), 1, newMax);
+        OnMaxHPChanged?.Invoke();
+    }
+
     public void ApplyDamage(int amount)
     {
         if (IsDead) return;

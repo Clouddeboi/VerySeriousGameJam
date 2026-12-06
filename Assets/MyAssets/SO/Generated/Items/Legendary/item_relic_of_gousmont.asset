@@ -18,7 +18,7 @@ MonoBehaviour:
   EffectDescription: Increases all gold gained by +3% per regular enemy, +4% per
     Elite and +6% per Boss defeated by the holder. The gain shrinks by a third for
     every +300% earned, but never reaches 0.
-  Icon: {fileID: 0}
+  Icon: {fileID: -3051184868703253821, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
   Rarity: 3
   MaxStack: 0
   Effects:

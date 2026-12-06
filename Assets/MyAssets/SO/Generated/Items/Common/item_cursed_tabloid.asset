@@ -15,7 +15,7 @@ MonoBehaviour:
   ItemName: Cursed Tabloid
   Description: 'Today''s headline: your enemies. The ink hums with ominous energy.'
   EffectDescription: +10% damage to Elites and Bosses.
-  Icon: {fileID: 0}
+  Icon: {fileID: 4828188886681012966, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
   Rarity: 0
   MaxStack: 0
   Effects:

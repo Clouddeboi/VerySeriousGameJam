@@ -16,7 +16,7 @@ MonoBehaviour:
   Description: So tempting to lick. Its fumes weave an irresistible aura.
   EffectDescription: Starts each battle with 1 turn of Attack Up. Permanently raises
     the Confusion chance on this character's reel by +10.
-  Icon: {fileID: 0}
+  Icon: {fileID: 1623302511147130293, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
   Rarity: 1
   MaxStack: 0
   Effects:

@@ -6,6 +6,7 @@ public struct Attack
     public WeaponSymbol Weapon;
     public bool IsCrit;
     public Health Source;
+    public Character Owner;   // the party character attacking, used by item effects
     public int SelfDamageAmount;
     public EffectDataSO SelfAppliedEffect;
     public bool Misses;

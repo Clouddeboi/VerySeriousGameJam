@@ -61,6 +61,7 @@ public class AttackExecutionSystem : MonoBehaviour
 
             // Applied on every hit so multi-hit attacks stack their effect (e.g. 3 hits of poison = 3 stacks)
             ApplyElementEffect(attack, target);
+            ItemEffects.RollOnHitEffects(attack, target, BuffDebuff);
 
             if (target.IsDead) break;
 
@@ -69,6 +70,8 @@ public class AttackExecutionSystem : MonoBehaviour
             else
                 yield return null;
         }
+
+        ItemEffects.RollStealBuffs(attack, target, BuffDebuff);
 
         SynergyResolver.ApplyPostHitEffects(synergies, attack.Source, target, allEnemies, attack.Misses);
 

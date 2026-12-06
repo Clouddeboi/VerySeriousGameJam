@@ -14,6 +14,12 @@ public class PartyPassiveHandler : MonoBehaviour
 
         foreach (var member in Party.ActiveMembers)
         {
+            if (member == null) continue;
+            ItemEffects.OnCombatStart(member, BuffDebuff);
+        }
+
+        foreach (var member in Party.ActiveMembers)
+        {
             if (member == null || member.Health.IsDead) continue;
             var passives = new List<PassiveSO>(member.PassivesFor(PassiveTriggerType.OnCombatStart));
             foreach (var passive in passives)

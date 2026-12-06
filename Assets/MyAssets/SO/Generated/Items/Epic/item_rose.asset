@@ -16,7 +16,7 @@ MonoBehaviour:
   Description: A beautiful rose, and every petal is guarded by thorns.
   EffectDescription: When hit by an enemy, 25% chance to reflect 50% of the damage
     back to the attacker.
-  Icon: {fileID: 0}
+  Icon: {fileID: -1354060959, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
   Rarity: 2
   MaxStack: 0
   Effects:

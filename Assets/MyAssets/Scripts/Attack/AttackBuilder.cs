@@ -58,8 +58,11 @@ public static class AttackBuilder
             && result.Element.BoostedWeaponDamageMultiplier != 1f)
             baseDamage = Mathf.RoundToInt(baseDamage * result.Element.BoostedWeaponDamageMultiplier);
 
-        if (character != null && character.DamageMultiplier != 1f)
-            baseDamage = Mathf.RoundToInt(baseDamage * character.DamageMultiplier);
+        if (character != null)
+        {
+            float itemMultiplier = ItemEffects.DamageMultiplier(character);
+            if (itemMultiplier != 1f) baseDamage = Mathf.RoundToInt(baseDamage * itemMultiplier);
+        }
 
         if (character != null)
         {

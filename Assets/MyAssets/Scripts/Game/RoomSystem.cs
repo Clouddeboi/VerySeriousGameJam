@@ -73,14 +73,14 @@ public class RoomSystem : MonoBehaviour
         {
             goldAwarded = true;
             gold = GoldForRoom(currentRoomType);
-            if (gold > 0) Rewards.Currency.AddGold(gold);
+            if (gold > 0) gold = Rewards.Currency.AddGold(gold);
         }
 
         Rewards.PresentChoices(gold, () =>
         {
             pendingRoomComplete?.Invoke();
             pendingRoomComplete = null;
-        });
+        }, currentRoomType == RoomType.Elite || currentRoomType == RoomType.MiniBoss || currentRoomType == RoomType.Boss);
     }
 
 }

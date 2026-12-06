@@ -56,6 +56,29 @@ public class RewardChoiceUI : MonoBehaviour
         PanelRoot.SetActive(true);
     }
 
+    // Same panel and buttons as power-up rewards, filled with unique items instead
+    public void ShowItems(List<UniqueItemSO> items, Action<UniqueItemSO> onItemChosen, Action onSkippedCallback)
+    {
+        onSkipped = onSkippedCallback;
+        resolved = false;
+        PanelRoot.SetActive(true);
+        if (goldText != null) goldText.gameObject.SetActive(false);
+        EnsureSkipButton();
+        for (int i = 0; i < ChoiceButtons.Length; i++)
+        {
+            bool has = i < items.Count;
+            ChoiceButtons[i].gameObject.SetActive(has);
+            if (!has) continue;
+            ChoiceButtons[i].SetupItem(items[i], item =>
+            {
+                if (resolved) return;
+                resolved = true;
+                PanelRoot.SetActive(false);
+                onItemChosen?.Invoke(item);
+            });
+        }
+    }
+
     // Built in code and styled by UITheme, so no scene setup is needed
     private void EnsureSkipButton()
     {

@@ -16,7 +16,7 @@ MonoBehaviour:
   Description: A big, fat, hungry toad. He really, really wants you to choose him.
   EffectDescription: On attack, 50% chance to steal all of the target's buffs and
     deal extra damage equal to 15% of the holder's max HP.
-  Icon: {fileID: 0}
+  Icon: {fileID: 7987329722130739636, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
   Rarity: 4
   MaxStack: 0
   Effects:

@@ -1,0 +1,275 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+// All unique-item rules live here as plain static helpers. Items are stored per character in
+// CharacterRunState; every bonus is computed from the owned items, so removing an item removes its effect.
+// Percent bonuses from multiple copies add together.
+public static class ItemEffects
+{
+    private static readonly List<EffectDataSO> chanceEffects = new List<EffectDataSO>();
+    private static readonly List<float> chanceValues = new List<float>();
+
+    // ---------- Ownership ----------
+
+    public static List<UniqueItemSO> ItemsOf(Character c) => RunState.Current.GetCharacter(c).Items;
+
+    public static int Count(Character c, UniqueItemSO item)
+    {
+        if (c == null || item == null) return 0;
+        int n = 0;
+        foreach (var i in ItemsOf(c)) if (i == item) n++;
+        return n;
+    }
+
+    public static bool CanAdd(Character c, UniqueItemSO item) =>
+        c != null && item != null && (item.MaxStack <= 0 || Count(c, item) < item.MaxStack);
+
+    // One-time effects (reel weights) are applied here; stat bonuses are read live from the item list
+    public static bool Add(Character c, UniqueItemSO item, SlotMachineSystem slots = null)
+    {
+        if (!CanAdd(c, item)) return false;
+        ItemsOf(c).Add(item);
+        ApplyReelWeights(c, item, slots, 1f);
+        return true;
+    }
+
+    public static bool Remove(Character c, UniqueItemSO item, SlotMachineSystem slots = null)
+    {
+        if (c == null || item == null || !ItemsOf(c).Remove(item)) return false;
+        ApplyReelWeights(c, item, slots, -1f);
+        return true;
+    }
+
+    private static void ApplyReelWeights(Character c, UniqueItemSO item, SlotMachineSystem slots, float sign)
+    {
+        if (slots == null || item.Effects == null) return;
+        foreach (var fx in item.Effects)
+            if (fx.Type == ItemEffectType.ReelWeightBonus && fx.Modifier != null)
+                slots.AdjustModifierWeight(fx.Modifier, fx.Value * sign, c);
+    }
+
+    // ---------- Stat queries ----------
+
+    public static float Sum(Character c, ItemEffectType type)
+    {
+        if (c == null) return 0f;
+        return SumItems(ItemsOf(c), type);
+    }
+
+    private static float SumItems(List<UniqueItemSO> items, ItemEffectType type)
+    {
+        float total = 0f;
+        foreach (var item in items)
+        {
+            if (item == null || item.Effects == null) continue;
+            foreach (var fx in item.Effects)
+                if (fx.Type == type) total += fx.Value;
+        }
+        return total;
+    }
+
+    public static int MaxHP(Character c)
+    {
+        var state = RunState.Current.GetCharacter(c);
+        float pct = 1f + SumItems(state.Items, ItemEffectType.MaxHPPercent) + state.LeechHPFraction;
+        return Mathf.Max(1, Mathf.RoundToInt(c.MaxHP * Mathf.Max(0.1f, pct))) + state.MaxHPBonus;
+    }
+
+    public static float DamageMultiplier(Character c)
+    {
+        var state = RunState.Current.GetCharacter(c);
+        float bonus = SumItems(state.Items, ItemEffectType.DamageBonus)
+            + state.DaggerStreak * SumItems(state.Items, ItemEffectType.DamagePerHitStreak);
+        return Mathf.Max(0f, c.DamageMultiplier + bonus);
+    }
+
+    public static float Defense(Character c) => c.BaseDefense + Sum(c, ItemEffectType.DefenseBonus);
+
+    // Re-applies max HP after items or kills change it, without healing the member
+    public static void RefreshMaxHP(PartyMember member)
+    {
+        if (member == null || member.Data == null) return;
+        member.Health.ChangeMaxHP(MaxHP(member.Data));
+    }
+
+    // Lucky Coin plus Relic of Gousmont from every holder; applies to the whole party's gold
+    public static float GoldBonus()
+    {
+        float total = 0f;
+        foreach (var state in RunState.Current.AllCharacters)
+            total += SumItems(state.Items, ItemEffectType.GoldGainPercent) + state.RelicGoldBonus;
+        return total;
+    }
+
+    // ---------- Combat hooks ----------
+
+    // Called once when combat starts: clears per-battle state and applies start-of-battle buffs
+    public static void OnCombatStart(PartyMember member, BuffDebuffSystem buffs)
+    {
+        var state = RunState.Current.GetCharacter(member.Data);
+        state.DaggerStreak = 0;
+        state.PendingOHKO = 0;
+
+        if (member.Health.IsDead) return;
+        foreach (var item in state.Items)
+        {
+            if (item == null || item.Effects == null) continue;
+            foreach (var fx in item.Effects)
+                if (fx.Type == ItemEffectType.BuffOnCombatStart && fx.Effect != null)
+                    buffs.ApplyEffect(member.Health, fx.Effect, fx.Duration > 0 ? fx.Duration : -1);
+        }
+    }
+
+    // Adjusts a freshly built attack: damage bonuses, lifesteal, poison spread and the Totem's one shot
+    public static void ModifyAttack(ref Attack attack, EnemyAI target)
+    {
+        var owner = attack.Owner;
+        if (owner == null) return;
+
+        var state = RunState.Current.GetCharacter(owner);
+        float damage = 1f;
+        if (target != null && target.Tier != EnemyTier.Normal)
+            damage += SumItems(state.Items, ItemEffectType.DamageVsEliteAndBoss);
+
+        var appliedEffect = AppliedEffect(attack);
+        foreach (var item in state.Items)
+        {
+            if (item == null || item.Effects == null) continue;
+            foreach (var fx in item.Effects)
+            {
+                if (fx.Type != ItemEffectType.PoisonSpread || fx.Effect == null || appliedEffect == null) continue;
+                if (appliedEffect.EffectId != fx.Effect.EffectId) continue;
+
+                attack.Spreads = true;
+                float spread = fx.Modifier != null ? fx.Modifier.SpreadDamagePercent : 0.5f;
+                attack.SpreadDamagePercent = Mathf.Max(attack.SpreadDamagePercent, spread);
+                damage += fx.Value;
+            }
+        }
+
+        attack.LifestealPercent += SumItems(state.Items, ItemEffectType.LifestealOnHit);
+        if (damage != 1f) attack.BaseDamage = Mathf.RoundToInt(attack.BaseDamage * damage);
+
+        if (!attack.Misses && state.PendingOHKO > 0)
+        {
+            attack.OneShot = true;
+            state.PendingOHKO--;
+        }
+    }
+
+    private static EffectDataSO AppliedEffect(Attack attack)
+    {
+        var element = attack.Element;
+        if (element == null || element.AppliesEffectToAttacker) return null;
+        return attack.ElementEffectOverride != null && element.AppliedEffect != null
+            ? attack.ElementEffectOverride
+            : element.AppliedEffect;
+    }
+
+    // Once per hit that connects: Cold Rocks, Moldy Bread and similar. Chances of the same effect add together.
+    public static void RollOnHitEffects(Attack attack, Health target, BuffDebuffSystem buffs)
+    {
+        if (attack.Owner == null || attack.Misses || target == null || target.IsDead) return;
+
+        chanceEffects.Clear();
+        chanceValues.Clear();
+        foreach (var item in ItemsOf(attack.Owner))
+        {
+            if (item == null || item.Effects == null) continue;
+            foreach (var fx in item.Effects)
+            {
+                if (fx.Type != ItemEffectType.ApplyEffectOnHit || fx.Effect == null) continue;
+                int index = chanceEffects.IndexOf(fx.Effect);
+                if (index < 0) { chanceEffects.Add(fx.Effect); chanceValues.Add(fx.Chance); }
+                else chanceValues[index] += fx.Chance;
+            }
+        }
+
+        for (int i = 0; i < chanceEffects.Count; i++)
+            if (Random.value < chanceValues[i]) buffs.ApplyEffect(target, chanceEffects[i]);
+    }
+
+    // Once per attack that connects: Fat Hungry Toad steals the target's buffs and bites for extra damage
+    public static void RollStealBuffs(Attack attack, Health target, BuffDebuffSystem buffs)
+    {
+        if (attack.Owner == null || attack.Source == null || attack.Misses || target == null || target.IsDead) return;
+
+        foreach (var item in ItemsOf(attack.Owner))
+        {
+            if (item == null || item.Effects == null) continue;
+            foreach (var fx in item.Effects)
+            {
+                if (fx.Type != ItemEffectType.StealBuffs || Random.value >= fx.Chance) continue;
+                buffs.StealBuffs(target, attack.Source);
+                int extra = Mathf.Max(1, Mathf.RoundToInt(attack.Source.MaxHP * fx.Value));
+                target.ApplyDamage(extra);
+                if (target.IsDead) return;
+            }
+        }
+    }
+
+    // Once per enemy hit on this character: returns the fraction of the damage to reflect (Rose)
+    public static float RollReflect(Character owner)
+    {
+        if (owner == null) return 0f;
+        float reflected = 0f;
+        foreach (var item in ItemsOf(owner))
+        {
+            if (item == null || item.Effects == null) continue;
+            foreach (var fx in item.Effects)
+                if (fx.Type == ItemEffectType.ReflectDamage && Random.value < fx.Chance) reflected += fx.Value;
+        }
+        return Mathf.Clamp01(reflected);
+    }
+
+    // After a player attack resolves: dagger streak, totem charge, and kill rewards (Leeches, Relic)
+    public static void OnAttackResolved(PartyMember attacker, bool wasMiss, EnemyAI killed)
+    {
+        if (attacker == null || attacker.Data == null) return;
+        var state = RunState.Current.GetCharacter(attacker.Data);
+
+        if (wasMiss)
+        {
+            state.DaggerStreak = 0;
+            if (SumItemsCount(state.Items, ItemEffectType.OHKOAfterMiss) > 0) state.PendingOHKO++;
+        }
+        else
+        {
+            state.DaggerStreak++;
+        }
+
+        if (killed == null) return;
+
+        float leech = SumItems(state.Items, ItemEffectType.MaxHPPerKill);
+        if (leech > 0f)
+        {
+            state.LeechHPFraction += leech;
+            RefreshMaxHP(attacker);
+        }
+
+        // Each 300% of gold earned from the relic cuts its per-kill gain by a third, but never to 0
+        float scale = Mathf.Pow(2f / 3f, Mathf.Floor(state.RelicGoldBonus / 3f));
+        foreach (var item in state.Items)
+        {
+            if (item == null || item.Effects == null) continue;
+            foreach (var fx in item.Effects)
+            {
+                if (fx.Type != ItemEffectType.GoldPerKill) continue;
+                float perKill = killed.Tier == EnemyTier.Boss ? fx.Value3
+                    : killed.Tier == EnemyTier.Normal ? fx.Value : fx.Value2;
+                state.RelicGoldBonus += perKill * scale;
+            }
+        }
+    }
+
+    private static int SumItemsCount(List<UniqueItemSO> items, ItemEffectType type)
+    {
+        int n = 0;
+        foreach (var item in items)
+        {
+            if (item == null || item.Effects == null) continue;
+            foreach (var fx in item.Effects) if (fx.Type == type) n++;
+        }
+        return n;
+    }
+}

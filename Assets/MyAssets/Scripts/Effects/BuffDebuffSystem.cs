@@ -306,6 +306,21 @@ public class BuffDebuffSystem : MonoBehaviour
         return emptyEffects;
     }
 
+    // Moves every buff from one entity to another, keeping the remaining duration
+    public int StealBuffs(Health from, Health to)
+    {
+        if (from == null || to == null || !activeEffects.TryGetValue(from, out var list)) return 0;
+
+        var stolen = list.FindAll(e => e.Data.Category == EffectCategory.Buff);
+        if (stolen.Count == 0) return 0;
+
+        list.RemoveAll(e => e.Data.Category == EffectCategory.Buff);
+        OnEffectsChanged?.Invoke(from);
+        foreach (var e in stolen)
+            ApplyEffect(to, e.Data, Mathf.Max(1, e.RemainingTurns));
+        return stolen.Count;
+    }
+
     private void PruneDestroyedTargets()
     {
         staleTargets.Clear();

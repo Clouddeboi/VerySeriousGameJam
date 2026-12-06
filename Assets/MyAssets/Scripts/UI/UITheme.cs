@@ -47,6 +47,11 @@ public class UITheme : ScriptableObject
     public Color LegendaryColor = new Color(1f, 0.8f, 0.15f, 1f);
     public Color MythicalColor = new Color(0.9f, 0.2f, 0.2f, 1f);
 
+    [Tooltip("Frame sprite with a transparent centre, tinted by rarity. Empty = a plain coloured outline.")]
+    public Sprite ItemBorderSprite;
+    public float ItemBorderThickness = 8f;
+    [Range(20f, 100f)] public float ItemEffectTextPercent = 55f;
+
     public Color GetRarityColor(Rarity rarity)
     {
         switch (rarity)

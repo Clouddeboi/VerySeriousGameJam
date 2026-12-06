@@ -38,6 +38,8 @@ public class RunState
     {
         foreach (var c in characters.Values) c.ResetReelUpgrades();
     }
+
+    public IEnumerable<CharacterRunState> AllCharacters => characters.Values;
 }
 
 public class CharacterRunState
@@ -54,6 +56,15 @@ public class CharacterRunState
 
     public int MaxHPBonus;
     public float DamageBonusPercent;
+
+    // Unique items owned by this character (duplicates allowed unless the item has a max stack)
+    public readonly List<UniqueItemSO> Items = new List<UniqueItemSO>();
+    public float LeechHPFraction;     // permanent max HP gained from kills (Jar of Leeches)
+    public float RelicGoldBonus;      // gold bonus earned from kills (Relic of Gousmont)
+
+    // Per-battle item state, reset when combat starts
+    public int DaggerStreak;
+    public int PendingOHKO;
 
     public void RemoveLock(ReelKind reel)
     {

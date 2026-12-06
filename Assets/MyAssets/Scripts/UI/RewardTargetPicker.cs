@@ -17,13 +17,17 @@ public class RewardTargetPicker
     private bool done;
 
     public void Open(RewardData reward, Action<PartyMember> picked, Action cancelled)
+        => Open(reward.DisplayName, picked, cancelled);
+
+    // canReceive lets callers grey out members who can't take the reward (e.g. item at max stack)
+    public void Open(string rewardName, Action<PartyMember> picked, Action cancelled, Func<PartyMember, bool> canReceive = null)
     {
         if (root == null) Build();
 
         onPicked = picked;
         onCancel = cancelled;
         done = false;
-        title.text = $"{reward.DisplayName}\n<size=60%>Who receives it?</size>";
+        title.text = $"{rewardName}\n<size=60%>Who receives it?</size>";
 
         foreach (Transform child in list) UnityEngine.Object.Destroy(child.gameObject);
 
@@ -33,9 +37,10 @@ public class RewardTargetPicker
 
             var captured = member;
             bool dead = member.Health.IsDead;
-            string hp = dead ? "Fallen" : $"{member.Health.CurrentHP} / {member.Health.MaxHP} HP";
-            var button = CreateCard(member.Data, hp, dead);
-            button.interactable = !dead;
+            bool blocked = !dead && canReceive != null && !canReceive(member);
+            string hp = dead ? "Fallen" : blocked ? "Max stack" : $"{member.Health.CurrentHP} / {member.Health.MaxHP} HP";
+            var button = CreateCard(member.Data, hp, dead || blocked);
+            button.interactable = !dead && !blocked;
             button.onClick.AddListener(() => Pick(captured));
         }
 

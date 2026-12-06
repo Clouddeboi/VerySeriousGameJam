@@ -6,11 +6,14 @@ public class CurrencySystem : MonoBehaviour
     public int Gold { get; private set; }
     public event Action<int> OnGoldChanged;
 
-    public void AddGold(int amount)
+    // Returns the gold actually added after item bonuses (Lucky Coin, Relic of Gousmont)
+    public int AddGold(int amount)
     {
+        amount = Mathf.RoundToInt(amount * (1f + ItemEffects.GoldBonus()));
         Gold += amount;
         Debug.Log($"[Currency] ({GetInstanceID()}) +{amount} gold -> {Gold} total");
         OnGoldChanged?.Invoke(Gold);
+        return amount;
     }
 
     public bool SpendGold(int amount)

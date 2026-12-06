@@ -7603,6 +7603,27 @@ MonoBehaviour:
   Currency: {fileID: 543704088}
   SlotMachine: {fileID: 2120195890}
   ChoiceUI: {fileID: 364012083}
+  ItemPool:
+  - {fileID: 11400000, guid: e3f5159451d832c4c926a4895bd61be5, type: 2}
+  - {fileID: 11400000, guid: e60c245fcc207654a9ccfaf42ed32b27, type: 2}
+  - {fileID: 11400000, guid: 8dd34ccf084f0c64498a6f87d338a037, type: 2}
+  - {fileID: 11400000, guid: c5a072efb437def4ca66f5057ef68e33, type: 2}
+  - {fileID: 11400000, guid: f6739d2e76e8f564b895518f037c8770, type: 2}
+  - {fileID: 11400000, guid: 9bb319510efc6994385fdabf5a414bb7, type: 2}
+  - {fileID: 11400000, guid: 65cabac6606fa2e4085639df9d0af881, type: 2}
+  - {fileID: 11400000, guid: fa69c9f20a3682f4da1caf2d9857fcfd, type: 2}
+  - {fileID: 11400000, guid: 19625a3899569f246863c740555df4a8, type: 2}
+  - {fileID: 11400000, guid: ccf06e9a77b4ba645959dd606bedcf20, type: 2}
+  - {fileID: 11400000, guid: eb39201e1e3a32e438e51c91924e06e6, type: 2}
+  - {fileID: 11400000, guid: 4b81cc2e2e362a3438fbac7cb4fe7dad, type: 2}
+  - {fileID: 11400000, guid: 4491d1b561a61b44cb2bbd0bf759c9ea, type: 2}
+  - {fileID: 11400000, guid: 4409aa4c243e80949819ab4d6a497911, type: 2}
+  - {fileID: 11400000, guid: 3baa59b25deda42448643d71261af10d, type: 2}
+  - {fileID: 11400000, guid: d5f520cc432200a4bb00d0cdf48c4dc6, type: 2}
+  - {fileID: 11400000, guid: 8b62a6418ada2564cb2422ec2400d6b7, type: 2}
+  - {fileID: 11400000, guid: 7c621ff13a30bf44ca729ba66340afb7, type: 2}
+  - {fileID: 11400000, guid: 946ac7d8d9feac04eb78bc8b68683159, type: 2}
+  ItemChoiceCount: 3
 --- !u!1 &884776898
 GameObject:
   m_ObjectHideFlags: 0

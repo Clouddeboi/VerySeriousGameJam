@@ -105,6 +105,8 @@ public class CombatStateMachine : MonoBehaviour
             Attack attack = AttackBuilder.Build(result, synergies,
                 passiveBonuses, CurrentPartyMember?.Data);
             attack.Source = CurrentPartyMember?.Health;
+            attack.Owner = CurrentPartyMember?.Data;
+            ItemEffects.ModifyAttack(ref attack, CurrentTarget);
 
             JackpotType jackpot = JackpotSystem.Detect(result);
             JackpotSystem.TriggerVisuals(jackpot);
@@ -145,6 +147,9 @@ public class CombatStateMachine : MonoBehaviour
     private void OnPlayerAttackResolved(bool wasMiss, bool wasConfusion)
     {
         var attacker = CurrentPartyMember;
+        EnemyAI killed = CurrentTarget != null && CurrentTarget.Health.IsDead ? CurrentTarget : null;
+        ItemEffects.OnAttackResolved(attacker, wasMiss, killed);
+
         if (wasMiss) PassiveHandler.Fire(PassiveTriggerType.OnMiss, attacker);
         if (wasConfusion) PassiveHandler.Fire(PassiveTriggerType.OnConfusionRolled, attacker);
 

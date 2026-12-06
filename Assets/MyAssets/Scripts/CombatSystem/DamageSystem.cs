@@ -34,7 +34,7 @@ public class DamageSystem : MonoBehaviour
 
         // Base Defense multiplies with buffs/debuffs; clamped so extreme values never heal
         if (targetCharacter != null)
-            damageF *= Mathf.Max(0f, 1f - targetCharacter.BaseDefense);
+            damageF *= Mathf.Max(0f, 1f - ItemEffects.Defense(targetCharacter));
         int damage = Mathf.RoundToInt(damageF);
         // Rounding must never turn a real hit into 0 (e.g. 1 damage x 0.5 resistance)
         if (damage < 1 && baseAmount > 0 && damageF > 0f) damage = 1;
@@ -56,6 +56,18 @@ public class DamageSystem : MonoBehaviour
         {
             Debug.Log($"[Damage] {target.EntityName}'s Shield blocked the attack.");
             return;
+        }
+
+        // Rose: only hits that actually land on a party member from an enemy attack
+        if (targetCharacter != null && isEnemyAttack && source != null && damage > 0)
+        {
+            float itemReflect = ItemEffects.RollReflect(targetCharacter);
+            int itemReflected = Mathf.RoundToInt(damage * itemReflect);
+            if (itemReflected > 0)
+            {
+                Debug.Log($"[Damage] {target.EntityName}'s items reflect {itemReflected} damage to {source.EntityName}");
+                source.ApplyDamage(itemReflected);
+            }
         }
 
         target.ApplyDamage(damage);

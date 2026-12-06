@@ -15,7 +15,7 @@ MonoBehaviour:
   ItemName: Ring of Sacrifice (Red)
   Description: A ring set with a red jewel. Vitality always has a price.
   EffectDescription: +15% max HP, but -10% base damage.
-  Icon: {fileID: 0}
+  Icon: {fileID: -1354060959, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
   Rarity: 2
   MaxStack: 0
   Effects:
