@@ -82,6 +82,42 @@ public class UITheme : ScriptableObject
     public float PickerNameSize = 34f;
     public Color PickerNameColor = Color.white;
 
+    [Header("Party panel (top-left button and character cards)")]
+    public KeyCode PartyPanelKey = KeyCode.Tab;
+    public string PartyButtonLabel = "Party";
+    [Tooltip("Empty = ButtonSprite.")]
+    public Sprite PartyButtonSprite;
+    public Color PartyButtonColor = new Color(0.2f, 0.3f, 0.45f, 1f);
+    public Vector2 PartyButtonSize = new Vector2(160f, 70f);
+    public float PartyButtonFontSize = 32f;
+    [Tooltip("Offset from the top-left corner of the screen, used only if no gold counter is found.")]
+    public Vector2 PartyButtonOffset = new Vector2(20f, -20f);
+    public Sprite PartyPanelSprite;
+    public Color PartyPanelColor = new Color(0.05f, 0.05f, 0.08f, 0.92f);
+    [Tooltip("Dims the rest of the screen while the panel is open; clicking it closes the panel.")]
+    public Color PartyOutsideColor = new Color(0f, 0f, 0f, 0.25f);
+    public float PartyPanelWidth = 900f;
+    public float PartyPanelMargin = 20f;
+    public float PartyCardSpacing = 12f;
+    public float PartyCardPadding = 10f;
+    [Tooltip("Empty = CardSprite.")]
+    public Sprite PartyCardSprite;
+    public Color PartyCardColor = new Color(0.16f, 0.16f, 0.2f, 1f);
+    public Color PartyDeadCardColor = new Color(0.25f, 0.1f, 0.1f, 1f);
+    public float PartyPortraitWidth = 200f;
+    public float PartyPortraitStripHeight = 80f;
+    [Tooltip("Gap between the gold counter and the Party button.")]
+    public float PartyButtonGap = 10f;
+    public float PartyNameSize = 30f;
+    public float PartyStatSize = 22f;
+    public float PartyReelSize = 18f;
+    public float PartyItemIconSize = 44f;
+    [Tooltip("Empty = the theme font.")]
+    public TMP_FontAsset PartyFont;
+    [Tooltip("Reel odds text shrinks down to this size if a list doesn't fit.")]
+    public float PartyReelMinSize = 10f;
+    public Color PartyDeadTextColor = new Color(0.6f, 0.6f, 0.6f, 1f);
+
     [Header("Shop reroll button")]
     [Tooltip("{0} is replaced with the current cost.")]
     public string RerollButtonLabel = "Reroll ({0}g)";

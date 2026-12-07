@@ -83,6 +83,22 @@ public class Reel<T>
         Debug.Log($"[Reel] {symbol} +{delta}, others -{deltaPerOther} each");
     }
 
+    // Read-only views used by UI (party panel, tooltips)
+    public int Count => symbols.Length;
+    public T SymbolAt(int i) => symbols[i];
+    public float WeightAt(int i) => weights[i];
+    public float BaseWeightAt(int i) => baseWeights[i];
+
+    public float TotalWeight
+    {
+        get
+        {
+            float total = 0f;
+            foreach (var w in weights) total += w;
+            return total;
+        }
+    }
+
     public float[] SnapshotWeights() => (float[])weights.Clone();
 
     // Ignored when null or when the reel layout changed since the weights were saved
