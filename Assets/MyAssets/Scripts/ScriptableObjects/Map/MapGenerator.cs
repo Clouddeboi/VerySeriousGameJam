@@ -10,6 +10,7 @@ public class MapGenerator : MonoBehaviour
     public List<List<MapNode>> GenerateMap(out MapNode startNodeRef, out MapNode bossNodeRef)
     {
         var allLayers = new List<List<MapNode>>();
+        blessingPlaced = false;
         MapNode previousLayerNodesRoot = null;
         List<MapNode> previousLayer = null;
 
@@ -29,7 +30,7 @@ public class MapGenerator : MonoBehaviour
                     var node = new MapNode
                     {
                         Id = $"node_{sectionIndex}_{layer}_{i}",
-                        Type = PickNodeType(section),
+                        Type = PickNodeType(section, sectionIndex == Sections.Length - 1),
                         SectionIndex = sectionIndex,
                         LayerIndex = globalLayerIndex,
                         Position = new Vector2(globalLayerIndex, i - (nodeCount - 1) / 2f) // simple grid layout, refine visually later
@@ -125,9 +126,13 @@ public class MapGenerator : MonoBehaviour
         }
     }
 
-    private MapNodeType PickNodeType(MapSectionConfigSO section)
+    private bool blessingPlaced;
+
+    private MapNodeType PickNodeType(MapSectionConfigSO section, bool finalSection)
     {
-        float total = section.CombatWeight + section.EliteWeight + section.ShopWeight + section.RecruitmentWeight;
+        float sacrifice = finalSection ? section.SacrificeWeight : 0f;
+        float blessing = finalSection && !blessingPlaced ? section.BlessingWeight : 0f;
+        float total = section.CombatWeight + section.EliteWeight + section.ShopWeight + section.RecruitmentWeight + sacrifice + blessing;
         float roll = Random.Range(0f, total);
 
         if (roll < section.CombatWeight) return MapNodeType.Combat;
@@ -137,14 +142,45 @@ public class MapGenerator : MonoBehaviour
         roll -= section.EliteWeight;
 
         if (roll < section.ShopWeight) return MapNodeType.Shop;
+        roll -= section.ShopWeight;
 
-        return MapNodeType.Recruitment;
+        if (roll < section.RecruitmentWeight) return MapNodeType.Recruitment;
+        roll -= section.RecruitmentWeight;
+
+        if (roll < sacrifice) return MapNodeType.Sacrifice;
+
+        blessingPlaced = true;
+        return MapNodeType.Blessing;
     }
 
     private RoomDataSO defaultRecruitmentRoom;
+    private RoomDataSO defaultSacrificeRoom;
+    private RoomDataSO defaultBlessingRoom;
 
     private RoomDataSO PickRoom(MapSectionConfigSO section, MapNodeType type)
     {
+        if (type == MapNodeType.Blessing)
+        {
+            if (defaultBlessingRoom == null)
+            {
+                defaultBlessingRoom = ScriptableObject.CreateInstance<RoomDataSO>();
+                defaultBlessingRoom.name = "Room_Blessing_Default";
+                defaultBlessingRoom.Type = RoomType.Blessing;
+            }
+            return defaultBlessingRoom;
+        }
+
+        if (type == MapNodeType.Sacrifice)
+        {
+            if (defaultSacrificeRoom == null)
+            {
+                defaultSacrificeRoom = ScriptableObject.CreateInstance<RoomDataSO>();
+                defaultSacrificeRoom.name = "Room_Sacrifice_Default";
+                defaultSacrificeRoom.Type = RoomType.Sacrifice;
+            }
+            return defaultSacrificeRoom;
+        }
+
         if (type == MapNodeType.Recruitment)
         {
             if (section.RecruitmentRooms != null && section.RecruitmentRooms.Length > 0)

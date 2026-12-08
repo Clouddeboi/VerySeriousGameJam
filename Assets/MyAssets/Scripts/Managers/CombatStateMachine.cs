@@ -265,6 +265,9 @@ public class CombatStateMachine : MonoBehaviour
             yield break;
         }
 
+        foreach (var m in PartyManager.Instance.ActiveMembers)
+            if (m != null && m.Health.ImmuneRounds > 0) m.Health.ImmuneRounds--;
+
         // Every living member was prevented from acting: go straight to the next enemy turn
         if (currentPartyTurnIndex >= PartyManager.Instance.ActiveMembers.Count)
         {

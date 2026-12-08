@@ -22,6 +22,8 @@ public class MapUI : MonoBehaviour
     public Sprite BossIcon;
     public Sprite MidBossIcon;
     public Sprite RecruitmentIcon;
+    public Sprite SacrificeIcon;
+    public Sprite BlessingIcon;
 
     private Dictionary<MapNode, MapNodeButton> nodeButtons = new Dictionary<MapNode, MapNodeButton>();
     private List<List<MapNode>> currentLayers;
@@ -57,6 +59,8 @@ public class MapUI : MonoBehaviour
                     MapNodeType.Boss => BossIcon,
                     MapNodeType.MidBoss => MidBossIcon != null ? MidBossIcon : BossIcon,
                     MapNodeType.Recruitment => RecruitmentIcon != null ? RecruitmentIcon : ShopIcon,
+                    MapNodeType.Sacrifice => SacrificeIcon != null ? SacrificeIcon : EliteIcon,
+                    MapNodeType.Blessing => BlessingIcon != null ? BlessingIcon : ShopIcon,
                     _ => null
                 };
 

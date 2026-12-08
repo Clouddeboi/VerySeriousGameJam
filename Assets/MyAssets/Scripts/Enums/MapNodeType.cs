@@ -5,5 +5,7 @@ public enum MapNodeType
     Shop, 
     Boss,
     Recruitment,
-    MidBoss
+    MidBoss,
+    Sacrifice,
+    Blessing
 }

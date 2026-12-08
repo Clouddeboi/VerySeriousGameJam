@@ -64,6 +64,28 @@ public class UITheme : ScriptableObject
         }
     }
 
+    [Header("Option rooms (Sacrifice altar, Blessing altar)")]
+    public float RoomTitleSize = 50f;
+    public Vector2 RoomTitleSizeDelta = new Vector2(1300f, 140f);
+    public float RoomTitleTopOffset = 20f;
+    [Range(0.2f, 1f)] public float RoomSubtitleScale = 0.6f;
+    public Vector2 RoomListSize = new Vector2(1000f, 600f);
+    public Vector2 RoomListOffset = new Vector2(0f, -40f);
+    public float RoomOptionSpacing = 20f;
+    public Vector2 RoomOptionButtonSize = new Vector2(1000f, 110f);
+    public float RoomOptionFontSize = 36f;
+    public Color RoomOptionColor = new Color(0.2f, 0.6f, 0.3f, 1f);
+    public Vector2 RoomLeaveButtonSize = new Vector2(1000f, 90f);
+    public float RoomLeaveFontSize = 36f;
+    public Color RoomLeaveColor = new Color(0.5f, 0.25f, 0.25f, 1f);
+    public string RoomLeaveLabel = "Leave";
+    public string SacrificeTitle = "Sacrifice Altar";
+    public string SacrificeSubtitle = "Give up one strength to gain another";
+    public string BlessingTitle = "Blessing Altar";
+    public string BlessingSubtitle = "Choose a blessing. Your living party is fully healed.";
+    public string ReviveOptionLabel = "Revive a fallen member\n<size=60%>Returns at full HP with 1 round of immunity</size>";
+    public string RevivePickerLabel = "Revive";
+
     [Header("Reward character picker (room rewards and shop)")]
     [Tooltip("Optional full-screen background. Empty = flat colour.")]
     public Sprite PickerBackgroundSprite;

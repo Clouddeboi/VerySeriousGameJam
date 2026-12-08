@@ -6,5 +6,7 @@ public enum RoomType
     Event, 
     Boss,
     Recruitment,
-    MiniBoss
+    MiniBoss,
+    Sacrifice,
+    Blessing
 }

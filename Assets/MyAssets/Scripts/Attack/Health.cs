@@ -41,9 +41,20 @@ public class Health : MonoBehaviour
         OnMaxHPChanged?.Invoke();
     }
 
+    // Enemy rounds left in which this unit takes no damage (set when revived)
+    public int ImmuneRounds;
+
+    // Brings a dead unit back at full HP, immune for the given number of enemy rounds
+    public void Revive(int immuneRounds)
+    {
+        CurrentHP = MaxHP;
+        ImmuneRounds = immuneRounds;
+        OnHealed?.Invoke();
+    }
+
     public void ApplyDamage(int amount)
     {
-        if (IsDead) return;
+        if (IsDead || ImmuneRounds > 0) return;
 
         int actualDamage = Mathf.Min(amount, CurrentHP);
         CurrentHP -= actualDamage;

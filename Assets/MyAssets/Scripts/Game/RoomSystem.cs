@@ -10,6 +10,8 @@ public class RoomSystem : MonoBehaviour
     public RoomLayoutController LayoutController;
     public TransitionController Transition;
     public RecruitmentUI Recruitment;
+    public SacrificeUI Sacrifice;
+    public BlessingUI Blessing;
 
     public System.Action OnRoomComplete;
     private System.Action pendingRoomComplete;
@@ -29,6 +31,10 @@ public class RoomSystem : MonoBehaviour
     {
         if (Recruitment == null)
             Recruitment = new GameObject("RecruitmentUI").AddComponent<RecruitmentUI>();
+        if (Sacrifice == null)
+            Sacrifice = new GameObject("SacrificeUI").AddComponent<SacrificeUI>();
+        if (Blessing == null)
+            Blessing = new GameObject("BlessingUI").AddComponent<BlessingUI>();
     }
 
     public void EnterRoom(RoomDataSO room, System.Action onComplete, System.Action onCovered = null)
@@ -38,7 +44,7 @@ public class RoomSystem : MonoBehaviour
         Transition.PlayTransition(() =>
         {
             onCovered?.Invoke();
-            if (room.Type == RoomType.Recruitment) LayoutController.HideForOverlay();
+            if (room.Type == RoomType.Recruitment || room.Type == RoomType.Sacrifice || room.Type == RoomType.Blessing) LayoutController.HideForOverlay();
             else LayoutController.ApplyLayout(room.Layout);
             AudioManager.Instance.PlayEnterRoom();
             if (room.Type == RoomType.Boss) AudioManager.Instance.PlayBossMusic();
@@ -54,6 +60,14 @@ public class RoomSystem : MonoBehaviour
             else if (room.Type == RoomType.Recruitment)
             {
                 Recruitment.Open(() => onComplete?.Invoke());
+            }
+            else if (room.Type == RoomType.Sacrifice)
+            {
+                Sacrifice.Open(() => onComplete?.Invoke());
+            }
+            else if (room.Type == RoomType.Blessing)
+            {
+                Blessing.Open(() => onComplete?.Invoke());
             }
             else if (room.Type == RoomType.Shop)
             {

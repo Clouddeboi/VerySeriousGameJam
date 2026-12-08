@@ -100,6 +100,13 @@ public class PartyMember : MonoBehaviour
         if (EffectGrid != null && EffectGrid.gameObject != gameObject) EffectGrid.gameObject.SetActive(false);
     }
 
+    public void OnRevived()
+    {
+        if (SpriteRenderer != null) SpriteRenderer.enabled = true;
+        if (HealthBar != null && HealthBar.gameObject != gameObject) HealthBar.gameObject.SetActive(true);
+        if (EffectGrid != null && EffectGrid.gameObject != gameObject) EffectGrid.gameObject.SetActive(true);
+    }
+
     public void PlayAttackAnimation() => Animator?.PlayAttackReaction();
 
     public System.Collections.Generic.IEnumerable<PassiveSO> PassivesFor(PassiveTriggerType trigger)

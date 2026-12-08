@@ -29,3 +29,5 @@ MonoBehaviour:
   EliteWeight: 20
   ShopWeight: 15
   RecruitmentWeight: 15
+  SacrificeWeight: 0
+  BlessingWeight: 0

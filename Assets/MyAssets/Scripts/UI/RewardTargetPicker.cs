@@ -20,7 +20,7 @@ public class RewardTargetPicker
         => Open(reward.DisplayName, picked, cancelled);
 
     // canReceive lets callers grey out members who can't take the reward (e.g. item at max stack)
-    public void Open(string rewardName, Action<PartyMember> picked, Action cancelled, Func<PartyMember, bool> canReceive = null)
+    public void Open(string rewardName, Action<PartyMember> picked, Action cancelled, Func<PartyMember, bool> canReceive = null, bool deadOnly = false)
     {
         if (root == null) Build();
 
@@ -37,10 +37,11 @@ public class RewardTargetPicker
 
             var captured = member;
             bool dead = member.Health.IsDead;
-            bool blocked = !dead && canReceive != null && !canReceive(member);
-            string hp = dead ? "Fallen" : blocked ? "Max stack" : $"{member.Health.CurrentHP} / {member.Health.MaxHP} HP";
-            var button = CreateCard(member.Data, hp, dead || blocked);
-            button.interactable = !dead && !blocked;
+            bool blocked = !dead && (deadOnly || (canReceive != null && !canReceive(member)));
+            string hp = dead ? (deadOnly ? "Fallen — revive" : "Fallen") : deadOnly ? "Alive" : blocked ? "Max stack" : $"{member.Health.CurrentHP} / {member.Health.MaxHP} HP";
+            bool unusable = deadOnly ? !dead : (dead || blocked);
+            var button = CreateCard(member.Data, hp, !deadOnly && dead || unusable);
+            button.interactable = !unusable;
             button.onClick.AddListener(() => Pick(captured));
         }
 

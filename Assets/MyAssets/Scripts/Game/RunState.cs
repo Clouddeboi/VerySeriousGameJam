@@ -57,6 +57,11 @@ public class CharacterRunState
     public int MaxHPBonus;
     public float DamageBonusPercent;
 
+    // Permanent stat trades from Sacrifice rooms (fractions: 0.35 = +35%, -0.5 = -50%)
+    public float SacrificeMaxHP;
+    public float SacrificeDamage;
+    public float SacrificeDefense;
+
     // Unique items owned by this character (duplicates allowed unless the item has a max stack)
     public readonly List<UniqueItemSO> Items = new List<UniqueItemSO>();
     public float LeechHPFraction;     // permanent max HP gained from kills (Jar of Leeches)

@@ -179,6 +179,21 @@ public class PartyManager : MonoBehaviour
             if (m != null) m.Health.Heal(m.Health.MaxHP);
     }
 
+    public bool HasDeadMember()
+    {
+        foreach (var m in ActiveMembers)
+            if (m != null && m.Health.IsDead) return true;
+        return false;
+    }
+
+    // Full HP, 1 enemy round of immunity. Shows the sprite and bars again.
+    public void Revive(PartyMember member)
+    {
+        if (member == null || !member.Health.IsDead) return;
+        member.Health.Revive(1);
+        member.OnRevived();
+    }
+
     public Health GetActiveHealth() => ActiveMember?.Health;
 
     public PartyMember GetLowestHPMember()

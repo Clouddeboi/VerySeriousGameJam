@@ -980,6 +980,8 @@ MonoBehaviour:
   LayoutController: {fileID: 1174147498}
   Transition: {fileID: 911154992}
   Recruitment: {fileID: 0}
+  Sacrifice: {fileID: 0}
+  Blessing: {fileID: 0}
 --- !u!1 &64723256
 GameObject:
   m_ObjectHideFlags: 0
@@ -9429,6 +9431,8 @@ MonoBehaviour:
   BossIcon: {fileID: 21300000, guid: 6cf43c170343ec949945b1f465ef45d5, type: 2}
   MidBossIcon: {fileID: 21300000, guid: 549cac9b0a7f41d49a0ec7aba739c0ae, type: 2}
   RecruitmentIcon: {fileID: 21300000, guid: a3683553efdf81f46b81e45892ce5122, type: 2}
+  SacrificeIcon: {fileID: 21300000, guid: 555d83b02b6b51a4796a1904bfc87081, type: 2}
+  BlessingIcon: {fileID: 21300000, guid: 19b2fdcd1cbcbb24b8e59723aedf0735, type: 2}
 --- !u!1 &1111269860
 GameObject:
   m_ObjectHideFlags: 0

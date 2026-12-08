@@ -27,6 +27,8 @@ public class MapNodeButton : MonoBehaviour
     {
         MapNodeType.MidBoss => "Mini-Boss",
         MapNodeType.Recruitment => "Recruitment",
+        MapNodeType.Sacrifice => "Sacrifice Altar",
+        MapNodeType.Blessing => "Blessing Altar",
         _ => n.Type.ToString()
     };
 

@@ -22,4 +22,8 @@ public class MapSectionConfigSO : ScriptableObject
     public float EliteWeight = 15f;
     public float ShopWeight = 15f;
     public float RecruitmentWeight = 10f;
+    [Tooltip("Only used in the final section of a floor (just before the boss), so sacrifices never appear early.")]
+    public float SacrificeWeight = 10f;
+    [Tooltip("Final section only, and at most one Blessing Altar per floor.")]
+    public float BlessingWeight = 10f;
 }

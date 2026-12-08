@@ -71,19 +71,20 @@ public static class ItemEffects
     public static int MaxHP(Character c)
     {
         var state = RunState.Current.GetCharacter(c);
-        float pct = 1f + SumItems(state.Items, ItemEffectType.MaxHPPercent) + state.LeechHPFraction;
+        float pct = 1f + SumItems(state.Items, ItemEffectType.MaxHPPercent) + state.LeechHPFraction + state.SacrificeMaxHP;
         return Mathf.Max(1, Mathf.RoundToInt(c.MaxHP * Mathf.Max(0.1f, pct))) + state.MaxHPBonus;
     }
 
     public static float DamageMultiplier(Character c)
     {
         var state = RunState.Current.GetCharacter(c);
-        float bonus = SumItems(state.Items, ItemEffectType.DamageBonus)
+        float bonus = SumItems(state.Items, ItemEffectType.DamageBonus) + state.SacrificeDamage
             + state.DaggerStreak * SumItems(state.Items, ItemEffectType.DamagePerHitStreak);
         return Mathf.Max(0f, c.DamageMultiplier + bonus);
     }
 
-    public static float Defense(Character c) => c.BaseDefense + Sum(c, ItemEffectType.DefenseBonus);
+    public static float Defense(Character c)
+        => c.BaseDefense + Sum(c, ItemEffectType.DefenseBonus) + (RunState.Current.GetCharacter(c)?.SacrificeDefense ?? 0f);
 
     // Re-applies max HP after items or kills change it, without healing the member
     public static void RefreshMaxHP(PartyMember member)
