@@ -203,7 +203,7 @@ public class PartyPanel : MonoBehaviour
             }
             if (w <= 0f) continue;
             if (sb.Length > 0) sb.Append(sep);
-            sb.Append($"{name(reel.SymbolAt(i))} {w / total * 100f:0}%");
+            sb.Append($"{name(reel.SymbolAt(i))} {w / total * 100f:0.#}%");
         }
         return sb.Length > 0 ? sb.ToString() : "-";
     }
@@ -328,13 +328,7 @@ public class PartyPanel : MonoBehaviour
     {
         float size = Theme.PartyItemIconSize;
         var holder = RuntimeUI.CreatePanel(grid, "Item_" + item.ItemName, Theme.GetRarityColor(item.Rarity));
-        TooltipTarget.Attach(holder.gameObject, () => new TooltipData
-        {
-            Title = item.ItemName,
-            Icon = item.Icon,
-            TitleColor = Theme.GetRarityColor(item.Rarity),
-            Description = item.EffectDescription
-        });
+        TooltipTarget.Attach(holder.gameObject, item.BuildTooltip);
 
         var icon = RuntimeUI.CreatePanel(holder, "Icon", item.Icon != null ? Color.white : new Color(0.1f, 0.1f, 0.1f, 1f));
         RuntimeUI.Stretch(icon);

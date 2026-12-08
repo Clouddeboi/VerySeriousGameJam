@@ -19,6 +19,12 @@ public class ShopItemButton : MonoBehaviour
         onClick = callback;
         NameText.text = item.Reward.DisplayName;
         PriceText.text = $"{item.Price}g";
+        TooltipTarget.Attach(gameObject, () =>
+        {
+            var tip = RewardChoiceButton.RewardTip(item.Reward);
+            tip.Values = $"Price: {item.Price}g";
+            return tip;
+        });
 
         if (item.Reward.Icon != null)
             ButtonImage.sprite = item.Reward.Icon;

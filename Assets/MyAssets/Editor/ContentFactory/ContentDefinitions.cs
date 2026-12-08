@@ -198,6 +198,7 @@ namespace CasinoDungeon.ContentFactory
     {
         public string description;
         public string effectDescription;      // plain-language effect text for tooltips
+        public string conditionText;          // activation requirement, shown as its own tooltip section
         public string rarity;                 // Rarity enum name
         public int maxStack;                  // 0 = unlimited
         public ItemEffectDef[] effects;

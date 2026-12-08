@@ -20,6 +20,7 @@ public class RewardChoiceButton : MonoBehaviour
         onClick = callback;
         NameText.text = data.DisplayName;
         SetBorder(null);
+        TooltipTarget.Attach(gameObject, () => RewardTip(data));
 
         if (data.Icon != null)
             ButtonImage.sprite = data.Icon;
@@ -33,6 +34,7 @@ public class RewardChoiceButton : MonoBehaviour
         var theme = UITheme.Instance;
         NameText.text = $"{item.ItemName}\n<size={theme.ItemEffectTextPercent:0}%>{item.EffectDescription}</size>";
         SetBorder(item);
+        TooltipTarget.Attach(gameObject, item.BuildTooltip);
 
         if (item.Icon != null)
             ButtonImage.sprite = item.Icon;
@@ -40,6 +42,23 @@ public class RewardChoiceButton : MonoBehaviour
         Button.onClick.RemoveAllListeners();
         Button.onClick.AddListener(() => callback?.Invoke(item));
     }
+
+    public static TooltipData RewardTip(RewardData r)
+    {
+        string text = r.Type switch
+        {
+            RewardType.Gold => $"Gain {r.GoldAmount} gold",
+            RewardType.Heal => $"Heal {r.HealAmount} HP",
+            _ => $"{Target(r)} weight {r.WeightDelta:+0.##;-0.##}%"
+        };
+        return new TooltipData { Title = r.DisplayName, Icon = r.Icon, Description = text,
+            Values = r.NeedsTarget ? "Choose a party member" : "Applies to the whole party" };
+    }
+
+    private static string Target(RewardData r)
+        => r.TargetElement != null ? r.TargetElement.DisplayName
+         : r.TargetModifier != null ? r.TargetModifier.DisplayName
+         : r.TargetWeapon != null ? r.TargetWeapon.DisplayName : "Reel";
 
     // Rarity border for items; hidden again for ordinary rewards
     private void SetBorder(UniqueItemSO item)

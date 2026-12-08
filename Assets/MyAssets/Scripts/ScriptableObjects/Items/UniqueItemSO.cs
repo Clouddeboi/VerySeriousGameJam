@@ -8,6 +8,8 @@ public class UniqueItemSO : ScriptableObject
     public string ItemName;
     [TextArea] public string Description;
     [TextArea] public string EffectDescription;
+    [Tooltip("Shown in its own tooltip section, e.g. 'Activates when hit for more than 20 damage'. Leave empty for unconditional items.")]
+    [TextArea] public string ConditionText;
     public Sprite Icon;
     public Rarity Rarity;
 
@@ -15,6 +17,16 @@ public class UniqueItemSO : ScriptableObject
     public int MaxStack;
 
     public ItemEffect[] Effects;
+
+    public TooltipData BuildTooltip() => new TooltipData
+    {
+        Title = ItemName,
+        Icon = Icon,
+        TitleColor = UITheme.Instance.GetRarityColor(Rarity),
+        Description = string.IsNullOrEmpty(Description) ? EffectDescription : Description + "\n\n" + EffectDescription,
+        Condition = ConditionText,
+        Values = MaxStack > 0 ? $"{Rarity} - max {MaxStack} per character" : Rarity.ToString()
+    };
 }
 
 // One generic effect slot: which fields matter depends on Type (see ItemEffectType)

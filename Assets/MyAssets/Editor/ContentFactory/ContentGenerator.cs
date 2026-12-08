@@ -488,6 +488,7 @@ namespace CasinoDungeon.ContentFactory
                 Set(so, d.id, "ItemName", d.displayName);
                 Set(so, d.id, "Description", d.description);
                 Set(so, d.id, "EffectDescription", d.effectDescription);
+                Set(so, d.id, "ConditionText", d.conditionText);
                 SetEnum(so, d.id, "Rarity", d.rarity);
                 Set(so, d.id, "MaxStack", d.maxStack);
                 var fx = d.effects ?? new ItemEffectDef[0];
