@@ -37,7 +37,7 @@ public class Reel<T>
         for (int i = 0; i < symbols.Length; i++)
         {
             cumulative += weights[i];
-            if (roll <= cumulative)
+            if (weights[i] > 0f && roll <= cumulative)
             {
                 LastResult = symbols[i];
                 return LastResult;
@@ -63,25 +63,36 @@ public class Reel<T>
 
         if (targetIndex == -1) return;
 
-        int othersCount = symbols.Length - 1;
-        if (othersCount <= 0)
+        // Others absorb the opposite change evenly. They never go below 0, any shortfall is
+        // passed on to the others that still have weight, so the reel total stays constant.
+        float applied = Mathf.Max(delta, -weights[targetIndex]);
+        weights[targetIndex] += applied;
+        float remaining = -applied;
+
+        for (int pass = 0; pass < symbols.Length && Mathf.Abs(remaining) > 0.0001f; pass++)
         {
-            weights[targetIndex] = Mathf.Max(0f, weights[targetIndex] + delta);
-            return;
+            int count = 0;
+            for (int i = 0; i < symbols.Length; i++)
+                if (i != targetIndex && !IsExempt(symbols[i]) && (remaining > 0f || weights[i] > 0f)) count++;
+            if (count == 0) break;
+
+            float share = remaining / count;
+            remaining = 0f;
+            for (int i = 0; i < symbols.Length; i++)
+            {
+                if (i == targetIndex || IsExempt(symbols[i])) continue;
+                if (share < 0f && weights[i] <= 0f) continue;
+                float next = weights[i] + share;
+                if (next < 0f) { remaining += next; next = 0f; }
+                weights[i] = next;
+            }
         }
 
-        float deltaPerOther = delta / othersCount;
-
-        weights[targetIndex] = Mathf.Max(0f, weights[targetIndex] + delta);
-
-        for (int i = 0; i < symbols.Length; i++)
-        {
-            if (i == targetIndex) continue;
-            weights[i] = Mathf.Max(0f, weights[i] - deltaPerOther);
-        }
-
-        Debug.Log($"[Reel] {symbol} +{delta}, others -{deltaPerOther} each");
+        // Nobody else could absorb it: give the leftover back so the total never changes
+        if (remaining < -0.0001f) weights[targetIndex] += remaining;
     }
+
+    private static bool IsExempt(T symbol) => symbol is ModifierSymbol m && m.OneShot;
 
     // Read-only views used by UI (party panel, tooltips)
     public int Count => symbols.Length;

@@ -78,6 +78,16 @@ namespace CasinoDungeon.ContentFactory
                 if (existing != null) existing.weight = e.weight;
                 else result.Add(new ReelEntryDef { symbolId = e.symbolId, weight = e.weight });
             }
+
+            // Character reels list every symbol of the type (missing ones at weight 0), so reward weight changes can always apply
+            if (!reel.isTemplate)
+            {
+                var template = Array.Find(Reels, r => r.isTemplate && r.reelType == reel.reelType && r.entries != null);
+                if (template != null)
+                    foreach (var e in template.entries)
+                        if (!result.Exists(x => x.symbolId == e.symbolId))
+                            result.Add(new ReelEntryDef { symbolId = e.symbolId, weight = 0f });
+            }
             return result;
         }
 

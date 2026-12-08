@@ -117,6 +117,28 @@ public class UITheme : ScriptableObject
     [Tooltip("Reel odds text shrinks down to this size if a list doesn't fit.")]
     public float PartyReelMinSize = 10f;
     public Color PartyDeadTextColor = new Color(0.6f, 0.6f, 0.6f, 1f);
+    public Color PartyGainColor = new Color(0.35f, 0.85f, 0.4f, 1f);
+    public Color PartyLossColor = new Color(0.9f, 0.3f, 0.3f, 1f);
+
+    [Header("Tooltips (shared by every tooltip in the game)")]
+    [Tooltip("Seconds the pointer must rest on an element before its tooltip shows.")]
+    public float TooltipDelay = 0.15f;
+    [Tooltip("Empty = theme font.")]
+    public TMP_FontAsset TooltipFont;
+    public Sprite TooltipBackgroundSprite;
+    public Color TooltipBackgroundColor = new Color(0.05f, 0.05f, 0.08f, 0.95f);
+    public float TooltipWidth = 420f;
+    public float TooltipPadding = 14f;
+    [Tooltip("Distance from the cursor to the tooltip's corner.")]
+    public Vector2 TooltipOffset = new Vector2(24f, 24f);
+    public float TooltipIconSize = 48f;
+    public float TooltipTitleSize = 30f;
+    public float TooltipBodySize = 22f;
+    public Color TooltipTitleColor = Color.white;
+    public Color TooltipValuesColor = new Color(0.6f, 0.9f, 0.6f, 1f);
+    public Color TooltipDurationColor = new Color(0.9f, 0.8f, 0.4f, 1f);
+    public Color TooltipConditionColor = new Color(0.7f, 0.8f, 1f, 1f);
+    public string TooltipConditionLabel = "Condition:";
 
     [Header("Shop reroll button")]
     [Tooltip("{0} is replaced with the current cost.")]

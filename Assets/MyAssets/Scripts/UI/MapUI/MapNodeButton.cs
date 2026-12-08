@@ -17,10 +17,18 @@ public class MapNodeButton : MonoBehaviour
     {
         node = mapNode;
         IconImage.sprite = icon;
+        TooltipTarget.Attach(gameObject, () => new TooltipData { Title = RoomName(node) });
 
         Button.onClick.RemoveAllListeners();
         Button.onClick.AddListener(() => onClick?.Invoke());
     }
+
+    private static string RoomName(MapNode n) => n.Type switch
+    {
+        MapNodeType.MidBoss => "Mini-Boss",
+        MapNodeType.Recruitment => "Recruitment",
+        _ => n.Type.ToString()
+    };
 
     public void SetAvailability(bool available, bool visited)
     {

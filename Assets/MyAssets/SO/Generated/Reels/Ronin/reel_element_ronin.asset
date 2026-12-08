@@ -21,3 +21,11 @@ MonoBehaviour:
     Weight: 10
   - Symbol: {fileID: 11400000, guid: cf307215e093f73428b8f14aa3fc12e4, type: 2}
     Weight: 30
+  - Symbol: {fileID: 11400000, guid: 62708b2ba8185a247aff1a7b47521290, type: 2}
+    Weight: 0
+  - Symbol: {fileID: 11400000, guid: f52d0d18d7532f44381ce5a4ab5593a1, type: 2}
+    Weight: 0
+  - Symbol: {fileID: 11400000, guid: 3f764f8ea5aae2b479a286cde1c35c76, type: 2}
+    Weight: 0
+  - Symbol: {fileID: 11400000, guid: 6c7a3bb2e4a74784fb46f4354026b3e5, type: 2}
+    Weight: 0

@@ -15,6 +15,7 @@ public class EnemyClickTarget : MonoBehaviour
 
     private void Start()
     {
+        WorldTooltipTarget.Attach(gameObject, BuildTooltip);
         Enemy.Health.OnDeath += () =>
         {
             if (HoverIndicator != null) HoverIndicator.SetActive(false);
@@ -84,6 +85,25 @@ public class EnemyClickTarget : MonoBehaviour
             new Vector3(max.x, max.y, 0f), new Vector3(max.x, min.y, 0f)
         });
     }
+    private TooltipData BuildTooltip()
+    {
+        if (Enemy.Health.IsDead || Enemy.Data == null) return default;
+
+        var types = new System.Collections.Generic.List<string>();
+        if (Enemy.Data.Types != null)
+            foreach (var t in Enemy.Data.Types)
+                if (t != null) types.Add(t.TypeName);
+
+        return new TooltipData
+        {
+            Title = Enemy.Data.EnemyName,
+            Icon = Enemy.Data.Portrait,
+            Description = $"HP: {Enemy.Health.CurrentHP}/{Enemy.Health.MaxHP}\n"
+                + $"Type: {(types.Count > 0 ? string.Join(", ", types) : "None")}\n"
+                + $"Tier: {Enemy.Tier}"
+        };
+    }
+
     private void OnMouseDown()
     {
         if (Enemy.Health.IsDead) return;

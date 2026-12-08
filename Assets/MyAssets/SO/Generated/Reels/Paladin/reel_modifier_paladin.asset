@@ -25,3 +25,9 @@ MonoBehaviour:
     Weight: 5
   - Symbol: {fileID: 11400000, guid: 4c9a67eb12dd00745b5fd5d279fd81c4, type: 2}
     Weight: 4.75
+  - Symbol: {fileID: 11400000, guid: 271e50c98143a7f4da9e0da05c0c905e, type: 2}
+    Weight: 0
+  - Symbol: {fileID: 11400000, guid: 24131ded9a675a74d98ae0ad4a7bf61d, type: 2}
+    Weight: 0
+  - Symbol: {fileID: 11400000, guid: ffcec3a146ef26549af9879aee04ece7, type: 2}
+    Weight: 0

@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // All unique-item rules live here as plain static helpers. Items are stored per character in
-// CharacterRunState; every bonus is computed from the owned items, so removing an item removes its effect.
+// CharacterRunState, every bonus is computed from the owned items, so removing an item removes its effect.
 // Percent bonuses from multiple copies add together.
 public static class ItemEffects
 {
