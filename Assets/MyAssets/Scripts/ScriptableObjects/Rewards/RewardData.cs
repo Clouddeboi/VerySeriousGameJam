@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public enum RewardType { Gold, WeightAdjustment, Heal }
+public enum RewardType { Gold, WeightAdjustment, Heal, Item, Revive }
 
 // Party = applies to everyone. Character = the player picks one recipient.
 public enum RewardScope { Character, Party }
@@ -28,4 +28,7 @@ public class RewardData : ScriptableObject
 
     [Header("Heal")]
     public int HealAmount;
+
+    [Header("Item (Black Market stock; Revive needs no data)")]
+    public UniqueItemSO Item;
 }

@@ -7,5 +7,6 @@ public enum MapNodeType
     Recruitment,
     MidBoss,
     Sacrifice,
-    Blessing
+    Blessing,
+    BlackMarket
 }

@@ -982,6 +982,9 @@ MonoBehaviour:
   Recruitment: {fileID: 0}
   Sacrifice: {fileID: 0}
   Blessing: {fileID: 0}
+  AmbushChance: 1
+  AmbushRoom: {fileID: 11400000, guid: 7de0a5a5daab39e448a348cf640dbcea, type: 2}
+  Ambush: {fileID: 0}
 --- !u!1 &64723256
 GameObject:
   m_ObjectHideFlags: 0
@@ -7103,7 +7106,6 @@ MonoBehaviour:
   - {fileID: 8300000, guid: ab2d2eca4de67a8429127ed575bd1f9a, type: 3}
   - {fileID: 8300000, guid: 863ec173cad067446acde262d64770aa, type: 3}
   - {fileID: 8300000, guid: 2f7fd37bc9994b54281d1b79a8a3fa8f, type: 3}
-  - {fileID: 8300000, guid: 701a2e2b4a61bb24aafffb2f0a522dd3, type: 3}
   - {fileID: 8300000, guid: 3cb7511e210f26e438d238d0985b0d11, type: 3}
   - {fileID: 8300000, guid: 9eb1f1be1cee00442a22d93ea940b50b, type: 3}
   - {fileID: 8300000, guid: de2ee185875139243be3b8ab148b63d7, type: 3}
@@ -7112,6 +7114,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 11873d672d92d8245a3fca26ab1a0850, type: 3}
   - {fileID: 8300000, guid: d5723e1c87df8244f92f38ad969c7a4e, type: 3}
   bossMusic: {fileID: 8300000, guid: eb7226d3ff8b0824688d389f1dd29ccf, type: 3}
+  ambushMusic: {fileID: 8300000, guid: 701a2e2b4a61bb24aafffb2f0a522dd3, type: 3}
   slotReelSpin: {fileID: 8300000, guid: df6b3877029547d428e2655ba13f0cd6, type: 3}
   slotResultShown: {fileID: 8300000, guid: 57ef8e4e8d3673a4ba4bcd2678962085, type: 3}
   playerAttack: {fileID: 8300000, guid: 86ea7c045af840142bb75f4fe19acafc, type: 3}
@@ -7972,6 +7975,11 @@ MonoBehaviour:
   ItemCount: 6
   RerollBaseCost: 10
   RerollCostMultiplier: 1.25
+  BlackMarketItemCount: 3
+  BlackMarketBasePrices: 1400000019000000230000003c00000064000000
+  PhoenixTearBasePrice: 150
+  BlackMarketPriceMultiplier: 2
+  BlackMarketRerollMultiplier: 2
 --- !u!1 &954651420
 GameObject:
   m_ObjectHideFlags: 0
@@ -9433,6 +9441,7 @@ MonoBehaviour:
   RecruitmentIcon: {fileID: 21300000, guid: a3683553efdf81f46b81e45892ce5122, type: 2}
   SacrificeIcon: {fileID: 21300000, guid: 555d83b02b6b51a4796a1904bfc87081, type: 2}
   BlessingIcon: {fileID: 21300000, guid: 19b2fdcd1cbcbb24b8e59723aedf0735, type: 2}
+  BlackMarketIcon: {fileID: 21300000, guid: 23c2944ae46eccb4fa5d35dce9ec38e8, type: 2}
 --- !u!1 &1111269860
 GameObject:
   m_ObjectHideFlags: 0

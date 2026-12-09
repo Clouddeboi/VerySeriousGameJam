@@ -8,5 +8,6 @@ public enum RoomType
     Recruitment,
     MiniBoss,
     Sacrifice,
-    Blessing
+    Blessing,
+    BlackMarket
 }

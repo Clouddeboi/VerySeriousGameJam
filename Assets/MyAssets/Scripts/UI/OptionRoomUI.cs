@@ -30,6 +30,16 @@ public abstract class OptionRoomUI : MonoBehaviour
             Theme.RoomOptionFontSize, null, UISound.Select);
     }
 
+    protected Image AddImage(Vector2 size)
+    {
+        var rt = RuntimeUI.CreatePanel(list, "Image", Color.white);
+        rt.sizeDelta = size;
+        var img = rt.GetComponent<Image>();
+        img.preserveAspect = true;
+        img.raycastTarget = false;
+        return img;
+    }
+
     protected void AddLeave()
     {
         var leave = RuntimeUI.CreateButton(list, Theme.RoomLeaveLabel, Theme.RoomLeaveButtonSize, Theme.RoomLeaveColor,

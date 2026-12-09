@@ -22,7 +22,7 @@ public class ShopItemButton : MonoBehaviour
         TooltipTarget.Attach(gameObject, () =>
         {
             var tip = RewardChoiceButton.RewardTip(item.Reward);
-            tip.Values = $"Price: {item.Price}g";
+            tip.Values = string.IsNullOrEmpty(tip.Values) ? $"Price: {item.Price}g" : $"{tip.Values}\nPrice: {item.Price}g";
             return tip;
         });
 

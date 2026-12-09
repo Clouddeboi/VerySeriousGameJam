@@ -86,6 +86,26 @@ public class UITheme : ScriptableObject
     public string ReviveOptionLabel = "Revive a fallen member\n<size=60%>Returns at full HP with 1 round of immunity</size>";
     public string RevivePickerLabel = "Revive";
 
+    [Header("Ambush coin flip")]
+    public string AmbushTitle = "Ambush?";
+    public string AmbushSubtitle = "Call the coin. Guess wrong and you are ambushed.";
+    public string HeadsLabel = "Heads";
+    public string TailsLabel = "Tails";
+    public string AmbushWinTitle = "Lucky call!";
+    public string AmbushWinSubtitle = "The ambush never comes.";
+    public string AmbushLoseTitle = "Ambushed!";
+    public string AmbushLoseSubtitle = "An elite and three of its allies attack.";
+    public string AmbushContinueLabel = "Continue";
+    public string AmbushFlippingTitle = "Flipping...";
+    public Sprite CoinHeadsSprite;
+    public Sprite CoinTailsSprite;
+    public Vector2 CoinSize = new Vector2(250f, 250f);
+    [Tooltip("Seconds the coin spins before landing")]
+    public float CoinSpinDuration = 1.2f;
+    [Tooltip("Seconds between coin face swaps (like the reel spin)")]
+    public float CoinFrameInterval = 0.07f;
+    public float CoinResultPause = 0.4f;
+
     [Header("Reward character picker (room rewards and shop)")]
     [Tooltip("Optional full-screen background. Empty = flat colour.")]
     public Sprite PickerBackgroundSprite;

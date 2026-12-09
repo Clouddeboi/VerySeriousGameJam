@@ -28,6 +28,7 @@ MonoBehaviour:
   CombatWeight: 40
   EliteWeight: 30
   ShopWeight: 15
-  RecruitmentWeight: 15
+  RecruitmentWeight: 10
   SacrificeWeight: 0
   BlessingWeight: 0
+  BlackMarketWeight: 5

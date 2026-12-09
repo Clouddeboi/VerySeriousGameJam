@@ -96,7 +96,13 @@ public class ShopUI : MonoBehaviour
         if (!shop.CanAfford(item)) return;
 
         // Pick the recipient first, so backing out never costs gold
-        if (item.Reward.NeedsTarget)
+        var reward = item.Reward;
+        if (reward.Type == RewardType.Item)
+            shop.RewardSystem.ChooseTarget(reward.DisplayName, member => CompletePurchase(item, member), null,
+                member => ItemEffects.CanAdd(member.Data, reward.Item));
+        else if (reward.Type == RewardType.Revive)
+            shop.RewardSystem.ChooseTarget(reward.DisplayName, member => CompletePurchase(item, member), null, null, true);
+        else if (reward.NeedsTarget)
             shop.RewardSystem.ChooseTarget(item.Reward, member => CompletePurchase(item, member));
         else
             CompletePurchase(item, null);

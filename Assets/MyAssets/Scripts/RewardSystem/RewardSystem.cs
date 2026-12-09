@@ -15,8 +15,8 @@ public class RewardSystem : MonoBehaviour
     public void ChooseTarget(RewardData reward, Action<PartyMember> picked, Action cancelled = null)
         => targetPicker.Open(reward, picked, cancelled);
 
-    public void ChooseTarget(string rewardName, Action<PartyMember> picked, Action cancelled, Func<PartyMember, bool> canReceive)
-        => targetPicker.Open(rewardName, picked, cancelled, canReceive);
+    public void ChooseTarget(string rewardName, Action<PartyMember> picked, Action cancelled, Func<PartyMember, bool> canReceive, bool deadOnly = false)
+        => targetPicker.Open(rewardName, picked, cancelled, canReceive, deadOnly);
 
     public List<RewardData> GenerateChoices(int count = 3)
     {
@@ -129,7 +129,7 @@ public class RewardSystem : MonoBehaviour
         return result;
     }
 
-    private static bool AnyLivingMemberCanTake(UniqueItemSO item)
+    public static bool AnyLivingMemberCanTake(UniqueItemSO item)
     {
         foreach (var m in PartyManager.Instance.ActiveMembers)
             if (m != null && !m.Health.IsDead && ItemEffects.CanAdd(m.Data, item)) return true;
@@ -152,6 +152,18 @@ public class RewardSystem : MonoBehaviour
                     Debug.Log($"[Reward] Healed {healTarget.Data.CharacterName} " +
                         $"for {reward.HealAmount}");
                 }
+                break;
+
+            case RewardType.Item:
+                if (target != null && reward.Item != null)
+                {
+                    ItemEffects.Add(target.Data, reward.Item, SlotMachine);
+                    ItemEffects.RefreshMaxHP(target);
+                }
+                break;
+
+            case RewardType.Revive:
+                PartyManager.Instance.Revive(target);
                 break;
 
             case RewardType.WeightAdjustment:

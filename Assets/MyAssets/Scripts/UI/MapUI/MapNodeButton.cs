@@ -29,6 +29,7 @@ public class MapNodeButton : MonoBehaviour
         MapNodeType.Recruitment => "Recruitment",
         MapNodeType.Sacrifice => "Sacrifice Altar",
         MapNodeType.Blessing => "Blessing Altar",
+        MapNodeType.BlackMarket => "Black Market",
         _ => n.Type.ToString()
     };
 

@@ -26,4 +26,6 @@ public class MapSectionConfigSO : ScriptableObject
     public float SacrificeWeight = 10f;
     [Tooltip("Final section only, and at most one Blessing Altar per floor.")]
     public float BlessingWeight = 10f;
+    [Tooltip("Final section only, at most one Black Market per floor. Uses a Shop room's layout.")]
+    public float BlackMarketWeight = 10f;
 }

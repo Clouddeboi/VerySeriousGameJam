@@ -12,6 +12,8 @@ public class AudioManager : MonoBehaviour
     [Tooltip("Shuffled and played one after another")]
     [SerializeField] private AudioClip[] backgroundTracks;
     [SerializeField] private AudioClip bossMusic;
+    [Tooltip("Plays during the coin flip and the ambush fight")]
+    [SerializeField] private AudioClip ambushMusic;
 
     [Header("---SFX Clips---")]
     [SerializeField] private AudioClip slotReelSpin;
@@ -57,12 +59,16 @@ public class AudioManager : MonoBehaviour
         PlayNextTrack();
     }
 
-    public void PlayBossMusic()
+    public void PlayBossMusic() => PlayLooped(bossMusic);
+
+    public void PlayAmbushMusic() => PlayLooped(ambushMusic);
+
+    private void PlayLooped(AudioClip clip)
     {
-        if (bossMusic == null) return;
+        if (clip == null) return;
         playlistActive = false;
         musicSource.Stop();
-        musicSource.clip = bossMusic;
+        musicSource.clip = clip;
         musicSource.loop = true;
         musicSource.Play();
     }

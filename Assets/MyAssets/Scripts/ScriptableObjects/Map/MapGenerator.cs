@@ -11,6 +11,7 @@ public class MapGenerator : MonoBehaviour
     {
         var allLayers = new List<List<MapNode>>();
         blessingPlaced = false;
+        marketPlaced = false;
         MapNode previousLayerNodesRoot = null;
         List<MapNode> previousLayer = null;
 
@@ -127,12 +128,14 @@ public class MapGenerator : MonoBehaviour
     }
 
     private bool blessingPlaced;
+    private bool marketPlaced;
 
     private MapNodeType PickNodeType(MapSectionConfigSO section, bool finalSection)
     {
         float sacrifice = finalSection ? section.SacrificeWeight : 0f;
         float blessing = finalSection && !blessingPlaced ? section.BlessingWeight : 0f;
-        float total = section.CombatWeight + section.EliteWeight + section.ShopWeight + section.RecruitmentWeight + sacrifice + blessing;
+        float market = finalSection && !marketPlaced && HasShopLayout(section) ? section.BlackMarketWeight : 0f;
+        float total = section.CombatWeight + section.EliteWeight + section.ShopWeight + section.RecruitmentWeight + sacrifice + blessing + market;
         float roll = Random.Range(0f, total);
 
         if (roll < section.CombatWeight) return MapNodeType.Combat;
@@ -148,10 +151,19 @@ public class MapGenerator : MonoBehaviour
         roll -= section.RecruitmentWeight;
 
         if (roll < sacrifice) return MapNodeType.Sacrifice;
+        roll -= sacrifice;
 
-        blessingPlaced = true;
-        return MapNodeType.Blessing;
+        if (roll < blessing)
+        {
+            blessingPlaced = true;
+            return MapNodeType.Blessing;
+        }
+
+        marketPlaced = true;
+        return MapNodeType.BlackMarket;
     }
+
+    private static bool HasShopLayout(MapSectionConfigSO s) => s.ShopRooms != null && s.ShopRooms.Length > 0;
 
     private RoomDataSO defaultRecruitmentRoom;
     private RoomDataSO defaultSacrificeRoom;
@@ -159,6 +171,15 @@ public class MapGenerator : MonoBehaviour
 
     private RoomDataSO PickRoom(MapSectionConfigSO section, MapNodeType type)
     {
+        if (type == MapNodeType.BlackMarket)
+        {
+            // Copy of a shop room so the layout is valid, but typed as a Black Market
+            var room = Instantiate(section.ShopRooms[Random.Range(0, section.ShopRooms.Length)]);
+            room.name = "Room_BlackMarket";
+            room.Type = RoomType.BlackMarket;
+            return room;
+        }
+
         if (type == MapNodeType.Blessing)
         {
             if (defaultBlessingRoom == null)

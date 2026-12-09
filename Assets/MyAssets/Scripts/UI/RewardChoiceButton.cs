@@ -45,10 +45,13 @@ public class RewardChoiceButton : MonoBehaviour
 
     public static TooltipData RewardTip(RewardData r)
     {
+        if (r.Type == RewardType.Item && r.Item != null) return r.Item.BuildTooltip();
+
         string text = r.Type switch
         {
             RewardType.Gold => $"Gain {r.GoldAmount} gold",
             RewardType.Heal => $"Heal {r.HealAmount} HP",
+            RewardType.Revive => "Revive a fallen party member at full HP with 1 round of immunity",
             _ => $"{Target(r)} weight {r.WeightDelta:+0.##;-0.##}%"
         };
         return new TooltipData { Title = r.DisplayName, Icon = r.Icon, Description = text,

@@ -13,6 +13,13 @@ public class RoomSystem : MonoBehaviour
     public SacrificeUI Sacrifice;
     public BlessingUI Blessing;
 
+    [Header("Dungeon Ambush")]
+    [Tooltip("Chance on entering a Combat, Elite or Shop room that the player must call a coin flip.")]
+    [Range(0f, 1f)] public float AmbushChance = 0.1f;
+    [Tooltip("Optional. Supplies the elite and regular enemy pools (and layout) for ambushes. Empty = use the room being entered, which then needs an Elite Pool.")]
+    public RoomDataSO AmbushRoom;
+    public AmbushUI Ambush;
+
     public System.Action OnRoomComplete;
     private System.Action pendingRoomComplete;
     private RoomType currentRoomType;
@@ -35,6 +42,44 @@ public class RoomSystem : MonoBehaviour
             Sacrifice = new GameObject("SacrificeUI").AddComponent<SacrificeUI>();
         if (Blessing == null)
             Blessing = new GameObject("BlessingUI").AddComponent<BlessingUI>();
+        if (Ambush == null)
+            Ambush = new GameObject("AmbushUI").AddComponent<AmbushUI>();
+    }
+
+    private RoomDataSO AmbushSource(RoomDataSO room)
+    {
+        var source = AmbushRoom != null ? AmbushRoom : room;
+        return source.ElitePool != null && source.ElitePool.Length > 0 ? source : null;
+    }
+
+    private bool RollsAmbush(RoomDataSO room)
+    {
+        bool eligible = room.Type == RoomType.Combat || room.Type == RoomType.Elite || room.Type == RoomType.Shop;
+        return eligible && AmbushSource(room) != null && Random.value < AmbushChance;
+    }
+
+    // One elite plus three regular enemies, then the original room carries on
+    private void StartAmbush(RoomDataSO room, System.Action continueRoom)
+    {
+        var ambushRoom = Instantiate(AmbushSource(room));
+        ambushRoom.Type = RoomType.Elite;
+        ambushRoom.BossCount = 0;
+        ambushRoom.EliteCount = 1;
+        ambushRoom.EnemyCount = 3;
+        if (ambushRoom.PossibleEnemies == null || ambushRoom.PossibleEnemies.Length == 0)
+            ambushRoom.PossibleEnemies = room.PossibleEnemies;
+
+        currentRoomType = RoomType.Elite;
+        goldAwarded = false;
+        LayoutController.ApplyLayout(ambushRoom.Layout != null ? ambushRoom.Layout : room.Layout);
+        pendingRoomComplete = () =>
+        {
+            currentRoomType = room.Type;
+            goldAwarded = false;
+            LayoutController.ApplyLayout(room.Layout);
+            continueRoom();
+        };
+        Combat.StartCombat(Spawner.SpawnForRoom(ambushRoom));
     }
 
     public void EnterRoom(RoomDataSO room, System.Action onComplete, System.Action onCovered = null)
@@ -50,6 +95,20 @@ public class RoomSystem : MonoBehaviour
             if (room.Type == RoomType.Boss) AudioManager.Instance.PlayBossMusic();
             else AudioManager.Instance.ResumePlaylist();
 
+            if (RollsAmbush(room))
+                Ambush.Open(won =>
+                {
+                    if (won) { AudioManager.Instance.ResumePlaylist(); RunRoom(room, onComplete); }
+                    else StartAmbush(room, () => { AudioManager.Instance.ResumePlaylist(); RunRoom(room, onComplete); });
+                });
+            else
+                RunRoom(room, onComplete);
+        });
+    }
+
+    private void RunRoom(RoomDataSO room, System.Action onComplete)
+    {
+        {
             if (room.Type == RoomType.Combat || room.Type == RoomType.Elite
                 || room.Type == RoomType.MiniBoss || room.Type == RoomType.Boss)
             {
@@ -69,6 +128,10 @@ public class RoomSystem : MonoBehaviour
             {
                 Blessing.Open(() => onComplete?.Invoke());
             }
+            else if (room.Type == RoomType.BlackMarket)
+            {
+                Shop.OpenBlackMarket(() => onComplete?.Invoke());
+            }
             else if (room.Type == RoomType.Shop)
             {
                 Shop.OpenShop(() => onComplete?.Invoke());
@@ -77,7 +140,7 @@ public class RoomSystem : MonoBehaviour
             {
                 onComplete?.Invoke();
             }
-        });
+        }
     }
 
     public void OnCombatVictory()
@@ -92,8 +155,9 @@ public class RoomSystem : MonoBehaviour
 
         Rewards.PresentChoices(gold, () =>
         {
-            pendingRoomComplete?.Invoke();
+            var done = pendingRoomComplete;
             pendingRoomComplete = null;
+            done?.Invoke();
         }, currentRoomType == RoomType.Elite || currentRoomType == RoomType.MiniBoss || currentRoomType == RoomType.Boss);
     }
 

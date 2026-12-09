@@ -17,12 +17,24 @@ public class ShopSystem : MonoBehaviour
 
     private int rerollCount;
     private bool boughtFromCurrentStock;
+    private bool blackMarket;
 
-    public int RerollCost => Mathf.RoundToInt(RerollBaseCost * Mathf.Pow(RerollCostMultiplier, rerollCount));
-    public bool CanReroll => !boughtFromCurrentStock && ShopPool != null && ShopPool.Length > 0 && Currency.Gold >= RerollCost;
+    [Header("Black Market (unique items of Epic rarity or above)")]
+    public int BlackMarketItemCount = 3;
+    [Tooltip("Base price per rarity: Common, Rare, Epic, Legendary, Mythical.")]
+    public int[] BlackMarketBasePrices = { 40, 60, 90, 150, 250 };
+    public int PhoenixTearBasePrice = 150;
+    public float BlackMarketPriceMultiplier = 2f;
+    public float BlackMarketRerollMultiplier = 2f;
+
+    private ShopItemSO phoenixTear;
+
+    public int RerollCost => Mathf.RoundToInt(RerollBaseCost * (blackMarket ? BlackMarketRerollMultiplier : 1f) * Mathf.Pow(RerollCostMultiplier, rerollCount));
+    public bool CanReroll => !boughtFromCurrentStock && (blackMarket || (ShopPool != null && ShopPool.Length > 0)) && Currency.Gold >= RerollCost;
 
     public List<ShopItemSO> GenerateStock(int count = -1)
     {
+        if (blackMarket) return GenerateBlackMarketStock();
         if (count < 0) count = ItemCount;
         var pool = new List<ShopItemSO>(ShopPool);
         var stock = new List<ShopItemSO>();
@@ -36,14 +48,58 @@ public class ShopSystem : MonoBehaviour
         return stock;
     }
 
-    public void OpenShop(System.Action onExit)
+    public void OpenShop(System.Action onExit) => Open(false, onExit);
+
+    public void OpenBlackMarket(System.Action onExit) => Open(true, onExit);
+
+    private void Open(bool market, System.Action onExit)
     {
-        Debug.Log($"[Shop] OpenShop called. Time: {Time.time}");
+        blackMarket = market;
         rerollCount = 0;
         boughtFromCurrentStock = false;
-        var stock = GenerateStock();
-        UI.Show(stock, this, onExit);
-        Debug.Log($"[Shop] UI.Show finished. Time: {Time.time}");
+        UI.Show(GenerateStock(), this, onExit);
+    }
+
+    // Phoenix Tear takes one slot while someone is dead; the rest are Epic+ items someone can still take
+    private List<ShopItemSO> GenerateBlackMarketStock()
+    {
+        var stock = new List<ShopItemSO>();
+        if (PartyManager.Instance.HasDeadMember())
+        {
+            if (phoenixTear == null)
+            {
+                var reward = ScriptableObject.CreateInstance<RewardData>();
+                reward.DisplayName = "Phoenix Tear";
+                reward.Type = RewardType.Revive;
+                phoenixTear = ScriptableObject.CreateInstance<ShopItemSO>();
+                phoenixTear.Reward = reward;
+                phoenixTear.Price = Mathf.RoundToInt(PhoenixTearBasePrice * BlackMarketPriceMultiplier);
+            }
+            stock.Add(phoenixTear);
+        }
+
+        var pool = new List<UniqueItemSO>();
+        if (RewardSystem.ItemPool != null)
+            foreach (var item in RewardSystem.ItemPool)
+                if (item != null && item.Rarity >= Rarity.Epic && RewardSystem.AnyLivingMemberCanTake(item)) pool.Add(item);
+
+        while (stock.Count < BlackMarketItemCount && pool.Count > 0)
+        {
+            int index = Random.Range(0, pool.Count);
+            var item = pool[index];
+            pool.RemoveAt(index);
+
+            var reward = ScriptableObject.CreateInstance<RewardData>();
+            reward.DisplayName = item.ItemName;
+            reward.Icon = item.Icon;
+            reward.Type = RewardType.Item;
+            reward.Item = item;
+            var entry = ScriptableObject.CreateInstance<ShopItemSO>();
+            entry.Reward = reward;
+            entry.Price = Mathf.RoundToInt(BlackMarketBasePrices[(int)item.Rarity] * BlackMarketPriceMultiplier);
+            stock.Add(entry);
+        }
+        return stock;
     }
 
     // Charges and replaces the whole stock in one synchronous step, so a double click can't pay twice
