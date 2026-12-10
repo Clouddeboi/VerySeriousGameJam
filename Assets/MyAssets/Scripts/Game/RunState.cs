@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEngine;
 
 public enum ReelKind { Weapon, Element, Modifier }
 
@@ -11,6 +12,12 @@ public class RunState
     public int Floor = 1;
     public float DifficultyMultiplier = 1f;
     public FloorConfigSO FloorConfig;
+
+    // Characters who died or were replaced this run; recruitment never offers them again
+    public readonly HashSet<Character> Retired = new HashSet<Character>();
+
+    public static int RecruitPrice(Character c) =>
+        Mathf.Max(0, Mathf.RoundToInt(c.RecruitCost * Current.DifficultyMultiplier));
     public int RoomsCleared;
 
     private readonly Dictionary<Character, CharacterRunState> characters =

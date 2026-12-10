@@ -129,7 +129,7 @@ public class RoomSystem : MonoBehaviour
             }
             else if (room.Type == RoomType.Recruitment)
             {
-                Recruitment.Open(() => onComplete?.Invoke());
+                Recruitment.Open(Rewards.Currency, () => onComplete?.Invoke());
             }
             else if (room.Type == RoomType.Sacrifice)
             {

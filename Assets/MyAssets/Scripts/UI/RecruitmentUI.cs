@@ -27,8 +27,12 @@ public class RecruitmentUI : MonoBehaviour
     private System.Action onClosed;
     private bool busy;
 
-    public void Open(System.Action onDone)
+    private CurrencySystem currency;
+    private int price;
+
+    public void Open(CurrencySystem currencySystem, System.Action onDone)
     {
+        currency = currencySystem;
         var roster = CharacterRoster.Instance;
         candidate = PickCandidate(roster);
         if (candidate == null)
@@ -47,8 +51,10 @@ public class RecruitmentUI : MonoBehaviour
 
         portrait.sprite = candidate.Portrait;
         portrait.enabled = candidate.Portrait != null;
+        price = RunState.RecruitPrice(candidate);
         infoText.text = RuntimeUI.DescribeCharacter(candidate);
-        titleText.text = "A traveller offers to join you";
+        titleText.text = $"A traveller offers to join you for {price} gold";
+        recruitButton.GetComponentInChildren<TMP_Text>().text = $"Recruit ({price}g)";
 
         recruitButton.interactable = true;
         leaveButton.interactable = true;
@@ -66,7 +72,7 @@ public class RecruitmentUI : MonoBehaviour
         var unlocked = new List<Character>();
         foreach (var c in roster.Characters)
         {
-            if (c == null || PartyManager.Instance.Contains(c)) continue;
+            if (c == null || PartyManager.Instance.Contains(c) || RunState.Current.Retired.Contains(c)) continue;
             (CharacterUnlocks.IsUnlocked(c) ? unlocked : locked).Add(c);
         }
 
@@ -165,6 +171,14 @@ public class RecruitmentUI : MonoBehaviour
     {
         if (busy) return;
 
+        if (currency == null || currency.Gold < price)
+        {
+            UISfx.Play(UISound.Error);
+            messageText.text = $"Not enough gold ({price} needed).";
+            messageText.color = Theme.WarningTextColor;
+            return;
+        }
+
         var party = PartyManager.Instance;
         if (!party.IsFull)
         {
@@ -234,6 +248,7 @@ public class RecruitmentUI : MonoBehaviour
             return;
         }
 
+        currency.SpendGold(price);
         UISfx.Play(successSound);
         CharacterUnlocks.Unlock(candidate);
         Close();

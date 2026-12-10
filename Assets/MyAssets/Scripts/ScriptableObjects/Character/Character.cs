@@ -13,6 +13,10 @@ public class Character : ScriptableObject
     [Header("Role")]
     public CharacterRoleSO Role;
 
+    [Header("Recruitment")]
+    [Tooltip("Gold to hire this character at floor multiplier x1; scaled by the current floor's difficulty multiplier")]
+    [Min(0)] public int RecruitCost = 100;
+
     [Header("Core Stats")]
     public int MaxHP = 50;
     public float DamageMultiplier = 1f;
@@ -23,7 +27,7 @@ public class Character : ScriptableObject
     [Header("Elemental Weakness (legacy single weakness, still honoured)")]
     public ElementType ElementalWeakness = ElementType.None;
 
-    [Header("Elemental Affinities (damage received; overrides the weakness above)")]
+    [Header("Elemental Affinities (damage received, overrides the weakness above)")]
     public ElementalAffinityEntry[] ElementalAffinities;
 
     [Header("Weapon Lock (optional — leave null for normal weapon reel)")]

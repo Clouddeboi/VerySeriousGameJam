@@ -16,10 +16,13 @@ MonoBehaviour:
   Description: Nobody quite knows why Steve is here, or what he's hoping to find.
     But if there's water somewhere in this dungeon, he might as well cast a line.
   Portrait: {fileID: 2909642678245802715, guid: f8adecbb5db6d2d41aa713e042d49a44, type: 3}
+  RewardCardPortrait: {fileID: 0}
   Role: {fileID: 11400000, guid: 7e4ed024855e2c24f9c0404372e3e942, type: 2}
+  RecruitCost: 75
   MaxHP: 65
   DamageMultiplier: 1.2
   HealMultiplier: 1.2
+  BaseDefense: 0
   ElementalWeakness: 0
   ElementalAffinities:
   - Element: 1

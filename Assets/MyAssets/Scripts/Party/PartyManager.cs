@@ -136,6 +136,7 @@ public class PartyManager : MonoBehaviour
         Destroy(old.gameObject);
         ActiveMembers.RemoveAt(index);
         RunState.Current.ClearCharacter(oldData);
+        RunState.Current.Retired.Add(oldData);
 
         SpawnMember(newCharacter, index, index);
         Debug.Log($"[Party] {oldData.CharacterName} replaced by {newCharacter.CharacterName}.");
@@ -216,6 +217,7 @@ public class PartyManager : MonoBehaviour
     private void HandleMemberDeath(PartyMember member)
     {
         Debug.Log($"[Party] {member.Data.CharacterName} died.");
+        RunState.Current.Retired.Add(member.Data);
     }
 
     private void ClearParty()

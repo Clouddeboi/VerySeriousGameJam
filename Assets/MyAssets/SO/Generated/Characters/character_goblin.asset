@@ -19,6 +19,7 @@ MonoBehaviour:
   Portrait: {fileID: 5310918253584652900, guid: f8adecbb5db6d2d41aa713e042d49a44, type: 3}
   RewardCardPortrait: {fileID: 0}
   Role: {fileID: 11400000, guid: 01279030102757f42a236dc5ca26dfab, type: 2}
+  RecruitCost: 75
   MaxHP: 75
   DamageMultiplier: 1.3
   HealMultiplier: 0.9

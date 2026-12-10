@@ -62,6 +62,19 @@ public class CombatStateMachine : MonoBehaviour
         Debug.Log($"[Combat] Combat started. {CurrentPartyMember?.Data.CharacterName}'s turn — select a target.");
     }
 
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Space)) PlayerSpinAndAttack();
+    }
+
+    // The previous target stays selected for the next turn so the player can spin straight away
+    private void KeepTargetIfAlive()
+    {
+        bool alive = CurrentTarget != null && !CurrentTarget.Health.IsDead && Enemies.Contains(CurrentTarget);
+        if (!alive) CurrentTarget = null;
+        CurrentState = alive ? CombatState.PlayerTurn : CombatState.SelectingTarget;
+    }
+
     public void SelectTarget(EnemyAI enemy)
     {
         if (CurrentState != CombatState.SelectingTarget && CurrentState != CombatState.PlayerTurn) return;
@@ -178,13 +191,12 @@ public class CombatStateMachine : MonoBehaviour
         else
         {
             BuffDebuff.DeferNewBuffTicks = false;
-            CurrentTarget = null;
+            KeepTargetIfAlive();
             LoadCurrentPartyMemberReels();
             SlotUI.RefreshLockIcons();
             SlotUI.ResetReelsToIdle();
-            CurrentState = CombatState.SelectingTarget;
             AudioManager.Instance.PlaySpinReady();
-            Debug.Log($"[Combat] {CurrentPartyMember?.Data.CharacterName}'s turn — select a target.");
+            Debug.Log($"[Combat] {CurrentPartyMember?.Data.CharacterName}'s turn.");
         }
     }
 
@@ -277,11 +289,10 @@ public class CombatStateMachine : MonoBehaviour
             yield break;
         }
 
-        CurrentTarget = null;
+        KeepTargetIfAlive();
         LoadCurrentPartyMemberReels();
         SlotUI.RefreshLockIcons();
         SlotUI.ResetReelsToIdle();
-        CurrentState = CombatState.SelectingTarget;
         AudioManager.Instance.PlaySpinReady();
         Debug.Log($"[Combat] New round. {CurrentPartyMember?.Data.CharacterName}'s turn — select a target.");
     }
