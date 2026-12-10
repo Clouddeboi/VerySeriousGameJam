@@ -982,7 +982,7 @@ MonoBehaviour:
   Recruitment: {fileID: 0}
   Sacrifice: {fileID: 0}
   Blessing: {fileID: 0}
-  AmbushChance: 1
+  AmbushChance: 0.1
   AmbushRoom: {fileID: 11400000, guid: 7de0a5a5daab39e448a348cf640dbcea, type: 2}
   Ambush: {fileID: 0}
 --- !u!1 &64723256
@@ -6809,6 +6809,10 @@ MonoBehaviour:
   UI: {fileID: 1085965163}
   Transition: {fileID: 911154992}
   Party: {fileID: 1895720439}
+  Floors:
+  - {fileID: 11400000, guid: 198a231aa30859a499fac71e1b53949a, type: 2}
+  - {fileID: 11400000, guid: 1cde87c79bd936c48b94b49e45b96183, type: 2}
+  - {fileID: 11400000, guid: 0e370c37e24235d45b742ee8ef667f37, type: 2}
 --- !u!1 &797804901
 GameObject:
   m_ObjectHideFlags: 0
@@ -14116,8 +14120,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PartyManager
   StartingCharacters:
   - {fileID: 11400000, guid: 302a08b991042fd4cbd6a67b557b281f, type: 2}
-  - {fileID: 11400000, guid: ca7a59d792c30914390a56d5b6a3448e, type: 2}
-  - {fileID: 11400000, guid: a31ffcc9e60a4c04f8bb80c86fee2d25, type: 2}
   CameraShake: {fileID: 519420033}
   BuffDebuff: {fileID: 906467901}
   TextSpawner: {fileID: 137101830}

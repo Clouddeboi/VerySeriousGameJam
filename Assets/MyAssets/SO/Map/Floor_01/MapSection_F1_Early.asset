@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45dd4e9f30b6268499a4daee5ab56297, type: 3}
+  m_Name: MapSection_F1_Early
+  m_EditorClassIdentifier: Assembly-CSharp::MapSectionConfigSO
+  SectionName: Tutorial
+  LayerCount: 4
+  MinNodesPerLayer: 2
+  MaxNodesPerLayer: 3
+  CombatRooms:
+  - {fileID: 11400000, guid: 14ef17f6762ba9740904e5bf084809cb, type: 2}
+  - {fileID: 11400000, guid: aea6cd9966d65194fa2ae1e8afbbdd6b, type: 2}
+  EliteRooms:
+  - {fileID: 11400000, guid: 0338b62178ab5b3418afb40ec53ca982, type: 2}
+  ShopRooms:
+  - {fileID: 11400000, guid: a8e08fbfa5dfa3742a03347871f81f64, type: 2}
+  RecruitmentRooms: []
+  CombatWeight: 1
+  EliteWeight: 1
+  ShopWeight: 1
+  RecruitmentWeight: 1
+  SacrificeWeight: 1
+  BlessingWeight: 1
+  BlackMarketWeight: 1

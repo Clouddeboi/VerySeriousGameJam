@@ -38,7 +38,7 @@ public class EnemyAIExecutor : MonoBehaviour
         {
             Debug.Log($"[EnemyAI] {actor.Data.EnemyName} attacks hostile {hostileEnemyTarget.Data.EnemyName}");
             DamageSystem.ResolveDamage(actor.Health, hostileEnemyTarget.Health,
-                actor.Data.AttackDamage, isEnemyAttack: false,
+                actor.AttackDamage, isEnemyAttack: false,
                 actor.Data.AttackElement, hostileEnemyTarget.Data);
             return;
         }
@@ -50,7 +50,7 @@ public class EnemyAIExecutor : MonoBehaviour
             return;
         }
 
-        Debug.Log($"[EnemyAI] {actor.Data.EnemyName} attacks {partyTarget.Data.CharacterName} for {actor.Data.AttackDamage}");
+        Debug.Log($"[EnemyAI] {actor.Data.EnemyName} attacks {partyTarget.Data.CharacterName} for {actor.AttackDamage}");
 
         bool immune = false;
         foreach (var type in actor.Data.Types)
@@ -68,7 +68,7 @@ public class EnemyAIExecutor : MonoBehaviour
         if (!immune)
         {
             DamageSystem.ResolveDamage(actor.Health, partyTarget.Health,
-                actor.Data.AttackDamage, isEnemyAttack: true,
+                actor.AttackDamage, isEnemyAttack: true,
                 actor.Data.AttackElement, targetCharacter: partyTarget.Data);
 
             PassiveHandler.HandlePlayerAttacked(partyTarget, actor,

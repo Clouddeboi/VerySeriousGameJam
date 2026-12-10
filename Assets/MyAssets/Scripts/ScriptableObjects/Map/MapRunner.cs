@@ -13,9 +13,14 @@ public class MapRunner : MonoBehaviour
     public TransitionController Transition;
     public PartyManager Party;
 
+    [Tooltip("Floors in order. Leave empty to run a single floor using the Generator's own sections.")]
+    public FloorConfigSO[] Floors;
+
     private List<List<MapNode>> layers;
     private MapNode bossNode;
     private MapNode currentNode;
+    private int floorIndex;
+    private bool floorEnding;
 
     public void StartRun()
     {
@@ -26,12 +31,46 @@ public class MapRunner : MonoBehaviour
             Party.StartingCharacters = new[] { RunSetup.SelectedCharacter };
         Party.InitializeParty();
 
-        layers = Generator.GenerateMap(out _, out bossNode);
-        currentNode = null;
+        floorIndex = 0;
+        GenerateFloor();
 
         Debug.Log("[Map] Run started. New map generated.");
         GameStateManager.SetState(GameState.Map);
         UI.DisplayMap(layers);
+    }
+
+    private bool HasNextFloor => Floors != null && floorIndex < Floors.Length - 1;
+
+    private void GenerateFloor()
+    {
+        var floor = Floors != null && floorIndex < Floors.Length ? Floors[floorIndex] : null;
+        RunState.Current.FloorConfig = floor;
+        RunState.Current.DifficultyMultiplier = floor != null ? floor.DifficultyMultiplier : 1f;
+        Generator.ApplyFloor(floor);
+
+        layers = Generator.GenerateMap(out _, out bossNode);
+        currentNode = null;
+        floorEnding = false;
+        Debug.Log($"[Map] Floor {RunState.Current.Floor} ({(floor != null ? floor.FloorName : "default")}) x{RunState.Current.DifficultyMultiplier}");
+    }
+
+    // Boss rewards were already shown by the room; heal, then swap in the next floor's map behind a transition
+    private void CompleteFloor()
+    {
+        if (floorEnding) return;
+        floorEnding = true;
+
+        Party.HealAllToFull();
+        AudioManager.Instance.PlayExitRoom();
+        RunState.Current.RoomsCleared++;
+        floorIndex++;
+        Transition.PlayTransition(() =>
+        {
+            GenerateFloor();
+            GameStateManager.SetState(GameState.Map);
+            UI.DisplayMap(layers);
+            UI.ShowMap();
+        });
     }
 
     public void TrySelectNode(MapNode node)
@@ -84,7 +123,13 @@ public class MapRunner : MonoBehaviour
 
         if (node.Type == MapNodeType.Boss)
         {
-            Debug.Log("[Map] Boss defeated! Run won!");
+            if (HasNextFloor)
+            {
+                CompleteFloor();
+                return;
+            }
+
+            Debug.Log("[Map] Final boss defeated! Run won!");
             GameStateManager.SetGameOver(GameOverReason.Victory);
             return;
         }

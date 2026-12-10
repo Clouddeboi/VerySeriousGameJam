@@ -17,7 +17,7 @@ MonoBehaviour:
   DebuffsOnHit:
   - Chance: 0.7
     Debuff: {fileID: 11400000, guid: bb8d4705cd52d8149a8e1b2d6c18f7fa, type: 2}
-    DurationOverride: 2
+    DurationOverride: 1
   BuffToApply: {fileID: 0}
   BuffDurationOverride: 0
   EnemyToSummon: {fileID: 0}

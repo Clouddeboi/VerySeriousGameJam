@@ -28,7 +28,7 @@ MonoBehaviour:
   MissWeight: 25
   HealWeight: 0
   SupportWeight: 25
-  AttackBehavior: {fileID: 11400000, guid: 2e298c581c229fc418f77ffc942d7007, type: 2}
+  AttackBehavior: {fileID: 0}
   HealBehavior: {fileID: 0}
   SupportBehavior: {fileID: 11400000, guid: ee47e4750a345bd41ac8f273f516c384, type: 2}
   AffinityOverrides: []

@@ -48,14 +48,25 @@ public class RoomSystem : MonoBehaviour
 
     private RoomDataSO AmbushSource(RoomDataSO room)
     {
+        var floor = RunState.Current.FloorConfig;
+        if (floor != null && floor.AmbushRooms != null && floor.AmbushRooms.Length > 0)
+        {
+            var valid = new System.Collections.Generic.List<RoomDataSO>();
+            foreach (var r in floor.AmbushRooms)
+                if (r != null && r.ElitePool != null && r.ElitePool.Length > 0) valid.Add(r);
+            if (valid.Count > 0) return valid[Random.Range(0, valid.Count)];
+        }
+
         var source = AmbushRoom != null ? AmbushRoom : room;
         return source.ElitePool != null && source.ElitePool.Length > 0 ? source : null;
     }
 
     private bool RollsAmbush(RoomDataSO room)
     {
+        var floor = RunState.Current.FloorConfig;
+        float chance = floor != null ? floor.AmbushChance : AmbushChance;
         bool eligible = room.Type == RoomType.Combat || room.Type == RoomType.Elite || room.Type == RoomType.Shop;
-        return eligible && AmbushSource(room) != null && Random.value < AmbushChance;
+        return eligible && chance > 0f && AmbushSource(room) != null && Random.value < chance;
     }
 
     // One elite plus three regular enemies, then the original room carries on

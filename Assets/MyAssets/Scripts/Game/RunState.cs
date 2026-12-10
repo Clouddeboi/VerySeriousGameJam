@@ -8,13 +8,15 @@ public class RunState
 {
     public static RunState Current { get; private set; } = new RunState();
 
-    public int Floor;
+    public int Floor = 1;
+    public float DifficultyMultiplier = 1f;
+    public FloorConfigSO FloorConfig;
     public int RoomsCleared;
 
     private readonly Dictionary<Character, CharacterRunState> characters =
         new Dictionary<Character, CharacterRunState>();
 
-    // Discards all run data; call once when a new run begins
+    // Discards all run data, call once when a new run begins
     public static void StartNew() => Current = new RunState();
 
     public CharacterRunState GetCharacter(Character character)

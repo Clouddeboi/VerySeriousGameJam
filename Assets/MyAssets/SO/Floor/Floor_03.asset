@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 555c4d94931828341a40d9a593dd617a, type: 3}
+  m_Name: Floor_03
+  m_EditorClassIdentifier: Assembly-CSharp::FloorConfigSO
+  FloorName: Solitary
+  DifficultyMultiplier: 1.2
+  AmbushChance: 0.1
+  AmbushRooms:
+  - {fileID: 11400000, guid: 08b35316a4905cf409cc55b3ec8aba09, type: 2}
+  Sections:
+  - {fileID: 11400000, guid: c0f4536a93ff63f4fbabd34d04ba5d54, type: 2}
+  - {fileID: 11400000, guid: fe2b552563a23d141bb80919d326c7de, type: 2}
+  - {fileID: 11400000, guid: d7df99645e0f6e144b7485544e6dfd0f, type: 2}
+  MidBossRoom: {fileID: 11400000, guid: fb4bac88a5a48fb4ab55a101db2297cd, type: 2}
+  BossRoom: {fileID: 11400000, guid: 7f465c1054734804db205eba8c1d5c90, type: 2}
+  FixedLayout: 

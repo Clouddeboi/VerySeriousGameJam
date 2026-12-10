@@ -18,6 +18,9 @@ public class EnemyAI : MonoBehaviour
 
     private bool deathHandled = false;
 
+    // Attack damage scaled by the current floor's difficulty
+    public int AttackDamage => Mathf.Max(1, Mathf.RoundToInt(Data.AttackDamage * RunState.Current.DifficultyMultiplier));
+
     public void Initialize(EnemyData data, CameraShake shake, EnemyTier tier = EnemyTier.Normal)
     {
         Data = data;
@@ -25,7 +28,7 @@ public class EnemyAI : MonoBehaviour
         Tier = tier;
 
         Health.EntityName = data.EnemyName;
-        Health.SetMaxHP(data.MaxHP);
+        Health.SetMaxHP(Mathf.Max(1, Mathf.RoundToInt(data.MaxHP * RunState.Current.DifficultyMultiplier)));
 
         if (SpriteRenderer != null && data.Portrait != null)
             SpriteRenderer.sprite = data.Portrait;

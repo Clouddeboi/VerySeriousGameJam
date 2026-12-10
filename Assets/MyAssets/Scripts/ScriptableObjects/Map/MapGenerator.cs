@@ -7,11 +7,73 @@ public class MapGenerator : MonoBehaviour
     public RoomDataSO BossRoom;
     public RoomDataSO MidBossRoom;
 
-    public List<List<MapNode>> GenerateMap(out MapNode startNodeRef, out MapNode bossNodeRef)
+    private MapNodeType[] fixedLayout;
+
+    // Replaces the generator's sections and bosses with the floor's (only the ones the floor defines)
+    public void ApplyFloor(FloorConfigSO floor)
+    {
+        fixedLayout = floor != null ? floor.FixedLayout : null;
+        if (floor == null) return;
+        if (floor.Sections != null && floor.Sections.Length > 0) Sections = floor.Sections;
+        if (floor.MidBossRoom != null) MidBossRoom = floor.MidBossRoom;
+        if (floor.BossRoom != null) BossRoom = floor.BossRoom;
+    }
+
+    // A straight line of single nodes followed by the boss (used for the tutorial floor)
+    private List<List<MapNode>> GenerateFixedMap(out MapNode bossNodeRef)
     {
         var allLayers = new List<List<MapNode>>();
+        MapNode previous = null;
+
+        for (int i = 0; i < fixedLayout.Length; i++)
+        {
+            var node = new MapNode
+            {
+                Id = $"node_fixed_{i}",
+                Type = fixedLayout[i],
+                SectionIndex = 0,
+                LayerIndex = i,
+                Position = new Vector2(i, 0f)
+            };
+            node.Room = PickRoom(Sections[0], node.Type);
+            Link(previous, node);
+            allLayers.Add(new List<MapNode> { node });
+            previous = node;
+        }
+
+        var boss = new MapNode
+        {
+            Id = "node_boss",
+            Type = MapNodeType.Boss,
+            Room = BossRoom,
+            SectionIndex = 0,
+            LayerIndex = fixedLayout.Length,
+            Position = new Vector2(fixedLayout.Length, 0f)
+        };
+        Link(previous, boss);
+        allLayers.Add(new List<MapNode> { boss });
+
+        allLayers[0][0].IsAvailable = true;
+        bossNodeRef = boss;
+        return allLayers;
+    }
+
+    private static void Link(MapNode from, MapNode to)
+    {
+        if (from == null) return;
+        from.NextNodes.Add(to);
+        to.PreviousNodes.Add(from);
+    }
+
+    public List<List<MapNode>> GenerateMap(out MapNode startNodeRef, out MapNode bossNodeRef)
+    {
+        startNodeRef = null;
         blessingPlaced = false;
         marketPlaced = false;
+        if (fixedLayout != null && fixedLayout.Length > 0)
+            return GenerateFixedMap(out bossNodeRef);
+
+        var allLayers = new List<List<MapNode>>();
         MapNode previousLayerNodesRoot = null;
         List<MapNode> previousLayer = null;
 
