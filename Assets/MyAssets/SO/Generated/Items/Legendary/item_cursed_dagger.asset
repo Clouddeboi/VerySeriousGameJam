@@ -17,7 +17,8 @@ MonoBehaviour:
     punishes failure.
   EffectDescription: Each attack that connects grants +5% base damage. Missing resets
     this bonus to 0.
-  Icon: {fileID: -3051184868703253821, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
+  ConditionText: 
+  Icon: {fileID: 1048192003200142987, guid: fb8a6316351f8844d986156362ad0483, type: 3}
   Rarity: 3
   MaxStack: 0
   Effects:

@@ -15,7 +15,8 @@ MonoBehaviour:
   ItemName: Moldy Bread
   Description: Half-eaten and thoroughly regrettable. Best thrown at enemies.
   EffectDescription: Every attack has a +2% chance to Poison the target on hit.
-  Icon: {fileID: 4828188886681012966, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
+  ConditionText: 
+  Icon: {fileID: 2979994323688825097, guid: fb8a6316351f8844d986156362ad0483, type: 3}
   Rarity: 0
   MaxStack: 0
   Effects:

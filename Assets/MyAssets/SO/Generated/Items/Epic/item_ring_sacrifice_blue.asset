@@ -15,7 +15,8 @@ MonoBehaviour:
   ItemName: Ring of Sacrifice (Blue)
   Description: A ring set with a blue jewel. Power always has a price.
   EffectDescription: +15% base damage, but -10% base defense.
-  Icon: {fileID: -1354060959, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
+  ConditionText: 
+  Icon: {fileID: 4041261442976228809, guid: fb8a6316351f8844d986156362ad0483, type: 3}
   Rarity: 2
   MaxStack: 0
   Effects:

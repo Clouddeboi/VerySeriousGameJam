@@ -16,7 +16,8 @@ MonoBehaviour:
   Description: A small wooden totem, longing for payback.
   EffectDescription: After the holder misses an attack, their next attack always
     lands as a One Shot. Max 1.
-  Icon: {fileID: 7987329722130739636, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
+  ConditionText: 
+  Icon: {fileID: 8795557540506648303, guid: fb8a6316351f8844d986156362ad0483, type: 3}
   Rarity: 4
   MaxStack: 1
   Effects:

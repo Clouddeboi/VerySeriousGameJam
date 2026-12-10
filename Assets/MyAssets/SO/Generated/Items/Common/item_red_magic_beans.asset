@@ -15,7 +15,8 @@ MonoBehaviour:
   ItemName: Red Magic Beans
   Description: Crimson beans with a fiery kick. They taste spicy.
   EffectDescription: +4% max HP.
-  Icon: {fileID: 4828188886681012966, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
+  ConditionText: 
+  Icon: {fileID: -297890772746084879, guid: fb8a6316351f8844d986156362ad0483, type: 3}
   Rarity: 0
   MaxStack: 0
   Effects:

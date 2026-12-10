@@ -15,7 +15,8 @@ MonoBehaviour:
   ItemName: Wooden Stake
   Description: Rather large for a stake. Made for drinking life from the wicked.
   EffectDescription: All attacks heal the holder for 2% of the damage dealt (lifesteal).
-  Icon: {fileID: 1623302511147130293, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
+  ConditionText: 
+  Icon: {fileID: 3060216920672015149, guid: fb8a6316351f8844d986156362ad0483, type: 3}
   Rarity: 1
   MaxStack: 0
   Effects:

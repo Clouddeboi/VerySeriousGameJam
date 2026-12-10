@@ -31,6 +31,130 @@ MonoBehaviour:
   CardLockedTextColor: {r: 1, g: 1, b: 1, a: 0.35}
   TextColor: {r: 1, g: 1, b: 1, a: 1}
   WarningTextColor: {r: 1, g: 0.5, b: 0.4, a: 1}
+  CommonColor: {r: 0.65, g: 0.65, b: 0.65, a: 1}
+  RareColor: {r: 0.25, g: 0.5, b: 0.95, a: 1}
+  EpicColor: {r: 0.65, g: 0.3, b: 0.85, a: 1}
+  LegendaryColor: {r: 1, g: 0.8, b: 0.15, a: 1}
+  MythicalColor: {r: 0.9, g: 0.2, b: 0.2, a: 1}
+  ItemBorderSprite: {fileID: 0}
+  ItemBorderThickness: 8
+  ItemEffectTextPercent: 55
+  RoomTitleSize: 50
+  RoomTitleSizeDelta: {x: 1300, y: 140}
+  RoomTitleTopOffset: 20
+  RoomSubtitleScale: 0.6
+  RoomListSize: {x: 1000, y: 600}
+  RoomListOffset: {x: 0, y: -40}
+  RoomOptionSpacing: 20
+  RoomOptionButtonSize: {x: 1000, y: 110}
+  RoomOptionFontSize: 36
+  RoomOptionColor: {r: 0.2, g: 0.6, b: 0.3, a: 1}
+  RoomLeaveButtonSize: {x: 1000, y: 90}
+  RoomLeaveFontSize: 36
+  RoomLeaveColor: {r: 0.5, g: 0.25, b: 0.25, a: 1}
+  RoomLeaveLabel: Leave
+  SacrificeTitle: Sacrifice Altar
+  SacrificeSubtitle: Give up one strength to gain another
+  BlessingTitle: Blessing Altar
+  BlessingSubtitle: Choose a blessing. Your living party is fully healed.
+  ReviveOptionLabel: 'Revive a fallen member
+
+    <size=60%>Returns at full HP with
+    1 round of immunity</size>'
+  RevivePickerLabel: Revive
+  AmbushTitle: Ambush?
+  AmbushSubtitle: Call the coin. Guess wrong and you are ambushed.
+  HeadsLabel: Heads
+  TailsLabel: Tails
+  AmbushWinTitle: Lucky call!
+  AmbushWinSubtitle: The ambush never comes.
+  AmbushLoseTitle: Ambushed!
+  AmbushLoseSubtitle: An elite and three of its allies attack.
+  AmbushContinueLabel: Continue
+  AmbushFlippingTitle: Flipping...
+  CoinHeadsSprite: {fileID: 395922909, guid: 689d490647fd5e44ba9df117dd8b5b4f, type: 3}
+  CoinTailsSprite: {fileID: 9205187020295436947, guid: 689d490647fd5e44ba9df117dd8b5b4f, type: 3}
+  CoinSize: {x: 250, y: 250}
+  CoinSpinDuration: 1.7
+  CoinFrameInterval: 0.05
+  CoinResultPause: 0.5
+  CoinPopScale: 1.4
+  CoinPopDuration: 0.15
+  AmbushButtonsBottomOffset: 120
+  AmbushButtonSpacing: 150
+  AmbushButtonSize: {x: 350, y: 110}
+  AmbushButtonFontSize: 40
+  AmbushButtonColor: {r: 0.2, g: 0.6, b: 0.3, a: 1}
+  CoinOffset: {x: 0, y: 0}
+  PickerBackgroundSprite: {fileID: 0}
+  PickerBackgroundColor: {r: 0, g: 0, b: 0, a: 0.8}
+  PickerTitleSize: 50
+  PickerCardSize: {x: 300, y: 420}
+  PickerCardSpacing: 20
+  PickerCardFrameSprite: {fileID: 0}
+  PickerCardColor: {r: 1, g: 1, b: 1, a: 1}
+  PickerFallenColor: {r: 0.3, g: 0.3, b: 0.3, a: 1}
+  PickerPortraitPreserveAspect: 0
+  PickerLabelStripColor: {r: 0, g: 0, b: 0, a: 0.6}
+  PickerLabelStripHeight: 100
+  PickerNameSize: 34
+  PickerNameColor: {r: 1, g: 1, b: 1, a: 1}
+  PartyPanelKey: 9
+  PartyButtonLabel: Party
+  PartyButtonSprite: {fileID: 0}
+  PartyButtonColor: {r: 0.2, g: 0.3, b: 0.45, a: 1}
+  PartyButtonSize: {x: 160, y: 70}
+  PartyButtonFontSize: 32
+  PartyButtonOffset: {x: 20, y: -20}
+  PartyPanelSprite: {fileID: 0}
+  PartyPanelColor: {r: 0.05, g: 0.05, b: 0.08, a: 0.92}
+  PartyOutsideColor: {r: 0, g: 0, b: 0, a: 0.25}
+  PartyPanelWidth: 900
+  PartyPanelMargin: 20
+  PartyCardSpacing: 12
+  PartyCardPadding: 10
+  PartyCardSprite: {fileID: 0}
+  PartyCardColor: {r: 0.16, g: 0.16, b: 0.2, a: 1}
+  PartyDeadCardColor: {r: 0.25, g: 0.1, b: 0.1, a: 1}
+  PartyPortraitWidth: 200
+  PartyPortraitStripHeight: 80
+  PartyButtonGap: 10
+  PartyNameSize: 30
+  PartyStatSize: 22
+  PartyReelSize: 18
+  PartyItemIconSize: 44
+  PartyFont: {fileID: 0}
+  PartyReelMinSize: 10
+  PartyDeadTextColor: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  PartyGainColor: {r: 0.35, g: 0.85, b: 0.4, a: 1}
+  PartyLossColor: {r: 0.9, g: 0.3, b: 0.3, a: 1}
+  TooltipDelay: 0.15
+  TooltipFont: {fileID: 0}
+  TooltipBackgroundSprite: {fileID: 0}
+  TooltipBackgroundColor: {r: 0.05, g: 0.05, b: 0.08, a: 0.95}
+  TooltipWidth: 420
+  TooltipPadding: 14
+  TooltipOffset: {x: 24, y: 24}
+  TooltipIconSize: 48
+  TooltipTitleSize: 30
+  TooltipBodySize: 22
+  TooltipTitleColor: {r: 1, g: 1, b: 1, a: 1}
+  TooltipValuesColor: {r: 0.6, g: 0.9, b: 0.6, a: 1}
+  TooltipDurationColor: {r: 0.9, g: 0.8, b: 0.4, a: 1}
+  TooltipConditionColor: {r: 0.7, g: 0.8, b: 1, a: 1}
+  TooltipConditionLabel: 'Condition:'
+  RerollButtonLabel: Reroll ({0}g)
+  RerollButtonSprite: {fileID: 0}
+  RerollButtonColor: {r: 0.25, g: 0.4, b: 0.6, a: 1}
+  RerollButtonSize: {x: 360, y: 80}
+  RerollButtonFontSize: 36
+  RerollButtonOffset: {x: 0, y: 140}
+  SkipButtonLabel: Skip Rewards
+  SkipButtonSprite: {fileID: 0}
+  SkipButtonColor: {r: 0.5, g: 0.25, b: 0.25, a: 1}
+  SkipButtonSize: {x: 360, y: 80}
+  SkipButtonFontSize: 36
+  SkipButtonOffset: {x: 0, y: 60}
   HealthBarBackgroundSprite: {fileID: 0}
   HealthBarFillSprite: {fileID: 0}
   OverrideFillColor: 0

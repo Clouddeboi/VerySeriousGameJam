@@ -15,7 +15,8 @@ MonoBehaviour:
   ItemName: Jar of Leeches
   Description: A small jar packed with squealing leeches, always hungry.
   EffectDescription: Permanently gain +1.5% max HP for each enemy the holder defeats.
-  Icon: {fileID: 1623302511147130293, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
+  ConditionText: 
+  Icon: {fileID: 3823460853467980051, guid: fb8a6316351f8844d986156362ad0483, type: 3}
   Rarity: 1
   MaxStack: 0
   Effects:

@@ -15,7 +15,8 @@ MonoBehaviour:
   ItemName: Ring of Sacrifice (Yellow)
   Description: A ring set with a yellow jewel. Safety always has a price.
   EffectDescription: +15% base defense, but -10% base damage.
-  Icon: {fileID: -1354060959, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
+  ConditionText: 
+  Icon: {fileID: -728885489271163863, guid: fb8a6316351f8844d986156362ad0483, type: 3}
   Rarity: 2
   MaxStack: 0
   Effects:

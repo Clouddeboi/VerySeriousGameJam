@@ -10,6 +10,8 @@ public abstract class OptionRoomUI : MonoBehaviour
 
     private GameObject panelRoot;
     private TMP_Text titleText;
+    private RectTransform panelRect;
+    protected RectTransform Panel => panelRect;
     private RectTransform list;
     private System.Action onClosed;
 
@@ -70,6 +72,7 @@ public abstract class OptionRoomUI : MonoBehaviour
 
         var panel = RuntimeUI.CreatePanel(dim, "Panel", Theme.PanelSprite != null ? Color.white : Theme.PanelColor, Theme.PanelSprite);
         RuntimeUI.Stretch(panel);
+        panelRect = panel;
 
         titleText = RuntimeUI.CreateText(panel, "", Theme.RoomTitleSize, TextAlignmentOptions.Center);
         RuntimeUI.Anchor(titleText.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -Theme.RoomTitleTopOffset), Theme.RoomTitleSizeDelta);

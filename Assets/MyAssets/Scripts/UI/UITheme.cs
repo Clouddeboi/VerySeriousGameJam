@@ -105,6 +105,15 @@ public class UITheme : ScriptableObject
     [Tooltip("Seconds between coin face swaps (like the reel spin)")]
     public float CoinFrameInterval = 0.07f;
     public float CoinResultPause = 0.4f;
+    public float CoinPopScale = 1.4f;
+    public float CoinPopDuration = 0.15f;
+    [Tooltip("Distance of the Heads/Tails buttons from the bottom of the screen")]
+    public float AmbushButtonsBottomOffset = 120f;
+    public float AmbushButtonSpacing = 40f;
+    public Vector2 AmbushButtonSize = new Vector2(380f, 110f);
+    public float AmbushButtonFontSize = 40f;
+    public Color AmbushButtonColor = new Color(0.2f, 0.6f, 0.3f, 1f);
+    public Vector2 CoinOffset = Vector2.zero;
 
     [Header("Reward character picker (room rewards and shop)")]
     [Tooltip("Optional full-screen background. Empty = flat colour.")]

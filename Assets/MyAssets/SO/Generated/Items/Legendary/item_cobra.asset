@@ -16,7 +16,8 @@ MonoBehaviour:
   Description: A coiled cobra that seems calm around you. Its fangs are another story.
   EffectDescription: The holder's Poison attacks spread to other enemies and deal
     +10% more damage. Max 1.
-  Icon: {fileID: -3051184868703253821, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
+  ConditionText: 
+  Icon: {fileID: -5935659836537814805, guid: fb8a6316351f8844d986156362ad0483, type: 3}
   Rarity: 3
   MaxStack: 1
   Effects:
