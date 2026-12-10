@@ -24,3 +24,17 @@ MonoBehaviour:
   MidBossRoom: {fileID: 11400000, guid: fb4bac88a5a48fb4ab55a101db2297cd, type: 2}
   BossRoom: {fileID: 11400000, guid: 7f465c1054734804db205eba8c1d5c90, type: 2}
   FixedLayout: 
+  Rules:
+    UseRules: 1
+    StartRows: 3
+    PreMidLayers: 7
+    ForcedCombatColumns: 2
+    ThirdColumnEliteChance: 0.75
+    RecruitmentColumn: 4
+    FunnelElites: 2
+    PostMidLanes: 3
+    PostMidLayers: 4
+    RecruitmentAfterMidBoss: 1
+    SacrificeRooms: 1
+    BlessingRooms: 1
+    BlackMarketRooms: 1

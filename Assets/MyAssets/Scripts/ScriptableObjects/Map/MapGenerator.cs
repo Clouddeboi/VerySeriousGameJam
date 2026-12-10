@@ -8,11 +8,13 @@ public class MapGenerator : MonoBehaviour
     public RoomDataSO MidBossRoom;
 
     private MapNodeType[] fixedLayout;
+    private FloorRules rules;
 
     // Replaces the generator's sections and bosses with the floor's (only the ones the floor defines)
     public void ApplyFloor(FloorConfigSO floor)
     {
         fixedLayout = floor != null ? floor.FixedLayout : null;
+        rules = floor != null && floor.Rules != null && floor.Rules.UseRules ? floor.Rules : null;
         if (floor == null) return;
         if (floor.Sections != null && floor.Sections.Length > 0) Sections = floor.Sections;
         if (floor.MidBossRoom != null) MidBossRoom = floor.MidBossRoom;
@@ -65,6 +67,156 @@ public class MapGenerator : MonoBehaviour
         to.PreviousNodes.Add(from);
     }
 
+    private MapNodeType PickBasicType(MapSectionConfigSO s)
+    {
+        float total = s.CombatWeight + s.EliteWeight + s.ShopWeight;
+        float roll = Random.Range(0f, total);
+        if (roll < s.CombatWeight) return MapNodeType.Combat;
+        return roll < s.CombatWeight + s.EliteWeight ? MapNodeType.Elite : MapNodeType.Shop;
+    }
+
+    private MapNode NewNode(MapSectionConfigSO s, string id, MapNodeType type, int layerIndex, float y)
+    {
+        var node = new MapNode { Id = id, Type = type, SectionIndex = 0, LayerIndex = layerIndex, Position = new Vector2(layerIndex, y) };
+        node.Room = PickRoom(s, type);
+        return node;
+    }
+
+    private List<List<MapNode>> GenerateRuleMap(FloorRules r, out MapNode bossNodeRef)
+    {
+        var s = Sections[0];
+        var layers = new List<List<MapNode>>();
+
+        void AddLayer(List<MapNode> layer)
+        {
+            if (layers.Count > 0)
+            {
+                var prev = layers[layers.Count - 1];
+                if (prev.Count == 1) foreach (var n in layer) Link(prev[0], n);
+                else ConnectLayers(prev, layer);
+            }
+            layers.Add(layer);
+        }
+
+        // Start rows
+        for (int col = 0; col < r.PreMidLayers; col++)
+        {
+            var layer = new List<MapNode>();
+            for (int i = 0; i < r.StartRows; i++)
+            {
+                var type = col < r.ForcedCombatColumns ? MapNodeType.Combat
+                    : col == r.ForcedCombatColumns ? (Random.value < r.ThirdColumnEliteChance ? MapNodeType.Elite : MapNodeType.Shop)
+                    : PickBasicType(s);
+                layer.Add(NewNode(s, $"node_{col}_{i}", type, layers.Count, i - (r.StartRows - 1) / 2f));
+            }
+            AddLayer(layer);
+        }
+
+        int recruitLayer = r.RecruitmentColumn - 1;
+        if (r.RecruitmentColumn > 0 && recruitLayer < layers.Count)
+        {
+            var pick = layers[recruitLayer][Random.Range(0, layers[recruitLayer].Count)];
+            pick.Type = MapNodeType.Recruitment;
+            pick.Room = PickRoom(s, pick.Type);
+        }
+
+        if (MidBossRoom != null)
+        {
+            var mid = new MapNode { Id = "node_midboss", Type = MapNodeType.MidBoss, Room = MidBossRoom, LayerIndex = layers.Count, Position = new Vector2(layers.Count, 0f) };
+            AddLayer(new List<MapNode> { mid });
+        }
+
+        // Separate lanes: nothing links one lane to another, so no route can reach two lanes
+        int lanes = Mathf.Max(1, r.PostMidLanes);
+        int length = Mathf.Max(1, r.PostMidLayers);
+        int firstLayer = layers.Count;
+        var grid = new MapNode[lanes][];
+        for (int lane = 0; lane < lanes; lane++)
+        {
+            grid[lane] = new MapNode[length];
+            for (int l = 0; l < length; l++)
+                grid[lane][l] = new MapNode { Id = $"node_lane{lane}_{l}", Type = PickBasicType(s), LayerIndex = firstLayer + l, Position = new Vector2(firstLayer + l, lane - (lanes - 1) / 2f) };
+        }
+
+        var special = new HashSet<MapNode>();
+        int sacrificeLane = -1;
+        for (int i = 0; i < r.SacrificeRooms; i++)
+        {
+            int lane = PlaceSpecial(grid, MapNodeType.Sacrifice, special, -1);
+            if (i == 0) sacrificeLane = lane;
+        }
+        for (int i = 0; i < r.BlessingRooms; i++) PlaceSpecial(grid, MapNodeType.Blessing, special, i == 0 ? sacrificeLane : -1);
+        if (HasShopLayout(s))
+            for (int i = 0; i < r.BlackMarketRooms; i++) PlaceSpecial(grid, MapNodeType.BlackMarket, special, -1);
+        else if (r.BlackMarketRooms > 0)
+            Debug.LogWarning("[Map] Black Market skipped: the first section has no Shop rooms to copy a layout from.");
+        for (int i = 0; i < r.RecruitmentAfterMidBoss; i++) PlaceSpecial(grid, MapNodeType.Recruitment, special, -1);
+
+        for (int l = 0; l < length; l++)
+        {
+            var layer = new List<MapNode>();
+            for (int lane = 0; lane < lanes; lane++)
+            {
+                var n = grid[lane][l];
+                n.Room = PickRoom(s, n.Type);
+                layer.Add(n);
+                if (l > 0) Link(grid[lane][l - 1], n);
+            }
+
+            if (l == 0)
+            {
+                var prev = layers[layers.Count - 1];
+                if (prev.Count == 1) foreach (var n in layer) Link(prev[0], n);
+                else ConnectLayers(prev, layer);
+            }
+            layers.Add(layer);
+        }
+
+        // Every lane merges into the same elites, which must be cleared before the boss
+        for (int k = 0; k < r.FunnelElites; k++)
+            AddLayer(new List<MapNode> { NewNode(s, $"node_funnel_{k}", MapNodeType.Elite, layers.Count, 0f) });
+
+        var boss = new MapNode { Id = "node_boss", Type = MapNodeType.Boss, Room = BossRoom, SectionIndex = Sections.Length - 1, LayerIndex = layers.Count, Position = new Vector2(layers.Count, 0f) };
+        foreach (var n in layers[layers.Count - 1]) Link(n, boss);
+        layers.Add(new List<MapNode> { boss });
+
+        foreach (var n in layers[0]) n.IsAvailable = true;
+        bossNodeRef = boss;
+        return layers;
+    }
+
+    // Puts a special room on a free lane node, avoiding neighbours of other specials and the excluded lane.
+    // If that is impossible the rule is relaxed and a warning is logged. Returns the lane used, or -1.
+    private int PlaceSpecial(MapNode[][] grid, MapNodeType type, HashSet<MapNode> special, int excludeLane)
+    {
+        var strict = new List<(int lane, int layer)>();
+        var relaxed = new List<(int lane, int layer)>();
+        for (int lane = 0; lane < grid.Length; lane++)
+        {
+            if (lane == excludeLane && grid.Length > 1) continue;
+            for (int l = 0; l < grid[lane].Length; l++)
+            {
+                if (special.Contains(grid[lane][l])) continue;
+                relaxed.Add((lane, l));
+                bool next = (l > 0 && special.Contains(grid[lane][l - 1])) || (l < grid[lane].Length - 1 && special.Contains(grid[lane][l + 1]));
+                if (!next) strict.Add((lane, l));
+            }
+        }
+
+        var pool = strict.Count > 0 ? strict : relaxed;
+        if (pool.Count == 0)
+        {
+            Debug.LogWarning($"[Map] No free slot for {type}; room skipped.");
+            return -1;
+        }
+        if (strict.Count == 0) Debug.LogWarning($"[Map] {type} placed next to another special room (rule relaxed).");
+
+        var (pl, py) = pool[Random.Range(0, pool.Count)];
+        grid[pl][py].Type = type;
+        special.Add(grid[pl][py]);
+        return pl;
+    }
+
     public List<List<MapNode>> GenerateMap(out MapNode startNodeRef, out MapNode bossNodeRef)
     {
         startNodeRef = null;
@@ -72,6 +224,8 @@ public class MapGenerator : MonoBehaviour
         marketPlaced = false;
         if (fixedLayout != null && fixedLayout.Length > 0)
             return GenerateFixedMap(out bossNodeRef);
+        if (rules != null && Sections != null && Sections.Length > 0)
+            return GenerateRuleMap(rules, out bossNodeRef);
 
         var allLayers = new List<List<MapNode>>();
         MapNode previousLayerNodesRoot = null;
