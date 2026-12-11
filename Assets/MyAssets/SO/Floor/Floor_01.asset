@@ -16,8 +16,26 @@ MonoBehaviour:
   DifficultyMultiplier: 1
   AmbushChance: 0
   AmbushRooms: []
+  Playlist:
+  - {fileID: 8300000, guid: 25ffd9203321b3840a8ded7152394b8f, type: 3}
+  - {fileID: 8300000, guid: 720fe73f2118d0c46b99f6626b93333d, type: 3}
+  - {fileID: 8300000, guid: 0acef046ce8685647bcb2c61f5db2423, type: 3}
   Sections:
   - {fileID: 11400000, guid: bdbb60430287d704c9869680d76fc7b8, type: 2}
   MidBossRoom: {fileID: 0}
   BossRoom: {fileID: 11400000, guid: ec876af25a9064446b2beac271ce7d24, type: 2}
   FixedLayout: 0000000000000000020000000000000001000000
+  Rules:
+    UseRules: 0
+    StartRows: 3
+    PreMidLayers: 7
+    ForcedCombatColumns: 2
+    ThirdColumnEliteChance: 0.75
+    RecruitmentColumn: 4
+    FunnelElites: 2
+    PostMidLanes: 3
+    PostMidLayers: 4
+    RecruitmentAfterMidBoss: 1
+    SacrificeRooms: 1
+    BlessingRooms: 1
+    BlackMarketRooms: 1

@@ -23,4 +23,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 158f804a0a8e8524bb9828a7b59cbc02, type: 2}
   BossCount: 1
   Layout: {fileID: 11400000, guid: f371384cc355d3e4e9581499f91129d8, type: 2}
-  Music: {fileID: 0}
+  Music: {fileID: 8300000, guid: fb609a2217a75f74c9fd40a5a11824e2, type: 3}

@@ -17,6 +17,13 @@ MonoBehaviour:
   AmbushChance: 0.05
   AmbushRooms:
   - {fileID: 11400000, guid: 60607236860c66149a235c1e9d150c83, type: 2}
+  Playlist:
+  - {fileID: 8300000, guid: ad4a889944bf4e146b7e4fb7302bf36a, type: 3}
+  - {fileID: 8300000, guid: 4f027eba9165bf3408b14a65aed45489, type: 3}
+  - {fileID: 8300000, guid: 8204c84809242d64e85cf8b44d93a7f7, type: 3}
+  - {fileID: 8300000, guid: 1e353e10118f0494fb79fe2873a7c534, type: 3}
+  - {fileID: 8300000, guid: 863ec173cad067446acde262d64770aa, type: 3}
+  - {fileID: 8300000, guid: 11873d672d92d8245a3fca26ab1a0850, type: 3}
   Sections:
   - {fileID: 11400000, guid: 4ace642b40112b644aeb9a112f9c651f, type: 2}
   - {fileID: 11400000, guid: 0d9fc7f076d75a34684df0aae840e529, type: 2}
