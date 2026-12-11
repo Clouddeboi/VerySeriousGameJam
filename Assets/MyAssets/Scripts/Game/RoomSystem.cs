@@ -72,7 +72,7 @@ public class RoomSystem : MonoBehaviour
     // One elite plus three regular enemies, then the original room carries on
     private void StartAmbush(RoomDataSO room, System.Action continueRoom)
     {
-        var ambushRoom = Instantiate(AmbushSource(room));
+        var ambushRoom = Instantiate(chosenAmbush != null ? chosenAmbush : AmbushSource(room));
         ambushRoom.Type = RoomType.Elite;
         ambushRoom.BossCount = 0;
         ambushRoom.EliteCount = 1;
@@ -103,18 +103,30 @@ public class RoomSystem : MonoBehaviour
             if (room.Type == RoomType.Recruitment || room.Type == RoomType.Sacrifice || room.Type == RoomType.Blessing) LayoutController.HideForOverlay();
             else LayoutController.ApplyLayout(room.Layout);
             AudioManager.Instance.PlayEnterRoom();
-            if (room.Type == RoomType.Boss) AudioManager.Instance.PlayBossMusic();
-            else AudioManager.Instance.ResumePlaylist();
+            PlayMusicFor(room);
 
             if (RollsAmbush(room))
+            {
+                chosenAmbush = AmbushSource(room);
                 Ambush.Open(won =>
                 {
-                    if (won) { AudioManager.Instance.ResumePlaylist(); RunRoom(room, onComplete); }
-                    else StartAmbush(room, () => { AudioManager.Instance.ResumePlaylist(); RunRoom(room, onComplete); });
+                    if (won) { PlayMusicFor(room); RunRoom(room, onComplete); }
+                    else StartAmbush(room, () => { PlayMusicFor(room); RunRoom(room, onComplete); });
                 });
+                if (chosenAmbush.Music != null) AudioManager.Instance.PlayRoomMusic(chosenAmbush.Music);
+            }
             else
                 RunRoom(room, onComplete);
         });
+    }
+
+    private RoomDataSO chosenAmbush;
+
+    private void PlayMusicFor(RoomDataSO room)
+    {
+        if (room.Music != null) AudioManager.Instance.PlayRoomMusic(room.Music);
+        else if (room.Type == RoomType.Boss) AudioManager.Instance.PlayBossMusic();
+        else AudioManager.Instance.ResumePlaylist();
     }
 
     private void RunRoom(RoomDataSO room, System.Action onComplete)

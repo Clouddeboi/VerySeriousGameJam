@@ -44,6 +44,10 @@ public class Character : ScriptableObject
     [Header("Animations (all optional)")]
     public CharacterAnimationConfig Animations;
 
+    [Header("Audio (all optional)")]
+    [Tooltip("One is picked at random on each attack. Empty = AudioManager's generic player attack sound.")]
+    public AudioClip[] AttackSFX;
+
     // Explicit affinity entries win; otherwise the legacy single weakness applies
     public ElementalResponse GetElementalResponse(ElementType element)
     {

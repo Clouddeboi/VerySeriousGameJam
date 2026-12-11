@@ -79,6 +79,7 @@ public class BuffDebuffSystem : MonoBehaviour
             OnEffectApplied?.Invoke(target, effect);
         }
 
+        AudioManager.Instance?.PlaySFX(data.ApplySFX);
         OnEffectsChanged?.Invoke(target);
     }
 

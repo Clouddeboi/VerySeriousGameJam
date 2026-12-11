@@ -15,4 +15,8 @@ public class RoomDataSO : ScriptableObject
     [Range(0, 4)] public int BossCount;
 
     public RoomLayoutPreset Layout;
+
+    [Header("Audio (optional)")]
+    [Tooltip("Looping music for this room. Empty = the floor playlist (boss rooms fall back to AudioManager's boss music). For ambush rooms this is the ambush fight music.")]
+    public AudioClip Music;
 }

@@ -19,17 +19,18 @@ MonoBehaviour:
   Tier: 3
   Faction: {fileID: 0}
   Role: {fileID: 0}
-  BaseMaxHP: 200
+  BaseMaxHP: 220
   BaseAttackDamage: 45
   HealAmount: 0
   AttackElement: 1
   ImmuneToOneShot: 1
-  AttackWeight: 80
-  MissWeight: 20
+  AttackWeight: 70
+  MissWeight: 30
   HealWeight: 0
   SupportWeight: 0
   AttackBehavior: {fileID: 11400000, guid: 8865e301e140a424d87ba2c47da10890, type: 2}
   HealBehavior: {fileID: 0}
   SupportBehavior: {fileID: 0}
   AffinityOverrides: []
-  TargetStrategy: 1
+  TargetStrategy: 3
+  AttackSFX: []

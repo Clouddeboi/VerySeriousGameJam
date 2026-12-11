@@ -6813,6 +6813,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 198a231aa30859a499fac71e1b53949a, type: 2}
   - {fileID: 11400000, guid: 1cde87c79bd936c48b94b49e45b96183, type: 2}
   - {fileID: 11400000, guid: 0e370c37e24235d45b742ee8ef667f37, type: 2}
+  - {fileID: 11400000, guid: 6bc5e6fed9dacc145b176bd40ea6a8f1, type: 2}
+  - {fileID: 11400000, guid: fe93edfb2988a2e4cab126b2a4aacd58, type: 2}
 --- !u!1 &797804901
 GameObject:
   m_ObjectHideFlags: 0
@@ -9849,6 +9851,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 32e3876f99e947641a7265fb393ff217, type: 2}
   BossRoom: {fileID: 11400000, guid: 3eaebead1c1688342b8dafffe33dea63, type: 2}
   MidBossRoom: {fileID: 11400000, guid: 5a62e4aeb9efddc4ab793bd47554a14f, type: 2}
+  SacrificeMusic: {fileID: 0}
+  BlessingMusic: {fileID: 0}
 --- !u!1 &1201450522
 GameObject:
   m_ObjectHideFlags: 0
@@ -12608,6 +12612,9 @@ MonoBehaviour:
   RapidModifier: {fileID: 11400000, guid: 24131ded9a675a74d98ae0ad4a7bf61d, type: 2}
   DoubleModifier: {fileID: 11400000, guid: 09308673fabe1784ba4a40dd6bec5dfb, type: 2}
   CritModifier: {fileID: 11400000, guid: 9430f0b94d77a064ea3fbb1710262d29, type: 2}
+  LightningDaggerSFX: {fileID: 0}
+  FireSlashSFX: {fileID: 0}
+  FrozenBlastSFX: {fileID: 0}
 --- !u!1 &1462612332
 GameObject:
   m_ObjectHideFlags: 0

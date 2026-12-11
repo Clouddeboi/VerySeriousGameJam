@@ -47,7 +47,7 @@ public class MapRunner : MonoBehaviour
         RunState.Current.FloorConfig = floor;
         RunState.Current.DifficultyMultiplier = floor != null ? floor.DifficultyMultiplier : 1f;
         Generator.ApplyFloor(floor);
-
+        if (AudioManager.Instance != null) AudioManager.Instance.SetFloorPlaylist(floor != null ? floor.Playlist : null);
         layers = Generator.GenerateMap(out _, out bossNode);
         currentNode = null;
         floorEnding = false;

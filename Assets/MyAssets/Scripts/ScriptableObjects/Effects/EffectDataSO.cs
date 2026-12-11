@@ -15,6 +15,8 @@ public class EffectDataSO : ScriptableObject
     public string DisplayName;
     public Sprite Icon;
     public EffectCategory Category;
+    [Tooltip("Plays (SFX source) each time this buff/debuff is applied")]
+    public AudioClip ApplySFX;
     public StackBehavior Stacking = StackBehavior.StackDuration;
     [Tooltip("Cap for StackCount stacking (0 = unlimited)")]
     public int MaxStacks = 0;

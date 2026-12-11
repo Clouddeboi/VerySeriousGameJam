@@ -86,13 +86,15 @@ public class UIButtonFeedback : MonoBehaviour, IPointerEnterHandler, IPointerExi
         Debug.Log($"[UIFeedback] Hover enter on {name}, interactable={button.IsInteractable()}");
         if (!button.IsInteractable()) return;
         targetScale = baseScale * hoverScale;
-        UISfx.Play(UITheme.Instance.HoverSfx);
+        UISfx.Play(UITheme.Instance.FindButtonSfx(name)?.Hover ?? UITheme.Instance.HoverSfx);
     }
 
     public void OnPointerExit(PointerEventData eventData) => targetScale = baseScale;
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        UISfx.Play(button.IsInteractable() ? ClickSound : LockedSound);
+        var own = UITheme.Instance.FindButtonSfx(name);
+        if (own != null && own.Click != null && button.IsInteractable()) UISfx.Play(own.Click);
+        else UISfx.Play(button.IsInteractable() ? ClickSound : LockedSound);
     }
 }

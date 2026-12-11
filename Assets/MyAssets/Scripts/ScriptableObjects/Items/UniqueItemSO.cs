@@ -18,6 +18,10 @@ public class UniqueItemSO : ScriptableObject
 
     public ItemEffect[] Effects;
 
+    [Header("Audio (optional)")]
+    [Tooltip("Plays when the item actually triggers (e.g. Cobra on a Poison roll). Leave empty for plain stat items.")]
+    public AudioClip TriggerSFX;
+
     public TooltipData BuildTooltip() => new TooltipData
     {
         Title = ItemName,

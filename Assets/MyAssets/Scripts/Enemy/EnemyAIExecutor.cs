@@ -31,7 +31,7 @@ public class EnemyAIExecutor : MonoBehaviour
     private void ExecuteAttack(EnemyAI actor, List<EnemyAI> allEnemies)
     {
         actor.PlayAttackAnimationOnly();
-        AudioManager.Instance.PlayEnemyAttack();
+        AudioManager.Instance.PlayEnemyAttack(actor.Data.AttackSFX);
 
         var hostileEnemyTarget = FindHostileTarget(actor, allEnemies);
         if (hostileEnemyTarget != null)

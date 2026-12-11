@@ -12,6 +12,11 @@ public class JackpotDetectionSystem : MonoBehaviour
     public ModifierSymbol DoubleModifier;
     public ModifierSymbol CritModifier;
 
+    [Header("Jackpot SFX (optional)")]
+    public AudioClip LightningDaggerSFX;
+    public AudioClip FireSlashSFX;
+    public AudioClip FrozenBlastSFX;
+
     public JackpotType Detect(SlotResult result)
     {
         if (result.Weapon == Dagger && result.Element?.Type == ElementType.Lightning && result.Modifier == RapidModifier)
@@ -36,7 +41,12 @@ public class JackpotDetectionSystem : MonoBehaviour
     {
         if (jackpot == JackpotType.None) return;
         Debug.Log($"[Jackpot] Visual: {jackpot}");
-        //AudioManager.Instance.PlayJackpot();
+        AudioManager.Instance?.PlaySFX(jackpot switch
+        {
+            JackpotType.LightningDagger => LightningDaggerSFX,
+            JackpotType.FireSlash => FireSlashSFX,
+            _ => FrozenBlastSFX
+        });
         //TextSpawner.SpawnSlotResultText("JACKPOT!", ...)
     }
 }

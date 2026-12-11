@@ -9,6 +9,8 @@ public static class ItemEffects
     private static readonly List<EffectDataSO> chanceEffects = new List<EffectDataSO>();
     private static readonly List<float> chanceValues = new List<float>();
 
+    private static void PlayTrigger(UniqueItemSO item) => AudioManager.Instance?.PlaySFX(item.TriggerSFX);
+
     // ---------- Ownership ----------
 
     public static List<UniqueItemSO> ItemsOf(Character c) => RunState.Current.GetCharacter(c).Items;
@@ -117,7 +119,10 @@ public static class ItemEffects
             if (item == null || item.Effects == null) continue;
             foreach (var fx in item.Effects)
                 if (fx.Type == ItemEffectType.BuffOnCombatStart && fx.Effect != null)
+                {
                     buffs.ApplyEffect(member.Health, fx.Effect, fx.Duration > 0 ? fx.Duration : -1);
+                    PlayTrigger(item);
+                }
         }
     }
 
@@ -145,6 +150,7 @@ public static class ItemEffects
                 float spread = fx.Modifier != null ? fx.Modifier.SpreadDamagePercent : 0.5f;
                 attack.SpreadDamagePercent = Mathf.Max(attack.SpreadDamagePercent, spread);
                 damage += fx.Value;
+                PlayTrigger(item);
             }
         }
 
@@ -155,6 +161,9 @@ public static class ItemEffects
         {
             attack.OneShot = true;
             state.PendingOHKO--;
+            foreach (var item in state.Items)
+                if (item != null && item.Effects != null && System.Array.Exists(item.Effects, e => e.Type == ItemEffectType.OHKOAfterMiss))
+                    PlayTrigger(item);
         }
     }
 
@@ -187,7 +196,14 @@ public static class ItemEffects
         }
 
         for (int i = 0; i < chanceEffects.Count; i++)
-            if (Random.value < chanceValues[i]) buffs.ApplyEffect(target, chanceEffects[i]);
+        {
+            if (Random.value >= chanceValues[i]) continue;
+            buffs.ApplyEffect(target, chanceEffects[i]);
+            foreach (var item in ItemsOf(attack.Owner))
+                if (item != null && item.Effects != null && System.Array.Exists(item.Effects,
+                    e => e.Type == ItemEffectType.ApplyEffectOnHit && e.Effect == chanceEffects[i]))
+                    PlayTrigger(item);
+        }
     }
 
     // Once per attack that connects: Fat Hungry Toad steals the target's buffs and bites for extra damage
@@ -202,6 +218,7 @@ public static class ItemEffects
             {
                 if (fx.Type != ItemEffectType.StealBuffs || Random.value >= fx.Chance) continue;
                 buffs.StealBuffs(target, attack.Source);
+                PlayTrigger(item);
                 int extra = Mathf.Max(1, Mathf.RoundToInt(attack.Source.MaxHP * fx.Value));
                 target.ApplyDamage(extra);
                 if (target.IsDead) return;
@@ -218,7 +235,11 @@ public static class ItemEffects
         {
             if (item == null || item.Effects == null) continue;
             foreach (var fx in item.Effects)
-                if (fx.Type == ItemEffectType.ReflectDamage && Random.value < fx.Chance) reflected += fx.Value;
+                if (fx.Type == ItemEffectType.ReflectDamage && Random.value < fx.Chance)
+                {
+                    reflected += fx.Value;
+                    PlayTrigger(item);
+                }
         }
         return Mathf.Clamp01(reflected);
     }
@@ -246,6 +267,9 @@ public static class ItemEffects
         {
             state.LeechHPFraction += leech;
             RefreshMaxHP(attacker);
+            foreach (var item in state.Items)
+                if (item != null && item.Effects != null && System.Array.Exists(item.Effects, e => e.Type == ItemEffectType.MaxHPPerKill))
+                    PlayTrigger(item);
         }
 
         // Each 300% of gold earned from the relic cuts its per-kill gain by a third, but never to 0
@@ -259,6 +283,7 @@ public static class ItemEffects
                 float perKill = killed.Tier == EnemyTier.Boss ? fx.Value3
                     : killed.Tier == EnemyTier.Normal ? fx.Value : fx.Value2;
                 state.RelicGoldBonus += perKill * scale;
+                PlayTrigger(item);
             }
         }
     }

@@ -15,6 +15,10 @@ public class FloorConfigSO : ScriptableObject
     [Tooltip("Rooms supplying this floor's ambush elites and enemies (needs an Elite Pool). Empty = RoomSystem's AmbushRoom.")]
     public RoomDataSO[] AmbushRooms;
 
+    [Header("Audio")]
+    [Tooltip("Background music for this floor, shuffled. Restarts when the floor begins. Empty = AudioManager's default tracks.")]
+    public AudioClip[] Playlist;
+
     [Header("Map (leave empty to keep the MapGenerator's own values)")]
     public MapSectionConfigSO[] Sections;
     public RoomDataSO MidBossRoom;

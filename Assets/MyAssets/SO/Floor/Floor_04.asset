@@ -14,6 +14,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FloorConfigSO
   FloorName: 'Boiling Deep '
   DifficultyMultiplier: 1.4
-  Sections: []
-  MidBossRoom: {fileID: 0}
-  BossRoom: {fileID: 0}
+  AmbushChance: 0.1
+  AmbushRooms:
+  - {fileID: 11400000, guid: 10cf43b8c0d03114da59c5d7599d5bbe, type: 2}
+  Playlist: []
+  Sections:
+  - {fileID: 11400000, guid: 4d45bdaf54030e143bed61dda75ddd73, type: 2}
+  - {fileID: 11400000, guid: f13dfa9bf10e4554aaa0d02cfec3552c, type: 2}
+  - {fileID: 11400000, guid: 6c8b0f6b21ff4c941a4faa1bffb4b35b, type: 2}
+  MidBossRoom: {fileID: 11400000, guid: fddeddd8ca48f6e44a8d54099532e955, type: 2}
+  BossRoom: {fileID: 11400000, guid: 6dec684872a003746a3113a6df5d5e9d, type: 2}
+  FixedLayout: 
+  Rules:
+    UseRules: 1
+    StartRows: 3
+    PreMidLayers: 7
+    ForcedCombatColumns: 2
+    ThirdColumnEliteChance: 0.75
+    RecruitmentColumn: 4
+    FunnelElites: 2
+    PostMidLanes: 3
+    PostMidLayers: 4
+    RecruitmentAfterMidBoss: 1
+    SacrificeRooms: 1
+    BlessingRooms: 1
+    BlackMarketRooms: 1

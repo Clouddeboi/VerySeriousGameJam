@@ -385,6 +385,10 @@ public class MapGenerator : MonoBehaviour
     private RoomDataSO defaultSacrificeRoom;
     private RoomDataSO defaultBlessingRoom;
 
+    [Header("Room music (optional)")]
+    public AudioClip SacrificeMusic;
+    public AudioClip BlessingMusic;
+
     private RoomDataSO PickRoom(MapSectionConfigSO section, MapNodeType type)
     {
         if (type == MapNodeType.BlackMarket)
@@ -404,6 +408,7 @@ public class MapGenerator : MonoBehaviour
                 defaultBlessingRoom.name = "Room_Blessing_Default";
                 defaultBlessingRoom.Type = RoomType.Blessing;
             }
+            defaultBlessingRoom.Music = BlessingMusic;
             return defaultBlessingRoom;
         }
 
@@ -415,6 +420,7 @@ public class MapGenerator : MonoBehaviour
                 defaultSacrificeRoom.name = "Room_Sacrifice_Default";
                 defaultSacrificeRoom.Type = RoomType.Sacrifice;
             }
+            defaultSacrificeRoom.Music = SacrificeMusic;
             return defaultSacrificeRoom;
         }
 

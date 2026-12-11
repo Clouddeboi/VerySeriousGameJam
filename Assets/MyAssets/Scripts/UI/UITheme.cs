@@ -255,6 +255,27 @@ public class UITheme : ScriptableObject
     public AudioClip ReplaceSfx;        // a party member is replaced
     public AudioClip ErrorSfx;          // recruitment failed
 
+    [System.Serializable]
+    public class ButtonSfx
+    {
+        [Tooltip("The button's label, e.g. Recruit, Leave, Start Run, Heads, Tails, Skip, Back. Case-insensitive.")]
+        public string ButtonName;
+        public AudioClip Click;
+        public AudioClip Hover;
+    }
+
+    [Header("Per-button sounds (override the sounds above for the named button)")]
+    public ButtonSfx[] ButtonSounds;
+
+    public ButtonSfx FindButtonSfx(string buttonObjectName)
+    {
+        if (ButtonSounds == null || string.IsNullOrEmpty(buttonObjectName)) return null;
+        string label = buttonObjectName.EndsWith("Button") ? buttonObjectName.Substring(0, buttonObjectName.Length - 6) : buttonObjectName;
+        foreach (var entry in ButtonSounds)
+            if (entry != null && string.Equals(entry.ButtonName, label, System.StringComparison.OrdinalIgnoreCase)) return entry;
+        return null;
+    }
+
     public AudioClip GetClip(UISound sound)
     {
         switch (sound)

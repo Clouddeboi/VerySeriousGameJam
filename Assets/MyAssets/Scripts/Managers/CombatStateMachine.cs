@@ -129,6 +129,7 @@ public class CombatStateMachine : MonoBehaviour
                 for (int i = 0; i < synergies.MatchedSynergies.Count; i++)
                 {
                     string displayText = synergies.MatchedSynergies[i].GetDisplayText(result);
+                    AudioManager.Instance.PlaySFX(synergies.MatchedSynergies[i].TriggerSFX);
                     TextSpawner.SpawnSynergyText(displayText,
                         SlotUI.SlotResultTextSpawnPoint.position + Vector3.up * i * 0.5f);
                 }
@@ -148,7 +149,7 @@ public class CombatStateMachine : MonoBehaviour
                 BuffDebuff.ApplyEffect(CurrentPartyMember.Health, buff);
 
             CurrentPartyMember?.PlayAttackAnimation();
-            AudioManager.Instance.PlayPlayerAttack();
+            AudioManager.Instance.PlayPlayerAttack(CurrentPartyMember?.Data?.AttackSFX);
             BuffDebuff.DeferNewBuffTicks = true;
             AttackExecution.Execute(attack, CurrentTarget.Health,
                 synergies, Enemies, CurrentTarget.Data,

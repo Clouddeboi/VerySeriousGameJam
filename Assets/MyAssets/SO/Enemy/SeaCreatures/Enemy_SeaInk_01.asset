@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69fc5bc385d25be44baef2a419aa279b, type: 3}
+  m_Name: Enemy_SeaInk_01
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  EnemyName: Sea Ink Fisherman
+  Portrait: {fileID: 21300000, guid: 794f455f1bede4649b43f9848ce76859, type: 2}
+  Types:
+  - {fileID: 11400000, guid: f3568ba055a7d454cafe40500b397262, type: 2}
+  Tier: 0
+  Faction: {fileID: 0}
+  Role: {fileID: 0}
+  BaseMaxHP: 25
+  BaseAttackDamage: 10
+  HealAmount: 10
+  AttackElement: 4
+  ImmuneToOneShot: 0
+  AttackWeight: 45
+  MissWeight: 15
+  HealWeight: 20
+  SupportWeight: 20
+  AttackBehavior: {fileID: 11400000, guid: 2eef8d26f324fae47a649471c6f22b27, type: 2}
+  HealBehavior: {fileID: 0}
+  SupportBehavior: {fileID: 11400000, guid: 64d9bb5237b69354e96119da1d8d2250, type: 2}
+  AffinityOverrides: []
+  TargetStrategy: 1
+  AttackSFX: []

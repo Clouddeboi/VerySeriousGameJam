@@ -47,6 +47,10 @@ public class EnemyData : ScriptableObject
     [Header("Target Selection")]
     public EnemyTargetStrategy TargetStrategy = EnemyTargetStrategy.Random;
 
+    [Header("Audio (all optional)")]
+    [Tooltip("One is picked at random on each attack. Empty = AudioManager's generic enemy attack sound.")]
+    public AudioClip[] AttackSFX;
+
     //Runtime stats after role multipliers apply
     public int MaxHP => Mathf.RoundToInt(BaseMaxHP * (Role != null ? Role.HPMultiplier : 1f));
     public int AttackDamage => Mathf.RoundToInt(BaseAttackDamage * (Role != null ? Role.DamageMultiplier : 1f));

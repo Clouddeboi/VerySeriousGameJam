@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2c9faa11a4c54e4eb5b10ca8077a3df, type: 3}
+  m_Name: Room_F4_Combat_Early_02
+  m_EditorClassIdentifier: Assembly-CSharp::RoomDataSO
+  Type: 0
+  PossibleEnemies:
+  - {fileID: 11400000, guid: 3a4763f61d9a06c48bf622ff8af8cd98, type: 2}
+  - {fileID: 11400000, guid: 0850356f3e655c8438ecaea56efc5836, type: 2}
+  - {fileID: 11400000, guid: bf5802135d1b49f4185100a785d9d0df, type: 2}
+  - {fileID: 11400000, guid: 63a1fff58d4f19e4b97d06383640b3a0, type: 2}
+  - {fileID: 11400000, guid: 8f6070b014c0c8241951a6df9b2c45ec, type: 2}
+  EnemyCount: 4
+  ElitePool: []
+  EliteCount: 0
+  BossPool: []
+  BossCount: 0
+  Layout: {fileID: 11400000, guid: f371384cc355d3e4e9581499f91129d8, type: 2}
+  Music: {fileID: 0}

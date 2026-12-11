@@ -13,6 +13,10 @@ public class WeaponSynergy : ScriptableObject
     [Header("Effects Granted When Triggered")]
     public SynergyEffect[] Effects;
 
+    [Header("Audio (optional)")]
+    [Tooltip("Plays when this combo triggers")]
+    public AudioClip TriggerSFX;
+
     public bool Matches(SlotResult result)
     {
         if (RequiredWeapon != null && result.Weapon != RequiredWeapon) return false;

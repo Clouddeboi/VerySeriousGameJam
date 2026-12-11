@@ -54,14 +54,42 @@ public class AudioManager : MonoBehaviour
     // Starts the shuffled playlist, or does nothing if it is already running
     public void ResumePlaylist()
     {
-        if (playlistActive || backgroundTracks == null || backgroundTracks.Length == 0) return;
+        var tracks = CurrentTracks;
+        if (playlistActive || tracks == null || tracks.Length == 0) return;
         playlistActive = true;
         PlayNextTrack();
+    }
+
+    // Floor playlist, falls back to the default tracks when a floor has none
+    private AudioClip[] floorTracks;
+    private AudioClip[] CurrentTracks => floorTracks != null && floorTracks.Length > 0 ? floorTracks : backgroundTracks;
+
+    // Restarts the playlist with the given floor's tracks
+    public void SetFloorPlaylist(AudioClip[] tracks)
+    {
+        floorTracks = tracks;
+        queue.Clear();
+        playlistActive = false;
+        musicSource.Stop();
+        ResumePlaylist();
+    }
+
+    // Room music (boss, shop, ...) falls back to the playlist when no clip is set
+    public void PlayRoomMusic(AudioClip clip)
+    {
+        if (clip != null) PlayLooped(clip);
+        else ResumePlaylist();
     }
 
     public void PlayBossMusic() => PlayLooped(bossMusic);
 
     public void PlayAmbushMusic() => PlayLooped(ambushMusic);
+
+    public void PlayRandomSFX(AudioClip[] clips)
+    {
+        if (clips == null || clips.Length == 0) return;
+        PlaySFX(clips[Random.Range(0, clips.Length)]);
+    }
 
     private void PlayLooped(AudioClip clip)
     {
@@ -78,7 +106,7 @@ public class AudioManager : MonoBehaviour
     {
         if (queue.Count == 0)
         {
-            queue.AddRange(backgroundTracks);
+            queue.AddRange(CurrentTracks);
             for (int i = queue.Count - 1; i > 0; i--)
             {
                 int j = Random.Range(0, i + 1);
@@ -120,6 +148,19 @@ public class AudioManager : MonoBehaviour
     public void PlaySlotResultShown() => PlaySFX(slotResultShown);
     public void PlayPlayerAttack() => PlaySFX(playerAttack);
     public void PlayEnemyAttack() => PlaySFX(enemyAttack);
+
+    // Own random clip when the character/enemy has any, otherwise the generic one
+    public void PlayPlayerAttack(AudioClip[] own)
+    {
+        if (own != null && own.Length > 0) PlayRandomSFX(own);
+        else PlayPlayerAttack();
+    }
+
+    public void PlayEnemyAttack(AudioClip[] own)
+    {
+        if (own != null && own.Length > 0) PlayRandomSFX(own);
+        else PlayEnemyAttack();
+    }
     public void PlayPlayerHurt() => PlaySFX(playerHurt);
     public void PlayEnemyHurt() => PlaySFX(enemyHurt);
     public void PlayBuyItem() => PlaySFX(buyItem);
