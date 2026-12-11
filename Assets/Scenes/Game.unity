@@ -9853,8 +9853,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 32e3876f99e947641a7265fb393ff217, type: 2}
   BossRoom: {fileID: 11400000, guid: 3eaebead1c1688342b8dafffe33dea63, type: 2}
   MidBossRoom: {fileID: 11400000, guid: 5a62e4aeb9efddc4ab793bd47554a14f, type: 2}
-  SacrificeMusic: {fileID: 0}
-  BlessingMusic: {fileID: 0}
+  SacrificeMusic: {fileID: 8300000, guid: 027a66b48e9c28b408a81321741899d4, type: 3}
+  BlessingMusic: {fileID: 8300000, guid: d5723e1c87df8244f92f38ad969c7a4e, type: 3}
 --- !u!1 &1201450522
 GameObject:
   m_ObjectHideFlags: 0

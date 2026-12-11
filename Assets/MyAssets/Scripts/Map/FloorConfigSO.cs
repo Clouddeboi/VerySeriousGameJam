@@ -15,6 +15,10 @@ public class FloorConfigSO : ScriptableObject
     [Tooltip("Rooms supplying this floor's ambush elites and enemies (needs an Elite Pool). Empty = RoomSystem's AmbushRoom.")]
     public RoomDataSO[] AmbushRooms;
 
+    [Header("Item odds")]
+    [Tooltip("Relative weights for item rarity on this floor: Common, Rare, Epic, Legendary, Mythical. Leave empty to use RewardSystem's defaults.")]
+    public float[] ItemRarityWeights;
+
     [Header("Audio")]
     [Tooltip("Background music for this floor, shuffled. Restarts when the floor begins. Empty = AudioManager's default tracks.")]
     public AudioClip[] Playlist;

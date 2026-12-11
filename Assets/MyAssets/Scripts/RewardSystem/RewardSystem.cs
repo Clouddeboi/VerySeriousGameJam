@@ -67,14 +67,25 @@ public class RewardSystem : MonoBehaviour
     public UniqueItemSO[] ItemPool;
     public int ItemChoiceCount = 3;
 
-    // Placeholder floor weights (Common, Rare, Epic, Legendary, Mythical) following the GDD's description:
-    // floor 1 mostly Common/Rare with rare Legendary, no Mythical before floor 2, floor 3 mostly Rare/Epic.
-    // Floors beyond the last row use the last row. Tune these numbers freely.
-    public float[][] ItemRarityWeightsByFloor =
+    [System.Serializable]
+    public class RarityRow
     {
-        new[] { 55f, 35f, 8f, 2f, 0f },
-        new[] { 30f, 40f, 22f, 6f, 2f },
-        new[] { 10f, 35f, 40f, 12f, 3f },
+        [Tooltip("Common, Rare, Epic, Legendary, Mythical")]
+        public float[] Weights = new float[5];
+        public RarityRow() { }
+        public RarityRow(params float[] w) { Weights = w; }
+    }
+
+    // Default floor weights, one row per floor (Common, Rare, Epic, Legendary, Mythical).
+    // Floors beyond the last row use the last row. A floor asset's ItemRarityWeights overrides these.
+    public RarityRow[] ItemRarityWeightsByFloor =
+    {
+        new RarityRow(65f, 25f, 9f, 1f, 0f),
+        new RarityRow(52f, 30f, 12f, 4f, 2f),
+        new RarityRow(30f, 30f, 25f, 12f, 3f),
+        new RarityRow(22f, 32f, 25f, 15f, 6f),
+        new RarityRow(15f, 32f, 27f, 18f, 8f),
+        new RarityRow(10f, 33f, 28f, 19f, 10f),
     };
 
     public void PresentItems(Action onComplete)
@@ -105,7 +116,15 @@ public class RewardSystem : MonoBehaviour
         if (ItemPool == null) return result;
 
         int floor = Mathf.Max(1, RunState.Current.Floor);
-        var weights = ItemRarityWeightsByFloor[Mathf.Min(floor, ItemRarityWeightsByFloor.Length) - 1];
+        float[] weights = null;
+        var fc = RunState.Current.FloorConfig;
+        if (fc != null && fc.ItemRarityWeights != null && fc.ItemRarityWeights.Length >= 5) weights = fc.ItemRarityWeights;
+        if (weights == null && ItemRarityWeightsByFloor != null && ItemRarityWeightsByFloor.Length > 0)
+        {
+            var row = ItemRarityWeightsByFloor[Mathf.Min(floor, ItemRarityWeightsByFloor.Length) - 1];
+            if (row != null && row.Weights != null && row.Weights.Length >= 5) weights = row.Weights;
+        }
+        if (weights == null) return result;
 
         var candidates = new List<UniqueItemSO>();
         foreach (var item in ItemPool)

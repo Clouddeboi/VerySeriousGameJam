@@ -37,7 +37,7 @@ MonoBehaviour:
   LegendaryColor: {r: 1, g: 0.8, b: 0.15, a: 1}
   MythicalColor: {r: 0.9, g: 0.2, b: 0.2, a: 1}
   ItemBorderSprite: {fileID: 0}
-  ItemBorderThickness: 8
+  ItemBorderThickness: 1
   ItemEffectTextPercent: 55
   RoomTitleSize: 50
   RoomTitleSizeDelta: {x: 1300, y: 140}
@@ -186,3 +186,4 @@ MonoBehaviour:
   PartyJoinSfx: {fileID: 0}
   ReplaceSfx: {fileID: 0}
   ErrorSfx: {fileID: 0}
+  ButtonSounds: []
