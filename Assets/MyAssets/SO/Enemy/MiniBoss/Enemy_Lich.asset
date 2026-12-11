@@ -19,7 +19,7 @@ MonoBehaviour:
   Tier: 2
   Faction: {fileID: 0}
   Role: {fileID: 0}
-  BaseMaxHP: 95
+  BaseMaxHP: 100
   BaseAttackDamage: 40
   HealAmount: 25
   AttackElement: 7
@@ -28,8 +28,9 @@ MonoBehaviour:
   MissWeight: 15
   HealWeight: 20
   SupportWeight: 15
-  AttackBehavior: {fileID: 0}
-  HealBehavior: {fileID: 11400000, guid: a6d431101eb60354b9b721f2833f61b8, type: 2}
+  AttackBehavior: {fileID: 11400000, guid: 8865e301e140a424d87ba2c47da10890, type: 2}
+  HealBehavior: {fileID: 0}
   SupportBehavior: {fileID: 11400000, guid: e7e2d884892633344837a91921fd6d89, type: 2}
   AffinityOverrides: []
-  TargetStrategy: 0
+  TargetStrategy: 7
+  AttackSFX: []

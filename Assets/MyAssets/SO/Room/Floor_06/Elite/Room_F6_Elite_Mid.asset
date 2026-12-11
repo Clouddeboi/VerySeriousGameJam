@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2c9faa11a4c54e4eb5b10ca8077a3df, type: 3}
+  m_Name: Room_F6_Elite_Mid
+  m_EditorClassIdentifier: Assembly-CSharp::RoomDataSO
+  Type: 1
+  PossibleEnemies:
+  - {fileID: 11400000, guid: f74dfa3274246854cb8a82c3fe9eac63, type: 2}
+  - {fileID: 11400000, guid: 3c8738938f6f4fa4b93847bd1844dddf, type: 2}
+  - {fileID: 11400000, guid: f8bcacef21b9c7d4a98d7d8ec4afd5aa, type: 2}
+  - {fileID: 11400000, guid: fcfa3801bc8e6f44884a47df484dc37a, type: 2}
+  - {fileID: 11400000, guid: 9380d51793ff3b24bbaf78ec43564cc1, type: 2}
+  EnemyCount: 2
+  ElitePool:
+  - {fileID: 11400000, guid: 405cf2970ef3c104d9afd1bd20bec2ec, type: 2}
+  - {fileID: 11400000, guid: a4d75652782bb0a478b289019dd7d72f, type: 2}
+  - {fileID: 11400000, guid: 2084995924c581c4388f5eb31b8231c7, type: 2}
+  EliteCount: 2
+  BossPool: []
+  BossCount: 0
+  Layout: {fileID: 11400000, guid: f371384cc355d3e4e9581499f91129d8, type: 2}
+  Music: {fileID: 0}

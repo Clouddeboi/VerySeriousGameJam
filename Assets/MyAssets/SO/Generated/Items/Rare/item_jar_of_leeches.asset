@@ -14,17 +14,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UniqueItemSO
   ItemName: Jar of Leeches
   Description: A small jar packed with squealing leeches, always hungry.
-  EffectDescription: Permanently gain +1.5% max HP for each enemy the holder defeats.
+  EffectDescription: Permanently gain +2.5% max HP for each enemy the holder defeats.
   ConditionText: 
   Icon: {fileID: 3823460853467980051, guid: fb8a6316351f8844d986156362ad0483, type: 3}
   Rarity: 1
   MaxStack: 0
   Effects:
   - Type: 9
-    Value: 0.015
+    Value: 0.025
     Value2: 0
     Value3: 0
     Chance: 1
     Duration: 0
     Effect: {fileID: 0}
     Modifier: {fileID: 0}
+  TriggerSFX: {fileID: 0}

@@ -6815,6 +6815,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0e370c37e24235d45b742ee8ef667f37, type: 2}
   - {fileID: 11400000, guid: 6bc5e6fed9dacc145b176bd40ea6a8f1, type: 2}
   - {fileID: 11400000, guid: fe93edfb2988a2e4cab126b2a4aacd58, type: 2}
+  - {fileID: 11400000, guid: 03e1675560bcb72468570778f492eda4, type: 2}
 --- !u!1 &797804901
 GameObject:
   m_ObjectHideFlags: 0
@@ -7975,6 +7976,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2fd3420fa8b8f0d4b85c2ddc89a288a7, type: 2}
   - {fileID: 11400000, guid: 979d73da81dec65449c8fc894c202415, type: 2}
   - {fileID: 11400000, guid: 5c91413a2d32b4345a877cdaabead484, type: 2}
+  - {fileID: 11400000, guid: c2f6670f8ba73d4429dadae1722dab1d, type: 2}
   Currency: {fileID: 543704088}
   RewardSystem: {fileID: 882142841}
   UI: {fileID: 1526940679}

@@ -12,11 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6f5b4a19cca13e14eaf845b153cb5fbf, type: 3}
   m_Name: Reward_MagicOdds
   m_EditorClassIdentifier: Assembly-CSharp::RewardData
-  DisplayName: Magic Chance Up +10
+  DisplayName: Magic Chance Up +5
   Type: 1
   Icon: {fileID: 5778662091005612396, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
+  Scope: 0
   GoldAmount: 0
   TargetWeapon: {fileID: 0}
   TargetElement: {fileID: 11400000, guid: 6c7a3bb2e4a74784fb46f4354026b3e5, type: 2}
-  WeightDelta: 10
+  TargetModifier: {fileID: 0}
+  WeightDelta: 5
   HealAmount: 0
+  Item: {fileID: 0}

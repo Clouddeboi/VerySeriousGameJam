@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UniqueItemSO
   ItemName: Moldy Bread
   Description: Half-eaten and thoroughly regrettable. Best thrown at enemies.
-  EffectDescription: Every attack has a +2% chance to Poison the target on hit.
+  EffectDescription: Every attack has a +5% chance to Poison the target on hit.
   ConditionText: 
   Icon: {fileID: 2979994323688825097, guid: fb8a6316351f8844d986156362ad0483, type: 3}
   Rarity: 0
@@ -24,7 +24,8 @@ MonoBehaviour:
     Value: 0
     Value2: 0
     Value3: 0
-    Chance: 0.02
+    Chance: 0.05
     Duration: 0
     Effect: {fileID: 11400000, guid: faec145ee7b52a94995893d7c8a89058, type: 2}
     Modifier: {fileID: 0}
+  TriggerSFX: {fileID: 0}

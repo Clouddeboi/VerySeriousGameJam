@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f5b4a19cca13e14eaf845b153cb5fbf, type: 3}
+  m_Name: Reward_Miss_Chance
+  m_EditorClassIdentifier: Assembly-CSharp::RewardData
+  DisplayName: Miss Chance up +5
+  Type: 0
+  Icon: {fileID: 5107807210689817074, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
+  Scope: 0
+  GoldAmount: 0
+  TargetWeapon: {fileID: 0}
+  TargetElement: {fileID: 0}
+  TargetModifier: {fileID: 11400000, guid: 132e692e8104f2b4083c8ea38a51cfd7, type: 2}
+  WeightDelta: 5
+  HealAmount: 0
+  Item: {fileID: 0}

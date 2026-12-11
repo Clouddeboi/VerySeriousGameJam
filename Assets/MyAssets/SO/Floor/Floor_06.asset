@@ -12,8 +12,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 555c4d94931828341a40d9a593dd617a, type: 3}
   m_Name: Floor_06
   m_EditorClassIdentifier: Assembly-CSharp::FloorConfigSO
-  FloorName: The Further
-  DifficultyMultiplier: 1.7
-  Sections: []
-  MidBossRoom: {fileID: 0}
-  BossRoom: {fileID: 0}
+  FloorName: The Unknown
+  DifficultyMultiplier: 1.6
+  AmbushChance: 0.1
+  AmbushRooms:
+  - {fileID: 11400000, guid: af005cb2e7b123144aef611ea13be816, type: 2}
+  Playlist:
+  - {fileID: 8300000, guid: 9eb1f1be1cee00442a22d93ea940b50b, type: 3}
+  - {fileID: 8300000, guid: 25ffd9203321b3840a8ded7152394b8f, type: 3}
+  - {fileID: 8300000, guid: d5723e1c87df8244f92f38ad969c7a4e, type: 3}
+  Sections:
+  - {fileID: 11400000, guid: 0f323c993dd90e74f86091e1863f8a54, type: 2}
+  - {fileID: 11400000, guid: 9e81832163c28ac4ca0e1670732a8b0f, type: 2}
+  - {fileID: 11400000, guid: 486a83cd9c6dca14889f1e0e80f16e72, type: 2}
+  MidBossRoom: {fileID: 11400000, guid: 84d42ff21d08d20478970c895c3faa11, type: 2}
+  BossRoom: {fileID: 11400000, guid: ece26c56252822f488721df58869bd8a, type: 2}
+  FixedLayout: 
+  Rules:
+    UseRules: 1
+    StartRows: 3
+    PreMidLayers: 7
+    ForcedCombatColumns: 2
+    ThirdColumnEliteChance: 0.75
+    RecruitmentColumn: 4
+    FunnelElites: 2
+    PostMidLanes: 3
+    PostMidLayers: 4
+    RecruitmentAfterMidBoss: 1
+    SacrificeRooms: 1
+    BlessingRooms: 1
+    BlackMarketRooms: 1

@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69fc5bc385d25be44baef2a419aa279b, type: 3}
+  m_Name: Enemy_Elite_Death_Gargoyle
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  EnemyName: Death Mage Gargoyle
+  Portrait: {fileID: 21300000, guid: ac7d557128d8b0342a58288ebb18dd71, type: 2}
+  Types:
+  - {fileID: 11400000, guid: 9db90a188d92fc847b3970ee02b2761d, type: 2}
+  Tier: 1
+  Faction: {fileID: 0}
+  Role: {fileID: 0}
+  BaseMaxHP: 110
+  BaseAttackDamage: 15
+  HealAmount: 20
+  AttackElement: 7
+  ImmuneToOneShot: 0
+  AttackWeight: 45
+  MissWeight: 15
+  HealWeight: 10
+  SupportWeight: 30
+  AttackBehavior: {fileID: 11400000, guid: 3bde207dfd03c2f4e97b79b29baa75fa, type: 2}
+  HealBehavior: {fileID: 0}
+  SupportBehavior: {fileID: 11400000, guid: 64d9bb5237b69354e96119da1d8d2250, type: 2}
+  AffinityOverrides: []
+  TargetStrategy: 7
+  AttackSFX: []

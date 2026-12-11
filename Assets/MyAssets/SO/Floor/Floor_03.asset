@@ -20,7 +20,6 @@ MonoBehaviour:
   Playlist:
   - {fileID: 8300000, guid: ffb3bfe114647174e8b3c04271368b5f, type: 3}
   - {fileID: 8300000, guid: c925a83e509659f45908f4fb7bc4a44a, type: 3}
-  - {fileID: 8300000, guid: 9eb1f1be1cee00442a22d93ea940b50b, type: 3}
   - {fileID: 8300000, guid: 027a66b48e9c28b408a81321741899d4, type: 3}
   Sections:
   - {fileID: 11400000, guid: c0f4536a93ff63f4fbabd34d04ba5d54, type: 2}
