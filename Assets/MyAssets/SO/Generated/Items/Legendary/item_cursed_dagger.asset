@@ -13,10 +13,9 @@ MonoBehaviour:
   m_Name: item_cursed_dagger
   m_EditorClassIdentifier: Assembly-CSharp::UniqueItemSO
   ItemName: Cursed Dagger
-  Description: A small rusty blade that whispers of blood. It rewards precision and
-    punishes failure.
-  EffectDescription: Each attack that connects grants +5% base damage. Missing resets
-    this bonus to 0.
+  Description: A small rusty dagger that gives off an evil aura.
+  EffectDescription: +5% base damage per hit that connects. A miss resets the bonus
+    to 0.
   ConditionText: 
   Icon: {fileID: 1048192003200142987, guid: fb8a6316351f8844d986156362ad0483, type: 3}
   Rarity: 3
@@ -30,3 +29,5 @@ MonoBehaviour:
     Duration: 0
     Effect: {fileID: 0}
     Modifier: {fileID: 0}
+    Element: 0
+  TriggerSFX: {fileID: 0}

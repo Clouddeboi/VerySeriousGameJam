@@ -13,20 +13,21 @@ MonoBehaviour:
   m_Name: item_fat_hungry_toad
   m_EditorClassIdentifier: Assembly-CSharp::UniqueItemSO
   ItemName: Fat Hungry Toad
-  Description: A big, fat, hungry toad. He really, really wants you to choose him.
-  EffectDescription: On attack, 50% chance to steal all of the target's buffs and
-    deal extra damage equal to 15% of the holder's max HP.
+  Description: A big fat hungry toad, he really wants you to choose him.
+  EffectDescription: On attack, 50% chance to steal the enemy's buffs and deal 20%
+    of the attacker's max HP as extra damage.
   ConditionText: 
   Icon: {fileID: 5792211017009956434, guid: fb8a6316351f8844d986156362ad0483, type: 3}
   Rarity: 4
-  MaxStack: 2
+  MaxStack: 0
   Effects:
   - Type: 15
-    Value: 0.15
+    Value: 0.2
     Value2: 0
     Value3: 0
     Chance: 0.5
     Duration: 0
     Effect: {fileID: 0}
     Modifier: {fileID: 0}
+    Element: 0
   TriggerSFX: {fileID: 0}

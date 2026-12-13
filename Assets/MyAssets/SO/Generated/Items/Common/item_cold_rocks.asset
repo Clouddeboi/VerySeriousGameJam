@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: item_cold_rocks
   m_EditorClassIdentifier: Assembly-CSharp::UniqueItemSO
   ItemName: Cold Rocks
-  Description: A pile of stones that never warm up, no matter how long you hold them.
-  EffectDescription: Every attack has a +5% chance to Freeze the target on hit.
+  Description: A pile of very cold rocks.
+  EffectDescription: +5% chance to Freeze an enemy on hit from any attack.
   ConditionText: 
   Icon: {fileID: -571928884868452169, guid: fb8a6316351f8844d986156362ad0483, type: 3}
   Rarity: 0
@@ -28,4 +28,5 @@ MonoBehaviour:
     Duration: 0
     Effect: {fileID: 11400000, guid: bb8d4705cd52d8149a8e1b2d6c18f7fa, type: 2}
     Modifier: {fileID: 0}
+    Element: 0
   TriggerSFX: {fileID: 0}

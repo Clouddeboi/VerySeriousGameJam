@@ -16,5 +16,6 @@ public enum ItemEffectType
     GoldPerKill,            // Value/Value2/Value3 = gold bonus per regular/elite/boss kill by the holder
     PoisonSpread,           // Attacks applying Effect also get Modifier (spread) and +Value damage
     OHKOAfterMiss,          // Each miss queues one attack that gets Modifier (one shot)
-    StealBuffs              // Chance on attack to steal the target's buffs and deal Value of holder max HP extra
+    StealBuffs,             // Chance on attack to steal the target's buffs and deal Value of holder max HP extra
+    ElementDamage           // Element = which element's attacks; Value = fraction added (negative lowers)
 }

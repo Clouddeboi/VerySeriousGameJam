@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: item_ring_sacrifice_yellow
   m_EditorClassIdentifier: Assembly-CSharp::UniqueItemSO
   ItemName: Ring of Sacrifice (Yellow)
-  Description: A ring set with a yellow jewel. Safety always has a price.
-  EffectDescription: +15% base defense, but -10% base damage.
+  Description: A ring with a yellow jewel.
+  EffectDescription: +15% base defense, but -10% base attack.
   ConditionText: 
   Icon: {fileID: -728885489271163863, guid: fb8a6316351f8844d986156362ad0483, type: 3}
   Rarity: 2
@@ -28,6 +28,7 @@ MonoBehaviour:
     Duration: 0
     Effect: {fileID: 0}
     Modifier: {fileID: 0}
+    Element: 0
   - Type: 2
     Value: -0.1
     Value2: 0
@@ -36,3 +37,5 @@ MonoBehaviour:
     Duration: 0
     Effect: {fileID: 0}
     Modifier: {fileID: 0}
+    Element: 0
+  TriggerSFX: {fileID: 0}

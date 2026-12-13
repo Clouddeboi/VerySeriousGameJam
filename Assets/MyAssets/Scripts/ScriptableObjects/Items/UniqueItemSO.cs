@@ -45,4 +45,5 @@ public class ItemEffect
     public int Duration;
     public EffectDataSO Effect;
     public ModifierSymbol Modifier;
+    public ElementType Element;
 }

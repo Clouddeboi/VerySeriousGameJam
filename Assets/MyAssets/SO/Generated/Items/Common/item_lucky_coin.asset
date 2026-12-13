@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: item_lucky_coin
   m_EditorClassIdentifier: Assembly-CSharp::UniqueItemSO
   ItemName: Lucky Coin
-  Description: Heads on one side. Heads on the other. Fortune never argues.
-  EffectDescription: +10% gold from all sources.
+  Description: A lucky coin, it's heads on both sides.
+  EffectDescription: +10% gold gain from all sources.
   ConditionText: 
   Icon: {fileID: -1899640813722878157, guid: fb8a6316351f8844d986156362ad0483, type: 3}
   Rarity: 0
@@ -28,3 +28,5 @@ MonoBehaviour:
     Duration: 0
     Effect: {fileID: 0}
     Modifier: {fileID: 0}
+    Element: 0
+  TriggerSFX: {fileID: 0}

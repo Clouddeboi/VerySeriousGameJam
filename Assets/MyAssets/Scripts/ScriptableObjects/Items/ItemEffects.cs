@@ -137,6 +137,14 @@ public static class ItemEffects
         if (target != null && target.Tier != EnemyTier.Normal)
             damage += SumItems(state.Items, ItemEffectType.DamageVsEliteAndBoss);
 
+        if (attack.Element != null)
+            foreach (var item in state.Items)
+            {
+                if (item == null || item.Effects == null) continue;
+                foreach (var fx in item.Effects)
+                    if (fx.Type == ItemEffectType.ElementDamage && fx.Element == attack.Element.Type) damage += fx.Value;
+            }
+
         var appliedEffect = AppliedEffect(attack);
         foreach (var item in state.Items)
         {

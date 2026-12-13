@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: item_cobra
   m_EditorClassIdentifier: Assembly-CSharp::UniqueItemSO
   ItemName: Cobra
-  Description: A coiled cobra that seems calm around you. Its fangs are another story.
-  EffectDescription: The holder's Poison attacks spread to other enemies and deal
-    +10% more damage. Max 1.
+  Description: A cobra snake, it seems passive towards you.
+  EffectDescription: The holder's Poison attacks always spread and do +10% more damage.
+    Max 1.
   ConditionText: 
   Icon: {fileID: -5935659836537814805, guid: fb8a6316351f8844d986156362ad0483, type: 3}
   Rarity: 3
@@ -29,3 +29,5 @@ MonoBehaviour:
     Duration: 0
     Effect: {fileID: 11400000, guid: faec145ee7b52a94995893d7c8a89058, type: 2}
     Modifier: {fileID: 11400000, guid: ffcec3a146ef26549af9879aee04ece7, type: 2}
+    Element: 0
+  TriggerSFX: {fileID: 0}

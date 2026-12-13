@@ -622,3 +622,27 @@ MonoBehaviour:
   - id: item_fat_hungry_toad
     guid: 4409aa4c243e80949819ab4d6a497911
     adopted: 0
+  - id: item_rat
+    guid: ee4f12510cad9444a90b2ca5499d62e9
+    adopted: 0
+  - id: item_ember
+    guid: 9d5fdcdcf53e70e40b2ce6ed82bb6b39
+    adopted: 0
+  - id: item_flask
+    guid: 8dda32698d143864a918ff809b612237
+    adopted: 0
+  - id: item_dead_mouse
+    guid: 568ccba3d396bb0479d06d92d523340f
+    adopted: 0
+  - id: item_small_cross
+    guid: d8c4757c0e1d9594db4da040d21c7b66
+    adopted: 0
+  - id: item_magic_turtle
+    guid: a30a8a60c79ef7547a1958ce08f7286c
+    adopted: 0
+  - id: item_snowflake
+    guid: 4327184bede2276408c4caf71975d052
+    adopted: 0
+  - id: item_spiky_lizard
+    guid: d0e68c65238a4da4b9a33c320804ce37
+    adopted: 0

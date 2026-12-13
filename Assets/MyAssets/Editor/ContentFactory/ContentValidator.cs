@@ -209,6 +209,7 @@ namespace CasinoDungeon.ContentFactory
                 foreach (var fx in it.effects)
                 {
                     if (!Enum.TryParse(fx.type, out ItemEffectType _)) r.Error(it.id, $"Unknown effect type '{fx.type}'.");
+                    if (!string.IsNullOrEmpty(fx.element) && !Enum.TryParse(fx.element, out ElementType _)) r.Error(it.id, $"Unknown element '{fx.element}'.");
                     Range01(r, it.id, "chance", fx.chance);
                     Ref(r, it.id, "effectId", fx.effectId, effects);
                     Ref(r, it.id, "modifierId", fx.modifierId, modifiers);

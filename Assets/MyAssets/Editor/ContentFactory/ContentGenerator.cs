@@ -507,6 +507,7 @@ namespace CasinoDungeon.ContentFactory
                         e.FindPropertyRelative("Duration").intValue = fx[i].duration;
                         e.FindPropertyRelative("Effect").objectReferenceValue = string.IsNullOrEmpty(fx[i].effectId) ? null : registry.Resolve<EffectDataSO>(fx[i].effectId);
                         e.FindPropertyRelative("Modifier").objectReferenceValue = string.IsNullOrEmpty(fx[i].modifierId) ? null : registry.Resolve<ModifierSymbol>(fx[i].modifierId);
+                        SetEnumRelative(e.FindPropertyRelative("Element"), string.IsNullOrEmpty(fx[i].element) ? "None" : fx[i].element);
                     }
                 }
                 Finish(asset, so, created);

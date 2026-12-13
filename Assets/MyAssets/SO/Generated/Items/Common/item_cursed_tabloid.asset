@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: item_cursed_tabloid
   m_EditorClassIdentifier: Assembly-CSharp::UniqueItemSO
   ItemName: Cursed Tabloid
-  Description: 'Today''s headline: your enemies. The ink hums with ominous energy.'
+  Description: A cursed tabloid, it radiates an ominous energy.
   EffectDescription: +10% damage to Elites and Bosses.
   ConditionText: 
   Icon: {fileID: 1531450997595653787, guid: fb8a6316351f8844d986156362ad0483, type: 3}
@@ -28,3 +28,5 @@ MonoBehaviour:
     Duration: 0
     Effect: {fileID: 0}
     Modifier: {fileID: 0}
+    Element: 0
+  TriggerSFX: {fileID: 0}

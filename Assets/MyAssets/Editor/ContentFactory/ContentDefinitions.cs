@@ -213,6 +213,7 @@ namespace CasinoDungeon.ContentFactory
         public int duration;
         public string effectId;
         public string modifierId;
+        public string element;                // ElementType enum name (ElementDamage)
     }
 
     [Serializable] public class ItemFile { public ItemDef[] items; }

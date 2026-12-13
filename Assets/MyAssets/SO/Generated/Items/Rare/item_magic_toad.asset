@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: item_magic_toad
   m_EditorClassIdentifier: Assembly-CSharp::UniqueItemSO
   ItemName: Magic Toad
-  Description: So tempting to lick. Its fumes weave an irresistible aura.
-  EffectDescription: Starts each battle with 1 turn of Attack Up. Permanently raises
-    the Confusion chance on this character's reel by +10.
+  Description: It is so tempting to lick, its fumes give off an aura that is irresistible.
+  EffectDescription: 1 turn of Attack Up when starting battle, and +10% chance of
+    rolling Confusion.
   ConditionText: 
   Icon: {fileID: 3938863134770605109, guid: fb8a6316351f8844d986156362ad0483, type: 3}
   Rarity: 1
@@ -29,6 +29,7 @@ MonoBehaviour:
     Duration: 1
     Effect: {fileID: 11400000, guid: ae68de5d54d86504784320650587b20b, type: 2}
     Modifier: {fileID: 0}
+    Element: 0
   - Type: 7
     Value: 10
     Value2: 0
@@ -37,3 +38,5 @@ MonoBehaviour:
     Duration: 0
     Effect: {fileID: 0}
     Modifier: {fileID: 11400000, guid: 271e50c98143a7f4da9e0da05c0c905e, type: 2}
+    Element: 0
+  TriggerSFX: {fileID: 0}

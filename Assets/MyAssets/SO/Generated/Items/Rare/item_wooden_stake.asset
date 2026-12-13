@@ -13,19 +13,20 @@ MonoBehaviour:
   m_Name: item_wooden_stake
   m_EditorClassIdentifier: Assembly-CSharp::UniqueItemSO
   ItemName: Wooden Stake
-  Description: Rather large for a stake. Made for drinking life from the wicked.
-  EffectDescription: All attacks heal the holder for 5% of the damage dealt (lifesteal).
+  Description: A wooden stake, it's rather large.
+  EffectDescription: +2% life steal per hit on all attacks.
   ConditionText: 
   Icon: {fileID: 3060216920672015149, guid: fb8a6316351f8844d986156362ad0483, type: 3}
   Rarity: 1
   MaxStack: 0
   Effects:
   - Type: 8
-    Value: 0.05
+    Value: 0.02
     Value2: 0
     Value3: 0
     Chance: 1
     Duration: 0
     Effect: {fileID: 0}
     Modifier: {fileID: 0}
+    Element: 0
   TriggerSFX: {fileID: 0}

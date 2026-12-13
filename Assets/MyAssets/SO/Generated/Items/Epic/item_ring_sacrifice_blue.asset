@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: item_ring_sacrifice_blue
   m_EditorClassIdentifier: Assembly-CSharp::UniqueItemSO
   ItemName: Ring of Sacrifice (Blue)
-  Description: A ring set with a blue jewel. Power always has a price.
-  EffectDescription: +15% base damage, but -10% base defense.
+  Description: A ring with a blue jewel.
+  EffectDescription: +15% base attack, but -10% base defense.
   ConditionText: 
   Icon: {fileID: 4041261442976228809, guid: fb8a6316351f8844d986156362ad0483, type: 3}
   Rarity: 2
@@ -28,6 +28,7 @@ MonoBehaviour:
     Duration: 0
     Effect: {fileID: 0}
     Modifier: {fileID: 0}
+    Element: 0
   - Type: 3
     Value: -0.1
     Value2: 0
@@ -36,3 +37,5 @@ MonoBehaviour:
     Duration: 0
     Effect: {fileID: 0}
     Modifier: {fileID: 0}
+    Element: 0
+  TriggerSFX: {fileID: 0}

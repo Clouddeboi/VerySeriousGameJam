@@ -13,19 +13,20 @@ MonoBehaviour:
   m_Name: item_shield
   m_EditorClassIdentifier: Assembly-CSharp::UniqueItemSO
   ItemName: Shield
-  Description: A sturdy shield, dented by battles you never saw.
-  EffectDescription: +10% base defense.
+  Description: A sturdy looking shield.
+  EffectDescription: +5% base defense.
   ConditionText: 
   Icon: {fileID: -7959873056996573554, guid: fb8a6316351f8844d986156362ad0483, type: 3}
   Rarity: 1
   MaxStack: 0
   Effects:
   - Type: 3
-    Value: 0.1
+    Value: 0.05
     Value2: 0
     Value3: 0
     Chance: 1
     Duration: 0
     Effect: {fileID: 0}
     Modifier: {fileID: 0}
+    Element: 0
   TriggerSFX: {fileID: 0}
