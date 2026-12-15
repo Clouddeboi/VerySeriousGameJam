@@ -46,4 +46,5 @@ public class ItemEffect
     public EffectDataSO Effect;
     public ModifierSymbol Modifier;
     public ElementType Element;
+    public string EnemyTypeName;
 }

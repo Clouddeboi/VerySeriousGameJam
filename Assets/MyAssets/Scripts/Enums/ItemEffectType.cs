@@ -17,5 +17,9 @@ public enum ItemEffectType
     PoisonSpread,           // Attacks applying Effect also get Modifier (spread) and +Value damage
     OHKOAfterMiss,          // Each miss queues one attack that gets Modifier (one shot)
     StealBuffs,             // Chance on attack to steal the target's buffs and deal Value of holder max HP extra
-    ElementDamage           // Element = which element's attacks; Value = fraction added (negative lowers)
+    ElementDamage,          // Element = which element's attacks; Value = fraction added (negative lowers)
+    DamageVsEnemyType,      // EnemyTypeName = enemy type (matches EnemyType.TypeName); Value = fraction extra damage
+    RoomEnterBuff,          // On entering a room: Effect to one ally + heal Value. Value2 0 = lowest Defense ally, 1 = lowest HP% ally
+    MaxHPPerRoom,           // Value = permanent fraction of base max HP gained per room entered
+    PartyBuffOnCombatStart  // Applies Effect (Duration turns) to every living party member when combat starts
 }

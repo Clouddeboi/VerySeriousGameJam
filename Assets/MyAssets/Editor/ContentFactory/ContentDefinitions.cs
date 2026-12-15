@@ -73,6 +73,7 @@ namespace CasinoDungeon.ContentFactory
         public int healPerTurn;
         public float healPercentMaxHP;
         public bool preventsAction;
+        public bool taunts;
         public bool blocksIncomingDamage;
         public bool onlyBlocksEnemyAttacks = true;
         public float outgoingDamageMultiplier = 1f;
@@ -214,6 +215,7 @@ namespace CasinoDungeon.ContentFactory
         public string effectId;
         public string modifierId;
         public string element;                // ElementType enum name (ElementDamage)
+        public string enemyTypeName;          // EnemyType.TypeName (DamageVsEnemyType)
     }
 
     [Serializable] public class ItemFile { public ItemDef[] items; }

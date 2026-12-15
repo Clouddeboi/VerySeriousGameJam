@@ -103,6 +103,7 @@ public class RoomSystem : MonoBehaviour
             if (room.Type == RoomType.Recruitment || room.Type == RoomType.Sacrifice || room.Type == RoomType.Blessing) LayoutController.HideForOverlay();
             else LayoutController.ApplyLayout(room.Layout);
             AudioManager.Instance.PlayEnterRoom();
+            ItemEffects.OnRoomEnter(Combat.BuffDebuff);
             PlayMusicFor(room);
 
             if (RollsAmbush(room))

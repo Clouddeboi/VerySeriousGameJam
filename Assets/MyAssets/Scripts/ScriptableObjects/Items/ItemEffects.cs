@@ -73,7 +73,7 @@ public static class ItemEffects
     public static int MaxHP(Character c)
     {
         var state = RunState.Current.GetCharacter(c);
-        float pct = 1f + SumItems(state.Items, ItemEffectType.MaxHPPercent) + state.LeechHPFraction + state.SacrificeMaxHP;
+        float pct = 1f + SumItems(state.Items, ItemEffectType.MaxHPPercent) + state.LeechHPFraction + state.RoomHPFraction + state.SacrificeMaxHP;
         return Mathf.Max(1, Mathf.RoundToInt(c.MaxHP * Mathf.Max(0.1f, pct))) + state.MaxHPBonus;
     }
 
@@ -123,7 +123,73 @@ public static class ItemEffects
                     buffs.ApplyEffect(member.Health, fx.Effect, fx.Duration > 0 ? fx.Duration : -1);
                     PlayTrigger(item);
                 }
+                else if (fx.Type == ItemEffectType.PartyBuffOnCombatStart && fx.Effect != null)
+                {
+                    foreach (var ally in PartyManager.Instance.ActiveMembers)
+                        if (ally != null && !ally.Health.IsDead)
+                            buffs.ApplyEffect(ally.Health, fx.Effect, fx.Duration > 0 ? fx.Duration : -1);
+                    PlayTrigger(item);
+                }
         }
+    }
+
+    // Called when a room is entered: Atlas growth plus the Guardian's and Paladin's amulets
+    public static void OnRoomEnter(BuffDebuffSystem buffs)
+    {
+        var members = PartyManager.Instance.ActiveMembers;
+        foreach (var member in members)
+        {
+            if (member == null || member.Health.IsDead) continue;
+            var state = RunState.Current.GetCharacter(member.Data);
+            bool grew = false;
+            foreach (var item in state.Items)
+            {
+                if (item == null || item.Effects == null) continue;
+                foreach (var fx in item.Effects)
+                {
+                    if (fx.Type == ItemEffectType.MaxHPPerRoom)
+                    {
+                        state.RoomHPFraction += fx.Value;
+                        grew = true;
+                    }
+                    else if (fx.Type == ItemEffectType.RoomEnterBuff)
+                    {
+                        var ally = fx.Value2 > 0.5f ? LowestHPPercent(members) : LowestDefense(members);
+                        if (ally == null) continue;
+                        if (fx.Effect != null) buffs.ApplyEffect(ally.Health, fx.Effect, fx.Duration > 0 ? fx.Duration : -1);
+                        if (fx.Value > 0f) ally.Health.Heal(Mathf.RoundToInt(fx.Value));
+                        PlayTrigger(item);
+                    }
+                }
+            }
+            if (grew) RefreshMaxHP(member);
+        }
+    }
+
+    private static PartyMember LowestDefense(IEnumerable<PartyMember> members)
+    {
+        PartyMember best = null;
+        float min = float.MaxValue;
+        foreach (var m in members)
+        {
+            if (m == null || m.Health.IsDead) continue;
+            float d = Defense(m.Data);
+            if (d < min) { min = d; best = m; }
+        }
+        return best;
+    }
+
+    private static PartyMember LowestHPPercent(IEnumerable<PartyMember> members)
+    {
+        PartyMember best = null;
+        float min = float.MaxValue;
+        foreach (var m in members)
+        {
+            if (m == null || m.Health.IsDead) continue;
+            float p = (float)m.Health.CurrentHP / Mathf.Max(1, m.Health.MaxHP);
+            if (p < min) { min = p; best = m; }
+        }
+        return best;
     }
 
     // Adjusts a freshly built attack: damage bonuses, lifesteal, poison spread and the Totem's one shot
@@ -136,6 +202,22 @@ public static class ItemEffects
         float damage = 1f;
         if (target != null && target.Tier != EnemyTier.Normal)
             damage += SumItems(state.Items, ItemEffectType.DamageVsEliteAndBoss);
+
+        if (target != null && target.Data != null && target.Data.Types != null)
+            foreach (var item in state.Items)
+            {
+                if (item == null || item.Effects == null) continue;
+                foreach (var fx in item.Effects)
+                {
+                    if (fx.Type != ItemEffectType.DamageVsEnemyType || string.IsNullOrEmpty(fx.EnemyTypeName)) continue;
+                    foreach (var t in target.Data.Types)
+                        if (t != null && string.Equals(t.TypeName, fx.EnemyTypeName, System.StringComparison.OrdinalIgnoreCase))
+                        {
+                            damage += fx.Value;
+                            break;
+                        }
+                }
+            }
 
         if (attack.Element != null)
             foreach (var item in state.Items)

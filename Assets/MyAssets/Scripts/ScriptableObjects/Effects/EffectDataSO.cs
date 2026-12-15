@@ -61,6 +61,10 @@ public class EffectDataSO : ScriptableObject
     [Header("Action Prevention (exp. Freeze)")]
     public bool PreventsAction = false;
 
+    [Header("Taunt")]
+    [Tooltip("While active, enemies must target this character if they can")]
+    public bool Taunts = false;
+
     [Header("Incoming Damage Block (exp. Shield)")]
     public bool BlocksIncomingDamage = false;
     public bool OnlyBlocksEnemyAttacks = true;

@@ -102,6 +102,9 @@ public class EnemyAIExecutor : MonoBehaviour
         var living = GetLivingPartyMembers();
         if (living.Count == 0) return null;
 
+        var taunters = living.FindAll(m => BuffDebuff.IsTaunting(m.Health));
+        if (taunters.Count > 0) living = taunters;
+
         switch (strategy)
         {
             case EnemyTargetStrategy.Random:

@@ -200,6 +200,7 @@ namespace CasinoDungeon.ContentFactory
                 Set(so, d.id, "HealPerTurn", d.healPerTurn);
                 Set(so, d.id, "HealPercentMaxHP", d.healPercentMaxHP);
                 Set(so, d.id, "PreventsAction", d.preventsAction);
+                Set(so, d.id, "Taunts", d.taunts);
                 Set(so, d.id, "BlocksIncomingDamage", d.blocksIncomingDamage);
                 Set(so, d.id, "OnlyBlocksEnemyAttacks", d.onlyBlocksEnemyAttacks);
                 Set(so, d.id, "OutgoingDamageMultiplier", d.outgoingDamageMultiplier);
@@ -508,6 +509,7 @@ namespace CasinoDungeon.ContentFactory
                         e.FindPropertyRelative("Effect").objectReferenceValue = string.IsNullOrEmpty(fx[i].effectId) ? null : registry.Resolve<EffectDataSO>(fx[i].effectId);
                         e.FindPropertyRelative("Modifier").objectReferenceValue = string.IsNullOrEmpty(fx[i].modifierId) ? null : registry.Resolve<ModifierSymbol>(fx[i].modifierId);
                         SetEnumRelative(e.FindPropertyRelative("Element"), string.IsNullOrEmpty(fx[i].element) ? "None" : fx[i].element);
+                        e.FindPropertyRelative("EnemyTypeName").stringValue = fx[i].enemyTypeName ?? "";
                     }
                 }
                 Finish(asset, so, created);

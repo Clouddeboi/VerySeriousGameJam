@@ -75,6 +75,7 @@ public class CharacterRunState
     public readonly List<UniqueItemSO> Items = new List<UniqueItemSO>();
     public float LeechHPFraction;     // permanent max HP gained from kills (Jar of Leeches)
     public float RelicGoldBonus;      // gold bonus earned from kills (Relic of Gousmont)
+    public float RoomHPFraction;      // permanent max HP gained from rooms entered (Atlas)
 
     // Per-battle item state, reset when combat starts
     public int DaggerStreak;
