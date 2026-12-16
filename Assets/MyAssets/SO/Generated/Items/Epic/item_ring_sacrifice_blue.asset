@@ -16,7 +16,7 @@ MonoBehaviour:
   Description: A ring with a blue jewel.
   EffectDescription: +15% base attack, but -10% base defense.
   ConditionText: 
-  Icon: {fileID: 4041261442976228809, guid: fb8a6316351f8844d986156362ad0483, type: 3}
+  Icon: {fileID: 1076910345, guid: b4f7bce84d1c6914b82dcc1724de17b4, type: 3}
   Rarity: 2
   MaxStack: 0
   Effects:
@@ -29,6 +29,7 @@ MonoBehaviour:
     Effect: {fileID: 0}
     Modifier: {fileID: 0}
     Element: 0
+    EnemyTypeName: 
   - Type: 3
     Value: -0.1
     Value2: 0
@@ -38,4 +39,5 @@ MonoBehaviour:
     Effect: {fileID: 0}
     Modifier: {fileID: 0}
     Element: 0
+    EnemyTypeName: 
   TriggerSFX: {fileID: 0}

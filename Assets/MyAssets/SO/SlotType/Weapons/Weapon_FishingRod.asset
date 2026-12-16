@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Weapon_FishingRod
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSymbol
   DisplayName: Fishing Rod
-  BaseDamage: 3
+  BaseDamage: 5
   BaseHitCount: 1
   Icon: {fileID: 6999841622206911053, guid: f8adecbb5db6d2d41aa713e042d49a44, type: 3}

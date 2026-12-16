@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: weapon_amulet
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSymbol
   DisplayName: Amulet
-  BaseDamage: 4
-  BaseHitCount: 1
+  BaseDamage: 5
+  BaseHitCount: 2
   Icon: {fileID: -7172188833002963798, guid: 838205cdf1f851848a956695ca4cdba9, type: 3}

@@ -21,5 +21,17 @@ public enum ItemEffectType
     DamageVsEnemyType,      // EnemyTypeName = enemy type (matches EnemyType.TypeName); Value = fraction extra damage
     RoomEnterBuff,          // On entering a room: Effect to one ally + heal Value. Value2 0 = lowest Defense ally, 1 = lowest HP% ally
     MaxHPPerRoom,           // Value = permanent fraction of base max HP gained per room entered
+    ApplyEffectWhenHit,     // When an enemy hits the holder: Chance to apply Effect (Duration turns) to the attacker
+    SmiteWhenHit,           // When an enemy hits the holder: Chance to one-hit kill the attacker (Boss and MiniBoss immune)
+    ReviveOnDeath,          // On the holder's death: revive at full HP, apply Effect (Duration turns) once per entry; the item is consumed
+    RespinOnMiss,           // Cricket: on a miss apply Effect (Duration turns) to the holder and spin again (once per turn)
+    RespinOnKill,           // Ouroboros: on a kill spin again at a random enemy (once per turn)
+    GreedStacks,            // Totem of Greed: one stack per active buff/debuff on the holder. Value = attack per stack, Value2 = defense lost per stack
+    ExtraElementReel,       // Each copy rolls one additional element reel per attack (effects of every rolled element apply)
+    ExtraModifierReel,      // Each copy rolls one additional modifier reel per attack
+    IgnoreResistances,      // Hits ignore enemy elemental immunities and resistances
+    ElementEffectChance,    // Value = added to the chance of an element's on-hit debuff landing on enemies
+    ModifierStrength,       // Value = fraction by which every modifier's damage bonus is strengthened
+    ReplaceElementEffect,   // Element's on-hit effect becomes Effect (Cube of Permafrost)
     PartyBuffOnCombatStart  // Applies Effect (Duration turns) to every living party member when combat starts
 }

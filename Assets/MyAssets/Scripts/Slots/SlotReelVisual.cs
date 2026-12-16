@@ -24,10 +24,10 @@ public class SlotReelVisual : MonoBehaviour
         originalLocalPos = IconImage.transform.localPosition;
     }
 
-    public void PlaySpin(Sprite finalSprite, System.Action onComplete = null)
+    public void PlaySpin(Sprite finalSprite, System.Action onComplete = null, bool silent = false)
     {
         StopAllCoroutines();
-        AudioManager.Instance.PlaySlotReelSpin();
+        if (!silent) AudioManager.Instance.PlaySlotReelSpin();
         StartCoroutine(SpinRoutine(finalSprite, onComplete));
     }
 

@@ -19,8 +19,21 @@ public static class AttackBuilder
         // The rolled modifier plus any a jackpot grants; a granted copy of the rolled one is ignored
         var modifiers = new List<ModifierSymbol>(1 + synergies.GrantedModifiers.Count);
         if (result.Modifier != null) modifiers.Add(result.Modifier);
+        if (result.ExtraModifiers != null)
+            foreach (var extra in result.ExtraModifiers)
+                if (extra != null) modifiers.Add(extra);
+        int rolledCount = modifiers.Count;
         foreach (var granted in synergies.GrantedModifiers)
             if (granted != null && !modifiers.Contains(granted)) modifiers.Add(granted);
+
+        // Bracelet of Power strengthens every modifier's damage bonus
+        float strength = character != null ? ItemEffects.Sum(character, ItemEffectType.ModifierStrength) : 0f;
+        bool rolledMisses = false, rolledOneShot = false;
+        for (int m = 0; m < rolledCount; m++)
+        {
+            rolledMisses |= modifiers[m].Misses;
+            rolledOneShot |= modifiers[m].OneShot;
+        }
 
         foreach (var mod in modifiers)
         {
@@ -30,17 +43,17 @@ public static class AttackBuilder
             }
             else
             {
-                baseDamage = Mathf.RoundToInt(baseDamage * mod.DamageMultiplier);
+                baseDamage = Mathf.RoundToInt(baseDamage * Strengthen(mod.DamageMultiplier, strength));
                 if (mod.IsCrit)
                 {
                     isCrit = true;
-                    baseDamage = Mathf.RoundToInt(baseDamage * mod.CritMultiplier);
+                    baseDamage = Mathf.RoundToInt(baseDamage * Strengthen(mod.CritMultiplier, strength));
                 }
             }
 
             if (mod.HitCountOverride > 0) hitCount = mod.HitCountOverride;
             if (mod.HitDamageMultiplier != 1f)
-                baseDamage = Mathf.RoundToInt(baseDamage * mod.HitDamageMultiplier);
+                baseDamage = Mathf.RoundToInt(baseDamage * Strengthen(mod.HitDamageMultiplier, strength));
             if (mod.SelfDamagePercent > 0f)
                 selfDamage = Mathf.Max(selfDamage, Mathf.Max(1, Mathf.RoundToInt(baseDamage * mod.SelfDamagePercent)));
 
@@ -93,13 +106,18 @@ public static class AttackBuilder
             Source = null,
             SelfDamageAmount = selfDamage,
             SelfAppliedEffect = selfAppliedEffect,
-            Misses = result.Modifier != null && result.Modifier.Misses,
-            OneShot = result.Modifier != null && result.Modifier.OneShot,
+            Misses = rolledMisses,
+            OneShot = rolledOneShot,
             LifestealPercent = lifesteal,
             Spreads = spreads,
             SpreadDamagePercent = spreadPercent,
             ElementEffectOverride = synergies.ElementEffectOverride,
-            ElementEffectStacks = synergies.ElementEffectStacks
+            ElementEffectStacks = synergies.ElementEffectStacks,
+            ExtraElements = result.ExtraElements
         };
     }
+
+    // Only bonuses above x1 are strengthened; penalties are left alone
+    private static float Strengthen(float multiplier, float strength)
+        => multiplier > 1f && strength != 0f ? 1f + (multiplier - 1f) * (1f + strength) : multiplier;
 }

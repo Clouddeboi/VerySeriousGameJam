@@ -8,6 +8,8 @@ public class Health : MonoBehaviour
     public bool IsDead => CurrentHP <= 0;
 
     public System.Action OnDeath;
+    // Return true after reviving to cancel the death (Phoenix Egg)
+    public System.Func<bool> TryPreventDeath;
     public System.Action OnDamaged;
     public System.Action OnHealed;
     public System.Action OnMaxHPChanged;
@@ -65,6 +67,8 @@ public class Health : MonoBehaviour
 
         if (actualDamage > 0 && TextSpawner != null)
             TextSpawner.SpawnDamageNumber(actualDamage, transform.position + DamageNumberOffset);
+
+        if (IsDead && TryPreventDeath != null && TryPreventDeath()) return;
 
         if (IsDead)
         {

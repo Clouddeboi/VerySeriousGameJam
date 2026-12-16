@@ -40,6 +40,7 @@ public class PartyMember : MonoBehaviour
 
         Health.OnDamaged += HandleDamaged;
         Health.OnDeath += HandleDeath;
+        Health.TryPreventDeath = () => ItemEffects.TryRevive(this, buffDebuff);
 
         HealthBar?.Initialize(Health, transform);
         EffectGrid?.Initialize(buffDebuff, Health, transform);

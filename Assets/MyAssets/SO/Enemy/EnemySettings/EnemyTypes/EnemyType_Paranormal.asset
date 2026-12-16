@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3b440674ba7c6cc4aa5dacd6f4aaafde, type: 3}
-  m_Name: EnemyType_Ghost
+  m_Name: EnemyType_Paranormal
   m_EditorClassIdentifier: Assembly-CSharp::EnemyType
-  TypeName: Ghost
+  TypeName: Paranormal
   DefaultAffinities:
   - Element: 6
     Response: 1

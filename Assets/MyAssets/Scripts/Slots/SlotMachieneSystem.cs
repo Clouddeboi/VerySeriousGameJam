@@ -89,9 +89,27 @@ public class SlotMachineSystem : MonoBehaviour
             Modifier = modifier
         };
 
+        // Orb and Dice: extra reels ignore locks
+        var owner = currentCharacter;
+        int extraElements = owner != null ? ExtraElementCount : 0;
+        int extraModifiers = owner != null ? ExtraModifierCount : 0;
+        if (extraElements > 0 && elementReel != null)
+        {
+            result.ExtraElements = new ElementSymbol[extraElements];
+            for (int i = 0; i < extraElements; i++) result.ExtraElements[i] = elementReel.Spin();
+        }
+        if (extraModifiers > 0 && modifierReel != null)
+        {
+            result.ExtraModifiers = new ModifierSymbol[extraModifiers];
+            for (int i = 0; i < extraModifiers; i++) result.ExtraModifiers[i] = modifierReel.Spin();
+        }
+
         Debug.Log($"[Slot] Spin result: {result}");
         return result;
     }
+
+    public int ExtraElementCount => currentCharacter == null ? 0 : Mathf.RoundToInt(ItemEffects.Sum(currentCharacter, ItemEffectType.ExtraElementReel));
+    public int ExtraModifierCount => currentCharacter == null ? 0 : Mathf.RoundToInt(ItemEffects.Sum(currentCharacter, ItemEffectType.ExtraModifierReel));
 
     public bool IsWeaponLocked => EffectiveWeaponLock != null;
 

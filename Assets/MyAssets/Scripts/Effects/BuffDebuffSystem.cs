@@ -229,6 +229,9 @@ public class BuffDebuffSystem : MonoBehaviour
         return activeEffects[target].Exists(e => e.Data.PreventsAction);
     }
 
+    public int ActiveEffectCount(Health target)
+        => activeEffects.TryGetValue(target, out var list) ? list.Count : 0;
+
     public bool IsTaunting(Health target)
     {
         return activeEffects.TryGetValue(target, out var list) && list.Exists(e => e.Data.Taunts);

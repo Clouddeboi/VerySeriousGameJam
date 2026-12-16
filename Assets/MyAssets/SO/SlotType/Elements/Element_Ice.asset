@@ -19,4 +19,4 @@ MonoBehaviour:
   AppliesEffectToAttacker: 0
   BoostedWeapon: {fileID: 0}
   BoostedWeaponDamageMultiplier: 1
-  AppliedEffectChance: 0.2
+  AppliedEffectChance: 0.3

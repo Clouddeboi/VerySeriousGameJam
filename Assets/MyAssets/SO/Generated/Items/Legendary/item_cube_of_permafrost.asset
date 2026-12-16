@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa76617c4bc210e44b685c8b48cc4a3c, type: 3}
+  m_Name: item_cube_of_permafrost
+  m_EditorClassIdentifier: Assembly-CSharp::UniqueItemSO
+  ItemName: Cube of Permafrost
+  Description: An un-meltable cube of ice that is cold to the touch.
+  EffectDescription: Ice attacks apply Permafrost instead of Freeze. It can't be
+    melted and deals 10% of the target's max HP when it expires. Max 1.
+  ConditionText: 
+  Icon: {fileID: -2021470052, guid: b4f7bce84d1c6914b82dcc1724de17b4, type: 3}
+  Rarity: 3
+  MaxStack: 1
+  Effects:
+  - Type: 31
+    Value: 0
+    Value2: 0
+    Value3: 0
+    Chance: 1
+    Duration: 0
+    Effect: {fileID: 11400000, guid: 743a7f40bfbcdba4daf6c12d9febe80d, type: 2}
+    Modifier: {fileID: 0}
+    Element: 2
+    EnemyTypeName: 
+  TriggerSFX: {fileID: 0}

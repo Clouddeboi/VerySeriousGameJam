@@ -13,7 +13,7 @@ public class SynergyResolver : MonoBehaviour
 
         foreach (var synergy in AllSynergies)
         {
-            if (synergy == null || !synergy.Matches(result)) continue;
+            if (synergy == null || !MatchesAny(synergy, result)) continue;
 
             Debug.Log($"[Synergy] Triggered: {synergy.SynergyName}");
             resolved.MatchedSynergies.Add(synergy);
@@ -23,6 +23,13 @@ public class SynergyResolver : MonoBehaviour
         }
 
         return resolved;
+    }
+
+    private static bool MatchesAny(WeaponSynergy synergy, SlotResult result)
+    {
+        foreach (var combo in result.Combinations())
+            if (synergy.Matches(combo)) return true;
+        return false;
     }
 
     private void CollectEffect(SynergyEffect effect, ResolvedSynergies resolved)

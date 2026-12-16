@@ -102,6 +102,39 @@ public class CombatStateMachine : MonoBehaviour
             return;
         }
 
+        cricketUsed = false;
+        ouroborosUsed = false;
+        SpinNow();
+    }
+
+    // Cricket and Ouroboros each grant at most one extra spin per turn
+    private bool cricketUsed;
+    private bool ouroborosUsed;
+
+    private bool TryBonusSpin(PartyMember attacker, bool wasMiss, bool wasKill)
+    {
+        if (attacker == null || attacker.Health.IsDead) return false;
+
+        if (wasMiss && !cricketUsed && ItemEffects.TryCricket(attacker, BuffDebuff))
+        {
+            cricketUsed = true;
+        }
+        else if (wasKill && !ouroborosUsed && ItemEffects.TryOuroboros(attacker))
+        {
+            var living = Enemies.FindAll(e => e != null && !e.Health.IsDead);
+            if (living.Count == 0) return false;
+            ouroborosUsed = true;
+            CurrentTarget = living[Random.Range(0, living.Count)];
+        }
+        else return false;
+
+        SlotUI.ResetReelsToIdle();
+        SpinNow();
+        return true;
+    }
+
+    private void SpinNow()
+    {
         CurrentState = CombatState.ResolvingPlayerAttack;
         SlotResult result = SlotMachine.Spin();
 
@@ -174,6 +207,8 @@ public class CombatStateMachine : MonoBehaviour
         }
 
         if (TryFinishWithVictory()) return;
+
+        if (TryBonusSpin(attacker, wasMiss, killed != null)) return;
 
         AdvancePartyTurn();
     }

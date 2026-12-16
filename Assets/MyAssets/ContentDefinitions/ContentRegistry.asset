@@ -646,3 +646,69 @@ MonoBehaviour:
   - id: item_spiky_lizard
     guid: d0e68c65238a4da4b9a33c320804ce37
     adopted: 0
+  - id: effect_taunt
+    guid: 1b1e2c044feba3b478ed7519542e0ac4
+    adopted: 0
+  - id: effect_permafrost
+    guid: 743a7f40bfbcdba4daf6c12d9febe80d
+    adopted: 0
+  - id: item_eclipse_medallion
+    guid: 481d29be1ccd3004b95e221b9198f7e8
+    adopted: 0
+  - id: item_holy_water
+    guid: 364e1ebe4a98d774ba06f2e9e9c6bf78
+    adopted: 0
+  - id: item_sponge
+    guid: 975eeceac12d28c458bde164f0efa8e7
+    adopted: 0
+  - id: item_guardians_amulet
+    guid: dd97a04df96e0444a8997fcc737196c0
+    adopted: 0
+  - id: item_paladins_amulet
+    guid: 7f9b4d69ae5c9e543bb872a5963f95fc
+    adopted: 0
+  - id: item_barbarians_crown
+    guid: 9c83853d7237f3945b0b087664215bdc
+    adopted: 0
+  - id: item_atlas
+    guid: 3dd65ad7369d61945b457907b90f40ee
+    adopted: 0
+  - id: item_kings_crown
+    guid: 6ff66e194f1c69f4199be9c43ad5239e
+    adopted: 0
+  - id: item_weather_changing_orb
+    guid: f7f7808d073cb624c866ca119b8143eb
+    adopted: 0
+  - id: item_weighted_dice
+    guid: f9bc7f1862fa7c94587982d28ece79fd
+    adopted: 0
+  - id: item_fools_necklace
+    guid: ae55d45f0f0e5744b917f56260d68f17
+    adopted: 0
+  - id: item_cube_of_permafrost
+    guid: 6fb178a41197c1c45ba80400f3ba0dde
+    adopted: 0
+  - id: item_magicians_ring
+    guid: 8f484c19bf34e624aabfcfb80aeae1a2
+    adopted: 0
+  - id: item_bracelet_of_power
+    guid: 66b1e7c2962e7a045905fe1eb1079c6e
+    adopted: 0
+  - id: item_cricket
+    guid: 7f51f01aa721e6a4d9499f72253a4fec
+    adopted: 0
+  - id: item_ouroboros
+    guid: fe767134342690740b271490253da66e
+    adopted: 0
+  - id: item_totem_of_greed
+    guid: 54af402f012ad0d4e8cbeb5ea0d0397e
+    adopted: 0
+  - id: item_crucifix
+    guid: db2bc6b3f001ced49a5ca729e0872e48
+    adopted: 0
+  - id: item_lightning_in_a_bottle
+    guid: 041bc06ac0b29aa45a4832c996f5fb8b
+    adopted: 0
+  - id: item_phoenix_egg
+    guid: f1ff853e643b53d47b3091a9f4fdb9db
+    adopted: 0

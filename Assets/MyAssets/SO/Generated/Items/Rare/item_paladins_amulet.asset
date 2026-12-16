@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa76617c4bc210e44b685c8b48cc4a3c, type: 3}
+  m_Name: item_paladins_amulet
+  m_EditorClassIdentifier: Assembly-CSharp::UniqueItemSO
+  ItemName: Paladin's Amulet
+  Description: An amulet worn by the royal Paladins.
+  EffectDescription: On entering a room, grants Immunity and heals 20 HP to the ally
+    with the lowest HP%.
+  ConditionText: 
+  Icon: {fileID: 96235760, guid: b4f7bce84d1c6914b82dcc1724de17b4, type: 3}
+  Rarity: 1
+  MaxStack: 0
+  Effects:
+  - Type: 18
+    Value: 20
+    Value2: 1
+    Value3: 0
+    Chance: 1
+    Duration: 1
+    Effect: {fileID: 11400000, guid: 53fadbc3d43a6484081091cda82350e1, type: 2}
+    Modifier: {fileID: 0}
+    Element: 0
+    EnemyTypeName: 
+  TriggerSFX: {fileID: 0}

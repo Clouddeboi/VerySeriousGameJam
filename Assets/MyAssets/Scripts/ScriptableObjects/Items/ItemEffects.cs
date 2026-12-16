@@ -77,16 +77,72 @@ public static class ItemEffects
         return Mathf.Max(1, Mathf.RoundToInt(c.MaxHP * Mathf.Max(0.1f, pct))) + state.MaxHPBonus;
     }
 
+    private static BuffDebuffSystem combatBuffs;
+
+    // Totem of Greed: one stack per buff or debuff currently on the holder (combat only)
+    private static int GreedStacks(Character c, out float attackPer, out float defensePer)
+    {
+        attackPer = Sum(c, ItemEffectType.GreedStacks);
+        defensePer = 0f;
+        if (attackPer == 0f || combatBuffs == null || PartyManager.Instance == null) return 0;
+        foreach (var item in ItemsOf(c))
+            if (item != null && item.Effects != null)
+                foreach (var fx in item.Effects)
+                    if (fx.Type == ItemEffectType.GreedStacks) defensePer += fx.Value2;
+        foreach (var m in PartyManager.Instance.ActiveMembers)
+            if (m != null && m.Data == c) return combatBuffs.ActiveEffectCount(m.Health);
+        return 0;
+    }
+
     public static float DamageMultiplier(Character c)
     {
         var state = RunState.Current.GetCharacter(c);
         float bonus = SumItems(state.Items, ItemEffectType.DamageBonus) + state.SacrificeDamage
             + state.DaggerStreak * SumItems(state.Items, ItemEffectType.DamagePerHitStreak);
+        int greed = GreedStacks(c, out float greedAttack, out _);
+        bonus += greed * greedAttack;
         return Mathf.Max(0f, c.DamageMultiplier + bonus);
     }
 
+    public static bool IgnoresResistances(Character c)
+        => c != null && Sum(c, ItemEffectType.IgnoreResistances) > 0f;
+
+    public static float ElementEffectChanceBonus(Character c)
+        => c == null ? 0f : Sum(c, ItemEffectType.ElementEffectChance);
+
     public static float Defense(Character c)
-        => c.BaseDefense + Sum(c, ItemEffectType.DefenseBonus) + (RunState.Current.GetCharacter(c)?.SacrificeDefense ?? 0f);
+    {
+        int greed = GreedStacks(c, out _, out float greedDefense);
+        return c.BaseDefense + Sum(c, ItemEffectType.DefenseBonus) + (RunState.Current.GetCharacter(c)?.SacrificeDefense ?? 0f) - greed * greedDefense;
+    }
+
+    // Cricket: buffs the holder; the caller then spins again
+    public static bool TryCricket(PartyMember member, BuffDebuffSystem buffs)
+    {
+        foreach (var item in ItemsOf(member.Data))
+        {
+            if (item == null || item.Effects == null) continue;
+            foreach (var fx in item.Effects)
+                if (fx.Type == ItemEffectType.RespinOnMiss)
+                {
+                    if (fx.Effect != null) buffs.ApplyEffect(member.Health, fx.Effect, fx.Duration > 0 ? fx.Duration : -1);
+                    PlayTrigger(item);
+                    return true;
+                }
+        }
+        return false;
+    }
+
+    public static bool TryOuroboros(PartyMember member)
+    {
+        foreach (var item in ItemsOf(member.Data))
+            if (item != null && item.Effects != null && System.Array.Exists(item.Effects, e => e.Type == ItemEffectType.RespinOnKill))
+            {
+                PlayTrigger(item);
+                return true;
+            }
+        return false;
+    }
 
     // Re-applies max HP after items or kills change it, without healing the member
     public static void RefreshMaxHP(PartyMember member)
@@ -110,6 +166,7 @@ public static class ItemEffects
     public static void OnCombatStart(PartyMember member, BuffDebuffSystem buffs)
     {
         var state = RunState.Current.GetCharacter(member.Data);
+        combatBuffs = buffs;
         state.DaggerStreak = 0;
         state.PendingOHKO = 0;
 
@@ -244,6 +301,18 @@ public static class ItemEffects
             }
         }
 
+        foreach (var item in state.Items)
+        {
+            if (item == null || item.Effects == null || attack.Element == null) continue;
+            foreach (var fx in item.Effects)
+                if (fx.Type == ItemEffectType.ReplaceElementEffect && fx.Effect != null
+                    && fx.Element == attack.Element.Type && attack.ElementEffectOverride == null)
+                {
+                    attack.ElementEffectOverride = fx.Effect;
+                    PlayTrigger(item);
+                }
+        }
+
         attack.LifestealPercent += SumItems(state.Items, ItemEffectType.LifestealOnHit);
         if (damage != 1f) attack.BaseDamage = Mathf.RoundToInt(attack.BaseDamage * damage);
 
@@ -314,6 +383,58 @@ public static class ItemEffects
                 if (target.IsDead) return;
             }
         }
+    }
+
+    // Crucifix and Lightning in a Bottle: called when an enemy's hit lands on the holder
+    public static void OnHitTaken(Character owner, Health attacker, BuffDebuffSystem buffs)
+    {
+        if (owner == null || attacker == null || attacker.IsDead) return;
+        var state = RunState.Current.GetCharacter(owner);
+        var enemy = attacker.GetComponent<EnemyAI>();
+        foreach (var item in state.Items)
+        {
+            if (item == null || item.Effects == null) continue;
+            foreach (var fx in item.Effects)
+            {
+                if (attacker.IsDead) return;
+                if (fx.Type == ItemEffectType.ApplyEffectWhenHit && fx.Effect != null && Random.value < fx.Chance)
+                {
+                    buffs.ApplyEffect(attacker, fx.Effect, fx.Duration > 0 ? fx.Duration : -1);
+                    PlayTrigger(item);
+                }
+                else if (fx.Type == ItemEffectType.SmiteWhenHit && Random.value < fx.Chance)
+                {
+                    if (enemy != null && (enemy.Tier == EnemyTier.Boss || enemy.Tier == EnemyTier.MiniBoss)) continue;
+                    attacker.ApplyDamage(attacker.CurrentHP);
+                    PlayTrigger(item);
+                }
+            }
+        }
+    }
+
+    // Phoenix Egg: revives the holder at full HP with the item's buffs and consumes one egg
+    public static bool TryRevive(PartyMember member, BuffDebuffSystem buffs)
+    {
+        if (member == null || member.Data == null) return false;
+        var state = RunState.Current.GetCharacter(member.Data);
+        UniqueItemSO egg = null;
+        foreach (var item in state.Items)
+        {
+            if (item == null || item.Effects == null) continue;
+            foreach (var fx in item.Effects)
+                if (fx.Type == ItemEffectType.ReviveOnDeath) { egg = item; break; }
+            if (egg != null) break;
+        }
+        if (egg == null) return false;
+
+        state.Items.Remove(egg);
+        member.Health.Revive(0);
+        member.OnRevived();
+        foreach (var fx in egg.Effects)
+            if (fx.Type == ItemEffectType.ReviveOnDeath && fx.Effect != null)
+                buffs.ApplyEffect(member.Health, fx.Effect, fx.Duration > 0 ? fx.Duration : -1);
+        PlayTrigger(egg);
+        return true;
     }
 
     // Once per enemy hit on this character: returns the fraction of the damage to reflect (Rose)

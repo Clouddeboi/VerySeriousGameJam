@@ -13,16 +13,16 @@ MonoBehaviour:
   m_Name: character_berserker
   m_EditorClassIdentifier: Assembly-CSharp::Character
   CharacterName: Berserker
-  Description: Nobody knows where Fredrick came from or what drives him. All that
-    is certain is his insatiable rage and his willingness to unleash it on anything
+  Description: Nobody knows where Marko came from or what drives him. All that is
+    certain is his insatiable rage and his willingness to unleash it on anything
     that stands in his way.
   Portrait: {fileID: 6557562396653418400, guid: f8adecbb5db6d2d41aa713e042d49a44, type: 3}
   RewardCardPortrait: {fileID: 0}
   Role: {fileID: 11400000, guid: b2f25813df80f4c49b122738e68996e7, type: 2}
   RecruitCost: 150
-  MaxHP: 120
-  DamageMultiplier: 1.5
-  HealMultiplier: 1
+  MaxHP: 110
+  DamageMultiplier: 1.4
+  HealMultiplier: 0.75
   BaseDefense: 0
   ElementalWeakness: 0
   ElementalAffinities:
@@ -41,3 +41,4 @@ MonoBehaviour:
     Support: {fileID: 0}
     TakeDamage: {fileID: 0}
     Death: {fileID: 0}
+  AttackSFX: []

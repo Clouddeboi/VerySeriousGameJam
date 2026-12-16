@@ -6,7 +6,7 @@ public class DamageSystem : MonoBehaviour
 
     public void ResolveDamage(Health source, Health target, int baseAmount, bool isEnemyAttack,
         ElementType element = ElementType.None, EnemyData targetData = null,
-        Character targetCharacter = null)
+        Character targetCharacter = null, bool ignoreResistances = false)
     {
         float mult = source != null ? BuffDebuff.GetOutgoingDamageMultiplier(source) : 1f;
         float damageF = baseAmount * mult;
@@ -17,6 +17,10 @@ public class DamageSystem : MonoBehaviour
             var response = targetData != null
                 ? targetData.GetElementalResponse(element)
                 : targetCharacter.GetElementalResponse(element);
+
+            // Fool's Necklace: immunities and resistances don't count
+            if (ignoreResistances && (response == ElementalResponse.Immune || response == ElementalResponse.Resistant))
+                response = ElementalResponse.Normal;
 
             if (response == ElementalResponse.Immune)
             {
@@ -70,6 +74,9 @@ public class DamageSystem : MonoBehaviour
             }
         }
 
+        if (targetCharacter != null && isEnemyAttack && source != null && damage > 0)
+            ItemEffects.OnHitTaken(targetCharacter, source, BuffDebuff);
+
         target.ApplyDamage(damage);
     }
 
@@ -96,6 +103,6 @@ public class DamageSystem : MonoBehaviour
     {
         ElementType element = attack.Element != null ? attack.Element.Type : ElementType.None;
         ResolveDamage(attack.Source, target, attack.BaseDamage,
-            isEnemyAttack: false, element, targetData);
+            isEnemyAttack: false, element, targetData, null, ItemEffects.IgnoresResistances(attack.Owner));
     }
 }

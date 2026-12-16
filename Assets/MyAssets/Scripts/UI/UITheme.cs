@@ -115,6 +115,10 @@ public class UITheme : ScriptableObject
     public Color AmbushButtonColor = new Color(0.2f, 0.6f, 0.3f, 1f);
     public Vector2 CoinOffset = Vector2.zero;
 
+    [Header("Extra slot reels (Weather Changing Orb, Weighted Dice)")]
+    [Tooltip("Gap in pixels between a reel and its extra copies")]
+    public float ExtraReelSpacing = 10f;
+
     [Header("Reward character picker (room rewards and shop)")]
     [Tooltip("Optional full-screen background. Empty = flat colour.")]
     public Sprite PickerBackgroundSprite;

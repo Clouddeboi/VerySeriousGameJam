@@ -20,7 +20,7 @@ MonoBehaviour:
   RewardCardPortrait: {fileID: 0}
   Role: {fileID: 11400000, guid: 01279030102757f42a236dc5ca26dfab, type: 2}
   RecruitCost: 150
-  MaxHP: 70
+  MaxHP: 100
   DamageMultiplier: 1.5
   HealMultiplier: 1
   BaseDefense: 0
@@ -45,3 +45,4 @@ MonoBehaviour:
     Support: {fileID: 0}
     TakeDamage: {fileID: 0}
     Death: {fileID: 0}
+  AttackSFX: []

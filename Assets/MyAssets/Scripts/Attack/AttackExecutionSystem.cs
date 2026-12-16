@@ -85,9 +85,16 @@ public class AttackExecutionSystem : MonoBehaviour
 
     private void ApplyElementEffect(Attack attack, Health target)
     {
-        var element = attack.Element;
+        ApplyElementEffect(attack, target, attack.Element, true);
+        if (attack.ExtraElements != null)
+            foreach (var extra in attack.ExtraElements)
+                ApplyElementEffect(attack, target, extra, false);
+    }
+
+    private void ApplyElementEffect(Attack attack, Health target, ElementSymbol element, bool isPrimary)
+    {
         // A jackpot can swap the element's effect (e.g. Inferno instead of Burn)
-        var effect = attack.ElementEffectOverride != null && element != null && element.AppliedEffect != null
+        var effect = isPrimary && attack.ElementEffectOverride != null && element != null && element.AppliedEffect != null
             ? attack.ElementEffectOverride
             : element?.AppliedEffect;
         if (attack.Misses || element == null || effect == null) return;
@@ -97,9 +104,10 @@ public class AttackExecutionSystem : MonoBehaviour
 
         // Boosts (Wet + Ice) are read from the target, never the attacker
         float chance = element.AppliedEffectChance + BuffDebuff.GetChanceBoost(target, element.Type);
+        if (recipient == target) chance += ItemEffects.ElementEffectChanceBonus(attack.Owner);
         if (chance < 1f && UnityEngine.Random.value > chance) return;
 
-        int stacks = Mathf.Max(1, attack.ElementEffectStacks);
+        int stacks = isPrimary ? Mathf.Max(1, attack.ElementEffectStacks) : 1;
         for (int s = 0; s < stacks; s++)
             BuffDebuff.ApplyEffect(recipient, effect);
     }
@@ -132,7 +140,7 @@ public class AttackExecutionSystem : MonoBehaviour
             if (enemy == null || enemy.Health == primary || enemy.Health.IsDead) continue;
             if (requiredEffect != null && !BuffDebuff.HasEffect(enemy.Health, requiredEffect)) continue;
             DamageSystem.ResolveDamage(attack.Source, enemy.Health, spreadDamage,
-                isEnemyAttack: false, element, enemy.Data);
+                isEnemyAttack: false, element, enemy.Data, null, ItemEffects.IgnoresResistances(attack.Owner));
             if (attack.Element == null || !attack.Element.AppliesEffectToAttacker)
                 ApplyElementEffect(attack, enemy.Health);
         }

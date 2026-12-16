@@ -19,6 +19,16 @@ public class JackpotDetectionSystem : MonoBehaviour
 
     public JackpotType Detect(SlotResult result)
     {
+        foreach (var combo in result.Combinations())
+        {
+            var found = DetectSingle(combo);
+            if (found != JackpotType.None) return found;
+        }
+        return JackpotType.None;
+    }
+
+    private JackpotType DetectSingle(SlotResult result)
+    {
         if (result.Weapon == Dagger && result.Element?.Type == ElementType.Lightning && result.Modifier == RapidModifier)
         {
             Debug.Log("[Jackpot] Lightning Dagger!");
