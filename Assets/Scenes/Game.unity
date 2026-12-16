@@ -6902,9 +6902,53 @@ MonoBehaviour:
   SlotMachine: {fileID: 2120195890}
   ChoiceUI: {fileID: 364012083}
   ItemPool:
+  - {fileID: 11400000, guid: e3f5159451d832c4c926a4895bd61be5, type: 2}
+  - {fileID: 11400000, guid: e60c245fcc207654a9ccfaf42ed32b27, type: 2}
+  - {fileID: 11400000, guid: 8dd34ccf084f0c64498a6f87d338a037, type: 2}
+  - {fileID: 11400000, guid: 568ccba3d396bb0479d06d92d523340f, type: 2}
+  - {fileID: 11400000, guid: 9d5fdcdcf53e70e40b2ce6ed82bb6b39, type: 2}
+  - {fileID: 11400000, guid: 8dda32698d143864a918ff809b612237, type: 2}
+  - {fileID: 11400000, guid: c5a072efb437def4ca66f5057ef68e33, type: 2}
+  - {fileID: 11400000, guid: a30a8a60c79ef7547a1958ce08f7286c, type: 2}
+  - {fileID: 11400000, guid: f6739d2e76e8f564b895518f037c8770, type: 2}
+  - {fileID: 11400000, guid: ee4f12510cad9444a90b2ca5499d62e9, type: 2}
+  - {fileID: 11400000, guid: 9bb319510efc6994385fdabf5a414bb7, type: 2}
+  - {fileID: 11400000, guid: d8c4757c0e1d9594db4da040d21c7b66, type: 2}
+  - {fileID: 11400000, guid: 4327184bede2276408c4caf71975d052, type: 2}
+  - {fileID: 11400000, guid: d0e68c65238a4da4b9a33c320804ce37, type: 2}
+  - {fileID: 11400000, guid: 9c83853d7237f3945b0b087664215bdc, type: 2}
+  - {fileID: 11400000, guid: 7f51f01aa721e6a4d9499f72253a4fec, type: 2}
+  - {fileID: 11400000, guid: db2bc6b3f001ced49a5ca729e0872e48, type: 2}
+  - {fileID: 11400000, guid: 481d29be1ccd3004b95e221b9198f7e8, type: 2}
+  - {fileID: 11400000, guid: dd97a04df96e0444a8997fcc737196c0, type: 2}
+  - {fileID: 11400000, guid: 364e1ebe4a98d774ba06f2e9e9c6bf78, type: 2}
+  - {fileID: 11400000, guid: d5f520cc432200a4bb00d0cdf48c4dc6, type: 2}
+  - {fileID: 11400000, guid: 8b62a6418ada2564cb2422ec2400d6b7, type: 2}
+  - {fileID: 11400000, guid: 7f9b4d69ae5c9e543bb872a5963f95fc, type: 2}
+  - {fileID: 11400000, guid: 7c621ff13a30bf44ca729ba66340afb7, type: 2}
+  - {fileID: 11400000, guid: 975eeceac12d28c458bde164f0efa8e7, type: 2}
+  - {fileID: 11400000, guid: 946ac7d8d9feac04eb78bc8b68683159, type: 2}
+  - {fileID: 11400000, guid: 3dd65ad7369d61945b457907b90f40ee, type: 2}
+  - {fileID: 11400000, guid: fe767134342690740b271490253da66e, type: 2}
+  - {fileID: 11400000, guid: 65cabac6606fa2e4085639df9d0af881, type: 2}
+  - {fileID: 11400000, guid: fa69c9f20a3682f4da1caf2d9857fcfd, type: 2}
+  - {fileID: 11400000, guid: 19625a3899569f246863c740555df4a8, type: 2}
+  - {fileID: 11400000, guid: ccf06e9a77b4ba645959dd606bedcf20, type: 2}
+  - {fileID: 11400000, guid: 54af402f012ad0d4e8cbeb5ea0d0397e, type: 2}
+  - {fileID: 11400000, guid: 66b1e7c2962e7a045905fe1eb1079c6e, type: 2}
+  - {fileID: 11400000, guid: eb39201e1e3a32e438e51c91924e06e6, type: 2}
+  - {fileID: 11400000, guid: 6fb178a41197c1c45ba80400f3ba0dde, type: 2}
+  - {fileID: 11400000, guid: 4b81cc2e2e362a3438fbac7cb4fe7dad, type: 2}
+  - {fileID: 11400000, guid: 6ff66e194f1c69f4199be9c43ad5239e, type: 2}
+  - {fileID: 11400000, guid: 041bc06ac0b29aa45a4832c996f5fb8b, type: 2}
+  - {fileID: 11400000, guid: 8f484c19bf34e624aabfcfb80aeae1a2, type: 2}
+  - {fileID: 11400000, guid: 4491d1b561a61b44cb2bbd0bf759c9ea, type: 2}
+  - {fileID: 11400000, guid: 4409aa4c243e80949819ab4d6a497911, type: 2}
+  - {fileID: 11400000, guid: ae55d45f0f0e5744b917f56260d68f17, type: 2}
+  - {fileID: 11400000, guid: f1ff853e643b53d47b3091a9f4fdb9db, type: 2}
+  - {fileID: 11400000, guid: 3baa59b25deda42448643d71261af10d, type: 2}
   - {fileID: 11400000, guid: f7f7808d073cb624c866ca119b8143eb, type: 2}
   - {fileID: 11400000, guid: f9bc7f1862fa7c94587982d28ece79fd, type: 2}
-  - {fileID: 11400000, guid: fa69c9f20a3682f4da1caf2d9857fcfd, type: 2}
   ItemChoiceCount: 3
   ItemRarityWeightsByFloor:
   - Weights:
