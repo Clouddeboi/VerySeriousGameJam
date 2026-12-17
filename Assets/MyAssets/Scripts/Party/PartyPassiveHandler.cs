@@ -10,7 +10,7 @@ public class PartyPassiveHandler : MonoBehaviour
     public void HandleCombatStart(List<EnemyAI> enemies)
     {
         foreach (var member in Party.ActiveMembers)
-            if (member != null) member.BattlePassives.Clear();
+            if (member != null) { member.BattlePassives.Clear(); member.EndBeastForm(null); }
 
         foreach (var member in Party.ActiveMembers)
         {
@@ -37,6 +37,56 @@ public class PartyPassiveHandler : MonoBehaviour
         foreach (var passive in passives)
             if (passive.MatchesElement(element))
                 ApplyPassiveEffects(passive, owner, null, null);
+    }
+
+    // Glorp-style passives: after a landed attack, apply the rolled element's buff/debuff pair
+    public void HandleAttackResolved(PartyMember attacker, EnemyAI target, ElementType element,
+        bool confusion, List<EnemyAI> allEnemies)
+    {
+        if (attacker == null || attacker.Health.IsDead || element == ElementType.None) return;
+
+        var passives = new List<PassiveSO>(attacker.PassivesFor(PassiveTriggerType.OnAttackResolved));
+        foreach (var passive in passives)
+        {
+            if (!passive.MatchesElement(element)) continue;
+            foreach (var effect in passive.Effects)
+                if (effect != null && effect.Type == PassiveEffectType.ElementBuffDebuff)
+                    ApplyElementPair(effect, attacker, target, element, confusion, allEnemies);
+        }
+    }
+
+    private void ApplyElementPair(PassiveEffect effect, PartyMember self, EnemyAI target,
+        ElementType element, bool confusion, List<EnemyAI> allEnemies)
+    {
+        if (effect.ElementTable == null) return;
+
+        foreach (var entry in effect.ElementTable)
+        {
+            if (entry == null || entry.Element != element) continue;
+
+            // Confusion: the debuff lands on an ally and the buff on an enemy
+            var buffHealth = confusion ? PickRandomLivingEnemy(target, allEnemies)?.Health : PickRandomLivingAlly()?.Health;
+            var debuffHealth = confusion ? PickRandomLivingAlly()?.Health : target?.Health;
+
+            if (entry.Buff != null && buffHealth != null && !buffHealth.IsDead)
+                BuffDebuff.ApplyEffect(buffHealth, entry.Buff, entry.BuffDuration > 0 ? entry.BuffDuration : -1);
+            if (entry.Debuff != null && debuffHealth != null && !debuffHealth.IsDead)
+                BuffDebuff.ApplyEffect(debuffHealth, entry.Debuff, entry.DebuffDuration > 0 ? entry.DebuffDuration : -1);
+
+            TextSpawner?.SpawnEffectAppliedText($"Passive: {effect.Description}", true,
+                self.transform.position + Vector3.up * 2f);
+            return;
+        }
+    }
+
+    // Falls back to the attack's own target when no other living enemy exists
+    private static EnemyAI PickRandomLivingEnemy(EnemyAI fallback, List<EnemyAI> allEnemies)
+    {
+        var living = new List<EnemyAI>();
+        if (allEnemies != null)
+            foreach (var e in allEnemies)
+                if (e != null && !e.Health.IsDead) living.Add(e);
+        return living.Count == 0 ? fallback : living[Random.Range(0, living.Count)];
     }
 
     // Called after an enemy hit lands on a party member
@@ -222,6 +272,10 @@ public class PartyPassiveHandler : MonoBehaviour
                 if (lowest != null)
                     lowest.Health.Heal(Mathf.RoundToInt(lowest.Health.MaxHP * effect.HealPercentMaxHP));
                 break;
+
+            case PassiveEffectType.BeastForm:
+                self.TickBeastForm(effect);
+                return;
 
             case PassiveEffectType.GrantRandomPassive:
                 GrantRandomPassive(effect, self, allEnemies);

@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b9bac694761abd4ca97a13e38c894b8, type: 3}
+  m_Name: character_beast_man
+  m_EditorClassIdentifier: Assembly-CSharp::Character
+  CharacterName: Beast Man
+  Description: Cursed by a vengeful god for his past sins, he is doomed to bear the
+    curse of the beast for eternity. Desperate to reclaim his humanity, he ventures
+    into the dungeon in search of a cure.
+  Portrait: {fileID: 0}
+  RewardCardPortrait: {fileID: 0}
+  Role: {fileID: 11400000, guid: b2f25813df80f4c49b122738e68996e7, type: 2}
+  RecruitCost: 100
+  MaxHP: 100
+  DamageMultiplier: 1.2
+  HealMultiplier: 0.8
+  BaseDefense: 0
+  ElementalWeakness: 0
+  ElementalAffinities:
+  - Element: 1
+    Response: 1
+  - Element: 2
+    Response: 1
+  - Element: 5
+    Response: 1
+  - Element: 8
+    Response: 1
+  WeaponLock: {fileID: 11400000, guid: 2e145dfc8aecb2c43b9a087cdcfe1ad8, type: 2}
+  WeaponReelConfig: {fileID: 11400000, guid: d0b8063bcd52a0b49acf6fb884129d33, type: 2}
+  ElementReelConfig: {fileID: 11400000, guid: 5d7a89ff2f177d24c944114244256804, type: 2}
+  ModifierReelConfig: {fileID: 11400000, guid: 1bb60d14e250e8b4bb304487fd056890, type: 2}
+  Passives:
+  - {fileID: 11400000, guid: ee2773cfb5521d74a90b165b897a7557, type: 2}
+  BonePileSprite: {fileID: 0}
+  BeastFormSprite: {fileID: 0}
+  Animations:
+    Idle: {fileID: 0}
+    Attack: {fileID: 0}
+    Heal: {fileID: 0}
+    Support: {fileID: 0}
+    TakeDamage: {fileID: 0}
+    Death: {fileID: 0}
+  AttackSFX: []

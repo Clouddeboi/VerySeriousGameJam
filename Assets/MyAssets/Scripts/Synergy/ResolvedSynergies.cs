@@ -11,6 +11,9 @@ public class ResolvedSynergies
     public List<ModifierSymbol> GrantedModifiers = new List<ModifierSymbol>();
     public EffectDataSO ElementEffectOverride;
     public int ElementEffectStacks = 1;
+    public float ElementChanceBonus = 0f;
+    public float LifestealBonus = 0f;
+    public bool RemoveTargetBuffs = false;
     public bool AffectsAllEnemies = false;
     public List<SynergyEffect> PostHitEffects = new List<SynergyEffect>();
     public List<WeaponSynergy> MatchedSynergies = new List<WeaponSynergy>();

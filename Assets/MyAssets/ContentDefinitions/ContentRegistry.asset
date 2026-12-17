@@ -712,3 +712,165 @@ MonoBehaviour:
   - id: item_phoenix_egg
     guid: f1ff853e643b53d47b3091a9f4fdb9db
     adopted: 0
+  - id: effect_attack_down_0_5
+    guid: 7b8e6d543af4642459b0691b467ef186
+    adopted: 0
+  - id: effect_regen_20
+    guid: fd0e75b21b0347b4ab8179632d8f5944
+    adopted: 0
+  - id: weapon_fists
+    guid: 2e145dfc8aecb2c43b9a087cdcfe1ad8
+    adopted: 0
+  - id: weapon_saber
+    guid: bccb37ad4ba210e42b6cae530111c2d6
+    adopted: 0
+  - id: weapon_fangs
+    guid: 803fadbd5848c92429e90971cdf415bd
+    adopted: 0
+  - id: weapon_vials
+    guid: ae1acc5d795943f46be5509f69bf69bc
+    adopted: 0
+  - id: reel_weapon_beast_man
+    guid: d0b8063bcd52a0b49acf6fb884129d33
+    adopted: 0
+  - id: reel_element_beast_man
+    guid: 5d7a89ff2f177d24c944114244256804
+    adopted: 0
+  - id: reel_modifier_beast_man
+    guid: 1bb60d14e250e8b4bb304487fd056890
+    adopted: 0
+  - id: reel_weapon_skeleton_knight
+    guid: 6486252820659ac4ba699499946809bc
+    adopted: 0
+  - id: reel_element_skeleton_knight
+    guid: ae40c0f18fb48944eaf265543d6da164
+    adopted: 0
+  - id: reel_modifier_skeleton_knight
+    guid: bfa40c102c7578246a471a2c66cc2b67
+    adopted: 0
+  - id: reel_weapon_wretched
+    guid: 9931f6812bd75fc47b81fd55bd1d6221
+    adopted: 0
+  - id: reel_element_wretched
+    guid: 93a02f160721d5f40a091774e50ba822
+    adopted: 0
+  - id: reel_modifier_wretched
+    guid: e4983b8409836b14abbdeda7cee896fb
+    adopted: 0
+  - id: reel_weapon_ratling
+    guid: cd314ac522abf874089aa82ae8b9684d
+    adopted: 0
+  - id: reel_element_ratling
+    guid: c72c82e62a28ccf46a9ce6e033f57955
+    adopted: 0
+  - id: reel_modifier_ratling
+    guid: 8f387b0afb3780d44b78fcaa51d7c4c6
+    adopted: 0
+  - id: reel_weapon_glorp
+    guid: 0be15d4928fcc434693cecb25b32da69
+    adopted: 0
+  - id: reel_element_glorp
+    guid: 70a04e3076493924582b923c92889d01
+    adopted: 0
+  - id: reel_modifier_glorp
+    guid: f76fa82d2cfe04a44a721fd2ea9b0fb9
+    adopted: 0
+  - id: passive_survival_tactics
+    guid: c2b6b496409f7b54689747690c2a777b
+    adopted: 0
+  - id: passive_rabies
+    guid: 9bcf42c738a09e2418d2a50cd8fdc33e
+    adopted: 0
+  - id: passive_magic_vials
+    guid: c5c3ca1af2b7deb4b8f883e51467b2c5
+    adopted: 0
+  - id: passive_undying_bones
+    guid: d7d8590ebe41edd4780446f8e69bbbad
+    adopted: 0
+  - id: passive_beast_curse
+    guid: ee2773cfb5521d74a90b165b897a7557
+    adopted: 0
+  - id: passive_survival_tactics#0
+    guid: 27541e68e84f59148b7978eff6495de6
+    adopted: 0
+  - id: passive_survival_tactics#1
+    guid: 8bfb141edaf6b2448a9d8f0016e08ce2
+    adopted: 0
+  - id: passive_rabies#0
+    guid: 7830cdb63001bd04990559710345aa80
+    adopted: 0
+  - id: passive_magic_vials#0
+    guid: 1270a58f8921ecc4c8c55bc10c957c18
+    adopted: 0
+  - id: passive_undying_bones#0
+    guid: 0ac0068cd2680f743bf746bcb9ee954d
+    adopted: 0
+  - id: passive_beast_curse#0
+    guid: a675223ea7d42354fa5885a2e4b93430
+    adopted: 0
+  - id: character_beast_man
+    guid: d35aec08b6f222a4c88945765f578ae8
+    adopted: 0
+  - id: character_skeleton_knight
+    guid: 0dc113e11ead16042b586815c23dc18a
+    adopted: 0
+  - id: character_wretched
+    guid: ed0461204ff92644c907e1d5b30f8983
+    adopted: 0
+  - id: character_ratling
+    guid: 43d2bade1e26cf243b630a7b4794d718
+    adopted: 0
+  - id: character_glorp
+    guid: f35b55f23b6d6294891bc93007d5f660
+    adopted: 0
+  - id: synergy_flash_stun#0
+    guid: 7f738dac050ddda4890c84a360d885c5
+    adopted: 0
+  - id: synergy_flash_stun
+    guid: 0f8e36ed2c126a24e8456bc39e099154
+    adopted: 0
+  - id: synergy_shockwave#0
+    guid: e0e74c1a2e9092640bf08a5787763b1e
+    adopted: 0
+  - id: synergy_shockwave
+    guid: cb4ccbfcecb519c4baf2289cfc04ec14
+    adopted: 0
+  - id: synergy_infection#0
+    guid: e2802b81c322e9c4898be9defb2962d4
+    adopted: 0
+  - id: synergy_infection
+    guid: c0d888d5933ae5e4c870504f1e6ee232
+    adopted: 0
+  - id: synergy_cryo_vial#0
+    guid: 028455436092a9c4ab8e1973cca30ddc
+    adopted: 0
+  - id: synergy_cryo_vial#1
+    guid: 5c77440b758934d4bb4db23da006045d
+    adopted: 0
+  - id: synergy_cryo_vial
+    guid: b890a3bcd4e9d5445b4feeb80a39b5a7
+    adopted: 0
+  - id: synergy_tundra#0
+    guid: 21cbf9a916b80804193f6ad8332cffef
+    adopted: 0
+  - id: synergy_tundra
+    guid: 09ca4d2b054966f4997356b70aafdc65
+    adopted: 0
+  - id: synergy_blood_infection#0
+    guid: a51aa0d34a754ba499ab77518483f145
+    adopted: 0
+  - id: synergy_blood_infection
+    guid: 3c98889be07410748a9d5c95e76a4a9b
+    adopted: 0
+  - id: synergy_magic_vial#0
+    guid: 4471fe3c484c1e34fb70df141653ce1c
+    adopted: 0
+  - id: synergy_magic_vial
+    guid: ca4b4449872c1ab4299139d1fde4313d
+    adopted: 0
+  - id: synergy_frozen_slash#0
+    guid: f4fa13a4883b6e143b94dc365acb237e
+    adopted: 0
+  - id: synergy_frozen_slash
+    guid: 5bdfb9d80b6f83a4c95749cfaff2786e
+    adopted: 0

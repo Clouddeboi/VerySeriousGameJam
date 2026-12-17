@@ -108,11 +108,12 @@ public static class AttackBuilder
             SelfAppliedEffect = selfAppliedEffect,
             Misses = rolledMisses,
             OneShot = rolledOneShot,
-            LifestealPercent = lifesteal,
+            LifestealPercent = lifesteal + synergies.LifestealBonus,
             Spreads = spreads,
             SpreadDamagePercent = spreadPercent,
             ElementEffectOverride = synergies.ElementEffectOverride,
             ElementEffectStacks = synergies.ElementEffectStacks,
+            ElementChanceBonus = synergies.ElementChanceBonus,
             ExtraElements = result.ExtraElements
         };
     }

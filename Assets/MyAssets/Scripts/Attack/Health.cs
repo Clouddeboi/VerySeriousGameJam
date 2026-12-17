@@ -43,13 +43,23 @@ public class Health : MonoBehaviour
         OnMaxHPChanged?.Invoke();
     }
 
+    // Changes max HP and scales current HP by the same ratio (50/100 -> 100/200)
+    public void ScaleMaxHP(int newMax)
+    {
+        newMax = Mathf.Max(1, newMax);
+        float ratio = MaxHP > 0 ? (float)CurrentHP / MaxHP : 0f;
+        MaxHP = newMax;
+        if (!IsDead) CurrentHP = Mathf.Clamp(Mathf.RoundToInt(newMax * ratio), 1, newMax);
+        OnMaxHPChanged?.Invoke();
+    }
+
     // Enemy rounds left in which this unit takes no damage (set when revived)
     public int ImmuneRounds;
 
-    // Brings a dead unit back at full HP, immune for the given number of enemy rounds
-    public void Revive(int immuneRounds)
+    // Brings a dead unit back, immune for the given number of enemy rounds, at a fraction of max HP
+    public void Revive(int immuneRounds, float hpFraction = 1f)
     {
-        CurrentHP = MaxHP;
+        CurrentHP = hpFraction >= 1f ? MaxHP : Mathf.Max(1, Mathf.RoundToInt(MaxHP * hpFraction));
         ImmuneRounds = immuneRounds;
         OnHealed?.Invoke();
     }

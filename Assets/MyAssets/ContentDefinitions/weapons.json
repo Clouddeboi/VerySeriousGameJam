@@ -11,6 +11,10 @@
     { "id": "weapon_club", "displayName": "Club", "adoptAssetName": "Weapon_Club", "baseDamage": 16, "baseHitCount": 1 },
     { "id": "weapon_fishing_rod", "displayName": "Fishing Rod", "adoptAssetName": "Weapon_FishingRod", "baseDamage": 5, "baseHitCount": 1 },
     { "id": "weapon_katana", "displayName": "Katana", "baseDamage": 9, "baseHitCount": 1 },
-    { "id": "weapon_amulet", "displayName": "Amulet", "baseDamage": 5, "baseHitCount": 2 }
+    { "id": "weapon_amulet", "displayName": "Amulet",     "baseDamage": 5, "baseHitCount": 2 },
+        { "id": "weapon_fists", "displayName": "Fists", "baseDamage": 9, "baseHitCount": 1 },
+        { "id": "weapon_saber", "displayName": "Saber", "baseDamage": 11, "baseHitCount": 1 },
+        { "id": "weapon_fangs", "displayName": "Fangs", "baseDamage": 8, "baseHitCount": 1 },
+        { "id": "weapon_vials", "displayName": "Vials", "baseDamage": 7, "baseHitCount": 1 }
   ]
 }

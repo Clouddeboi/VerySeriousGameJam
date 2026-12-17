@@ -14,5 +14,9 @@ public enum PassiveEffectType
     ApplyBuffToAllAllies,
     ApplyBuffToRandomAlly,
     HealLowestAllyPercent,
-    GrantRandomPassive
+    GrantRandomPassive,
+    GoldGainPercent,
+    ElementBuffDebuff,
+    BonePileRevive,
+    BeastForm
 }

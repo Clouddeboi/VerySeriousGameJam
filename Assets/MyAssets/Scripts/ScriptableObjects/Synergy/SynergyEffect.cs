@@ -29,6 +29,9 @@ public class SynergyEffect : ScriptableObject
     [Header("ExtraElementStacks: total applications of the element effect per hit")]
     public int Stacks;
 
+    [Header("ElementChanceBonus / LifestealBonus: added amount (0.25 = +25%)")]
+    public float Amount;
+
     [Header("Targeting")]
     public bool AffectsAllEnemies;
 }

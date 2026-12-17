@@ -17,6 +17,7 @@ public struct Attack
     public EffectDataSO ElementEffectOverride;
     public int ElementEffectStacks;
     public ElementSymbol[] ExtraElements;
+    public float ElementChanceBonus;
 
     public override string ToString() =>
         $"Attack(dmg={BaseDamage}, hits={HitCount}, element={Element?.DisplayName ?? "None"}, crit={IsCrit})";

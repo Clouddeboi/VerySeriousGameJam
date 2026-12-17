@@ -16,5 +16,6 @@ public enum PassiveTriggerType
     OnEnemyDeath,
     OnWeakElementHit,
     OnConfusionRolled,
-    OnMiss
+    OnMiss,
+    OnAttackResolved
 }

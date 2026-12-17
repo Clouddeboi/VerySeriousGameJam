@@ -63,6 +63,15 @@ public class SynergyResolver : MonoBehaviour
             case SynergyEffectType.ExtraElementStacks:
                 resolved.ElementEffectStacks = Mathf.Max(resolved.ElementEffectStacks, effect.Stacks);
                 break;
+            case SynergyEffectType.ElementChanceBonus:
+                resolved.ElementChanceBonus += effect.Amount;
+                break;
+            case SynergyEffectType.LifestealBonus:
+                resolved.LifestealBonus += effect.Amount;
+                break;
+            case SynergyEffectType.RemoveBuffsFromTarget:
+                resolved.RemoveTargetBuffs = true;
+                break;
             // Everything else deferred until after damage lands
             default:
                 resolved.PostHitEffects.Add(effect);
@@ -100,6 +109,17 @@ public class SynergyResolver : MonoBehaviour
                         t.Heal(effect.HealAmount);
                         break;
                 }
+            }
+
+            if (effect.Type == SynergyEffectType.ApplyEffectToRandomEnemy
+                && effect.EffectData != null && !missed && allEnemies != null)
+            {
+                var living = new List<Health>();
+                foreach (var e in allEnemies)
+                    if (e != null && !e.Health.IsDead) living.Add(e.Health);
+                if (living.Count > 0)
+                    BuffDebuff.ApplyEffect(living[Random.Range(0, living.Count)], effect.EffectData,
+                        effect.DurationOverride > 0 ? effect.DurationOverride : -1);
             }
 
             if (effect.Type == SynergyEffectType.ApplyEffectToSelf

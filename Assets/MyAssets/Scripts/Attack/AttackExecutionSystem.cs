@@ -73,6 +73,15 @@ public class AttackExecutionSystem : MonoBehaviour
 
         ItemEffects.RollStealBuffs(attack, target, BuffDebuff);
 
+        if (synergies.RemoveTargetBuffs && !attack.Misses)
+        {
+            BuffDebuff.RemoveBuffs(target);
+            if (attack.Spreads && allEnemies != null)
+                foreach (var enemy in allEnemies)
+                    if (enemy != null && enemy.Health != target && !enemy.Health.IsDead)
+                        BuffDebuff.RemoveBuffs(enemy.Health);
+        }
+
         SynergyResolver.ApplyPostHitEffects(synergies, attack.Source, target, allEnemies, attack.Misses);
 
         // Self effects go to the attacking party member
@@ -104,7 +113,7 @@ public class AttackExecutionSystem : MonoBehaviour
 
         // Boosts (Wet + Ice) are read from the target, never the attacker
         float chance = element.AppliedEffectChance + BuffDebuff.GetChanceBoost(target, element.Type);
-        if (recipient == target) chance += ItemEffects.ElementEffectChanceBonus(attack.Owner);
+        if (recipient == target) chance += ItemEffects.ElementEffectChanceBonus(attack.Owner) + attack.ElementChanceBonus;
         if (chance < 1f && UnityEngine.Random.value > chance) return;
 
         int stacks = isPrimary ? Mathf.Max(1, attack.ElementEffectStacks) : 1;

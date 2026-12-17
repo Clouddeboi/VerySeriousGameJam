@@ -169,6 +169,32 @@ namespace CasinoDungeon.ContentFactory
                         case PassiveEffectType.HealLowestAllyPercent:
                             if (fx.healAmount <= 0 && fx.healPercentMaxHP <= 0f) r.Error(p.id, $"{fx.type} needs healAmount or healPercentMaxHP.");
                             break;
+                        case PassiveEffectType.PercentDamageBonus:
+                            if (fx.percentDamageBonus <= 0f) r.Error(p.id, "PercentDamageBonus needs percentDamageBonus.");
+                            break;
+                        case PassiveEffectType.GoldGainPercent:
+                            if (fx.goldGainPercent <= 0f) r.Error(p.id, "GoldGainPercent needs goldGainPercent.");
+                            break;
+                        case PassiveEffectType.ElementBuffDebuff:
+                            if (fx.elementTable == null || fx.elementTable.Length == 0) r.Error(p.id, "ElementBuffDebuff needs elementTable.");
+                            foreach (var row in fx.elementTable ?? new ElementEffectDef[0])
+                            {
+                                CheckElementName(r, p.id, "elementTable.element", row.element);
+                                Ref(r, p.id, "buffEffectId", row.buffEffectId, effects);
+                                Ref(r, p.id, "debuffEffectId", row.debuffEffectId, effects);
+                            }
+                            break;
+                        case PassiveEffectType.BeastForm:
+                            if (fx.formRounds <= 0) r.Error(p.id, "BeastForm needs formRounds.");
+                            if (fx.formHPMultiplier < 1f) r.Error(p.id, "BeastForm needs formHPMultiplier >= 1.");
+                            Ref(r, p.id, "effectId", fx.effectId, effects);
+                            foreach (var fid in fx.formEffectIds ?? new string[0]) Ref(r, p.id, "formEffectIds", fid, effects, true);
+                            break;
+                        case PassiveEffectType.BonePileRevive:
+                            if (fx.reviveRounds <= 0) r.Error(p.id, "BonePileRevive needs reviveRounds.");
+                            if (fx.healPercentMaxHP <= 0f) r.Error(p.id, "BonePileRevive needs healPercentMaxHP (HP on return).");
+                            Ref(r, p.id, "effectId", fx.effectId, effects);
+                            break;
                         case PassiveEffectType.GrantRandomPassive:
                             if (fx.randomPoolPassiveIds == null || fx.randomPoolPassiveIds.Length == 0) r.Error(p.id, "GrantRandomPassive needs randomPoolPassiveIds.");
                             foreach (var pid in fx.randomPoolPassiveIds ?? new string[0])

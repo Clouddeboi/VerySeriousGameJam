@@ -450,6 +450,36 @@ namespace CasinoDungeon.ContentFactory
                     Set(fxSo, fxDef.id, "DurationOverride", fx[i].durationOverride);
                     Set(fxSo, fxDef.id, "HealAmount", fx[i].healAmount);
                     Set(fxSo, fxDef.id, "HealPercentMaxHP", fx[i].healPercentMaxHP);
+                    Set(fxSo, fxDef.id, "PercentDamageBonus", fx[i].percentDamageBonus);
+                    Set(fxSo, fxDef.id, "GoldGainPercent", fx[i].goldGainPercent);
+                    if (fx[i].reviveRounds > 0) Set(fxSo, fxDef.id, "ReviveRounds", fx[i].reviveRounds);
+                    if (fx[i].formRounds > 0) Set(fxSo, fxDef.id, "FormRounds", fx[i].formRounds);
+                    if (fx[i].formHPMultiplier > 0f) Set(fxSo, fxDef.id, "FormHPMultiplier", fx[i].formHPMultiplier);
+
+                    var formIds = fx[i].formEffectIds ?? new string[0];
+                    var formProp = Prop(fxSo, fxDef.id, "FormEffects");
+                    if (formProp != null)
+                    {
+                        formProp.arraySize = formIds.Length;
+                        for (int j = 0; j < formIds.Length; j++)
+                            SetRef<EffectDataSO>(fxSo, fxDef.id, $"FormEffects.Array.data[{j}]", formIds[j]);
+                    }
+
+                    var table = fx[i].elementTable ?? new ElementEffectDef[0];
+                    var tableProp = Prop(fxSo, fxDef.id, "ElementTable");
+                    if (tableProp != null)
+                    {
+                        tableProp.arraySize = table.Length;
+                        for (int j = 0; j < table.Length; j++)
+                        {
+                            string path = $"ElementTable.Array.data[{j}]";
+                            SetEnum(fxSo, fxDef.id, path + ".Element", table[j].element);
+                            SetRef<EffectDataSO>(fxSo, fxDef.id, path + ".Buff", table[j].buffEffectId);
+                            Set(fxSo, fxDef.id, path + ".BuffDuration", table[j].buffDuration);
+                            SetRef<EffectDataSO>(fxSo, fxDef.id, path + ".Debuff", table[j].debuffEffectId);
+                            Set(fxSo, fxDef.id, path + ".DebuffDuration", table[j].debuffDuration);
+                        }
+                    }
 
                     var pool = fx[i].randomPoolPassiveIds ?? new string[0];
                     var poolProp = Prop(fxSo, fxDef.id, "RandomPool");
@@ -539,6 +569,7 @@ namespace CasinoDungeon.ContentFactory
                     Set(fxSo, fxDef.id, "PercentMaxHP", fx[i].percentMaxHP);
                     SetRef<ModifierSymbol>(fxSo, fxDef.id, "ModifierData", fx[i].modifierId);
                     Set(fxSo, fxDef.id, "Stacks", fx[i].stacks);
+                    Set(fxSo, fxDef.id, "Amount", fx[i].amount);
                     Set(fxSo, fxDef.id, "AffectsAllEnemies", fx[i].affectsAllEnemies);
                     Finish(fxAsset, fxSo, fxCreated);
                     effectAssets[i] = fxAsset;

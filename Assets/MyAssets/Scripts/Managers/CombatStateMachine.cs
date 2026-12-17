@@ -187,15 +187,19 @@ public class CombatStateMachine : MonoBehaviour
             AttackExecution.Execute(attack, CurrentTarget.Health,
                 synergies, Enemies, CurrentTarget.Data,
                 () => OnPlayerAttackResolved(attack.Misses,
-                    result.Modifier != null && result.Modifier.IsConfusion));
+                    result.Modifier != null && result.Modifier.IsConfusion,
+                    result.Element != null ? result.Element.Type : ElementType.None));
         });
     }
 
-    private void OnPlayerAttackResolved(bool wasMiss, bool wasConfusion)
+    private void OnPlayerAttackResolved(bool wasMiss, bool wasConfusion, ElementType element)
     {
         var attacker = CurrentPartyMember;
         EnemyAI killed = CurrentTarget != null && CurrentTarget.Health.IsDead ? CurrentTarget : null;
         ItemEffects.OnAttackResolved(attacker, wasMiss, killed);
+
+        if (!wasMiss)
+            PassiveHandler.HandleAttackResolved(attacker, CurrentTarget, element, wasConfusion, Enemies);
 
         if (wasMiss) PassiveHandler.Fire(PassiveTriggerType.OnMiss, attacker);
         if (wasConfusion) PassiveHandler.Fire(PassiveTriggerType.OnConfusionRolled, attacker);
@@ -296,7 +300,10 @@ public class CombatStateMachine : MonoBehaviour
                 && !skippedThisRound.Contains(member)
                 && !BuffDebuff.IsActionPrevented(member.Health))
                 BuffDebuff.TickEffects(member.Health);
+            PassiveHandler.Fire(PassiveTriggerType.OnTurnEnd, member);
         }
+        foreach (var member in PartyManager.Instance.ActiveMembers)
+            if (member != null) member.TickBonePile();
         skippedThisRound.Clear();
         BuffDebuff.DeferNewBuffTicks = false;
 
@@ -376,6 +383,8 @@ public class CombatStateMachine : MonoBehaviour
         if (Enemies.Count > 0) return false;
 
         CurrentState = CombatState.Victory;
+        foreach (var m in PartyManager.Instance.ActiveMembers)
+            if (m != null) { m.ReviveFromBonePile(true); m.EndBeastForm(null); }
         Debug.Log("[Combat] Victory!");
         RoomSystem.OnCombatVictory();
         return true;

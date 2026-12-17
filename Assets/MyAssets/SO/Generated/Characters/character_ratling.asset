@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b9bac694761abd4ca97a13e38c894b8, type: 3}
+  m_Name: character_ratling
+  m_EditorClassIdentifier: Assembly-CSharp::Character
+  CharacterName: Ratling
+  Description: A grotesque mutation of rat and man, banished to the kingdom's sewers
+    and forgotten by society. His origins are a mystery, and his intentions even
+    more so.
+  Portrait: {fileID: 0}
+  RewardCardPortrait: {fileID: 0}
+  Role: {fileID: 11400000, guid: 01279030102757f42a236dc5ca26dfab, type: 2}
+  RecruitCost: 100
+  MaxHP: 90
+  DamageMultiplier: 1.3
+  HealMultiplier: 1.1
+  BaseDefense: 0
+  ElementalWeakness: 0
+  ElementalAffinities:
+  - Element: 5
+    Response: 2
+  - Element: 6
+    Response: 1
+  - Element: 7
+    Response: 2
+  - Element: 8
+    Response: 1
+  WeaponLock: {fileID: 11400000, guid: 803fadbd5848c92429e90971cdf415bd, type: 2}
+  WeaponReelConfig: {fileID: 11400000, guid: cd314ac522abf874089aa82ae8b9684d, type: 2}
+  ElementReelConfig: {fileID: 11400000, guid: c72c82e62a28ccf46a9ce6e033f57955, type: 2}
+  ModifierReelConfig: {fileID: 11400000, guid: 8f387b0afb3780d44b78fcaa51d7c4c6, type: 2}
+  Passives:
+  - {fileID: 11400000, guid: 9bcf42c738a09e2418d2a50cd8fdc33e, type: 2}
+  BonePileSprite: {fileID: 0}
+  BeastFormSprite: {fileID: 0}
+  Animations:
+    Idle: {fileID: 0}
+    Attack: {fileID: 0}
+    Heal: {fileID: 0}
+    Support: {fileID: 0}
+    TakeDamage: {fileID: 0}
+    Death: {fileID: 0}
+  AttackSFX: []

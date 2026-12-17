@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce8c523e51a5fb64d94383b5a6a9bfa8, type: 3}
+  m_Name: synergy_tundra
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponSynergy
+  SynergyName: Tundra
+  RequiredWeapon: {fileID: 11400000, guid: 2e145dfc8aecb2c43b9a087cdcfe1ad8, type: 2}
+  RequiredElement: {fileID: 11400000, guid: f52d0d18d7532f44381ce5a4ab5593a1, type: 2}
+  RequiredModifier: {fileID: 11400000, guid: ffcec3a146ef26549af9879aee04ece7, type: 2}
+  Effects:
+  - {fileID: 11400000, guid: 21cbf9a916b80804193f6ad8332cffef, type: 2}
+  TriggerSFX: {fileID: 0}

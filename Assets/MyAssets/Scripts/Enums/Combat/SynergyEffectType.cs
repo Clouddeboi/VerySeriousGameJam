@@ -15,4 +15,8 @@ public enum SynergyEffectType
     GrantModifier,
     ReplaceElementEffect,
     ExtraElementStacks,
+    ElementChanceBonus,
+    LifestealBonus,
+    RemoveBuffsFromTarget,
+    ApplyEffectToRandomEnemy
 }

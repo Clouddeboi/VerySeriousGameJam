@@ -21,6 +21,8 @@
     { "id": "effect_defense_up_1_5", "displayName": "Defense Up x1.5", "category": "Buff", "stacking": "RefreshDuration", "durationTurns": 1, "incomingDamageMultiplier": 0.6667 },
     { "id": "effect_defense_down_0_5", "displayName": "Defense Down x0.5", "category": "Debuff", "stacking": "RefreshDuration", "durationTurns": 1, "incomingDamageMultiplier": 2 },
     { "id": "effect_taunt", "displayName": "Taunt", "category": "Buff", "stacking": "RefreshDuration", "durationTurns": 1, "taunts": true },
-    { "id": "effect_permafrost", "displayName": "Permafrost", "category": "Debuff", "stacking": "RefreshDuration", "durationTurns": 1, "preventsAction": true, "ticksDamage": true, "tickPercentMaxHP": 0.10 }
+    { "id": "effect_permafrost", "displayName": "Permafrost", "category": "Debuff", "stacking": "RefreshDuration", "durationTurns": 1, "preventsAction": true, "ticksDamage": true, "tickPercentMaxHP": 0.10 },
+    { "id": "effect_attack_down_0_5", "displayName": "Attack Down x0.5", "category": "Debuff", "stacking": "RefreshDuration", "durationTurns": 1, "outgoingDamageMultiplier": 0.5 },
+    { "id": "effect_regen_20", "displayName": "Regen 20%", "category": "Buff", "stacking": "StackDuration", "durationTurns": 1, "healPercentMaxHP": 0.20 }
   ]
 }

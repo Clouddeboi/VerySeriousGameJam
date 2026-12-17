@@ -157,6 +157,19 @@ public static class ItemEffects
         float total = 0f;
         foreach (var state in RunState.Current.AllCharacters)
             total += SumItems(state.Items, ItemEffectType.GoldGainPercent) + state.RelicGoldBonus;
+
+        if (PartyManager.Instance != null)
+            foreach (var member in PartyManager.Instance.ActiveMembers)
+            {
+                if (member == null || member.Data == null || member.Data.Passives == null) continue;
+                foreach (var passive in member.Data.Passives)
+                {
+                    if (passive == null) continue;
+                    foreach (var fx in passive.Effects)
+                        if (fx != null && fx.Type == PassiveEffectType.GoldGainPercent)
+                            total += fx.GoldGainPercent;
+                }
+            }
         return total;
     }
 

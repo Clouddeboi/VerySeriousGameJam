@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b9bac694761abd4ca97a13e38c894b8, type: 3}
+  m_Name: character_wretched
+  m_EditorClassIdentifier: Assembly-CSharp::Character
+  CharacterName: Wretched
+  Description: A man forsaken by both mortals and gods, deemed worthless by those
+    above and below. With nothing left to lose, he enters the dungeon in search of
+    purpose.
+  Portrait: {fileID: 0}
+  RewardCardPortrait: {fileID: 0}
+  Role: {fileID: 11400000, guid: 01279030102757f42a236dc5ca26dfab, type: 2}
+  RecruitCost: 100
+  MaxHP: 100
+  DamageMultiplier: 1
+  HealMultiplier: 1
+  BaseDefense: 0
+  ElementalWeakness: 0
+  ElementalAffinities:
+  - Element: 1
+    Response: 1
+  - Element: 4
+    Response: 2
+  - Element: 2
+    Response: 1
+  - Element: 5
+    Response: 1
+  WeaponLock: {fileID: 0}
+  WeaponReelConfig: {fileID: 11400000, guid: 9931f6812bd75fc47b81fd55bd1d6221, type: 2}
+  ElementReelConfig: {fileID: 11400000, guid: 93a02f160721d5f40a091774e50ba822, type: 2}
+  ModifierReelConfig: {fileID: 11400000, guid: e4983b8409836b14abbdeda7cee896fb, type: 2}
+  Passives:
+  - {fileID: 11400000, guid: c2b6b496409f7b54689747690c2a777b, type: 2}
+  BonePileSprite: {fileID: 0}
+  BeastFormSprite: {fileID: 0}
+  Animations:
+    Idle: {fileID: 0}
+    Attack: {fileID: 0}
+    Heal: {fileID: 0}
+    Support: {fileID: 0}
+    TakeDamage: {fileID: 0}
+    Death: {fileID: 0}
+  AttackSFX: []

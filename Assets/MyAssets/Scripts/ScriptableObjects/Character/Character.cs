@@ -41,6 +41,14 @@ public class Character : ScriptableObject
     [Header("Passive Abilities")]
     public PassiveSO[] Passives;
 
+    [Header("Bone Pile (Skeleton Knight only)")]
+    [Tooltip("Shown while waiting to return. Empty = hidden.")]
+    public Sprite BonePileSprite;
+
+    [Header("Beast Form (Beast Man only)")]
+    [Tooltip("Battle sprite while transformed. Empty = keeps the normal sprite.")]
+    public Sprite BeastFormSprite;
+
     [Header("Animations (all optional)")]
     public CharacterAnimationConfig Animations;
 

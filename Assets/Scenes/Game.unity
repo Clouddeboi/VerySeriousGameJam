@@ -6952,11 +6952,11 @@ MonoBehaviour:
   ItemChoiceCount: 3
   ItemRarityWeightsByFloor:
   - Weights:
+    - 60
+    - 25
+    - 14
+    - 1
     - 0
-    - 0
-    - 0
-    - 0
-    - 100
   - Weights:
     - 52
     - 30
@@ -9295,7 +9295,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1201721098
 RectTransform:
   m_ObjectHideFlags: 0

@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b9bac694761abd4ca97a13e38c894b8, type: 3}
+  m_Name: character_skeleton_knight
+  m_EditorClassIdentifier: Assembly-CSharp::Character
+  CharacterName: Skeleton Knight
+  Description: Calcumer
+  Portrait: {fileID: 0}
+  RewardCardPortrait: {fileID: 0}
+  Role: {fileID: 11400000, guid: b2f25813df80f4c49b122738e68996e7, type: 2}
+  RecruitCost: 100
+  MaxHP: 120
+  DamageMultiplier: 1.5
+  HealMultiplier: 1
+  BaseDefense: 0
+  ElementalWeakness: 0
+  ElementalAffinities:
+  - Element: 1
+    Response: 2
+  - Element: 3
+    Response: 2
+  - Element: 2
+    Response: 1
+  - Element: 5
+    Response: 2
+  - Element: 6
+    Response: 1
+  - Element: 7
+    Response: 2
+  - Element: 8
+    Response: 1
+  WeaponLock: {fileID: 11400000, guid: bccb37ad4ba210e42b6cae530111c2d6, type: 2}
+  WeaponReelConfig: {fileID: 11400000, guid: 6486252820659ac4ba699499946809bc, type: 2}
+  ElementReelConfig: {fileID: 11400000, guid: ae40c0f18fb48944eaf265543d6da164, type: 2}
+  ModifierReelConfig: {fileID: 11400000, guid: bfa40c102c7578246a471a2c66cc2b67, type: 2}
+  Passives:
+  - {fileID: 11400000, guid: d7d8590ebe41edd4780446f8e69bbbad, type: 2}
+  BonePileSprite: {fileID: 0}
+  BeastFormSprite: {fileID: 0}
+  Animations:
+    Idle: {fileID: 0}
+    Attack: {fileID: 0}
+    Heal: {fileID: 0}
+    Support: {fileID: 0}
+    TakeDamage: {fileID: 0}
+    Death: {fileID: 0}
+  AttackSFX: []

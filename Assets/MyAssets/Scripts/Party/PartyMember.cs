@@ -16,6 +16,10 @@ public class PartyMember : MonoBehaviour
     private CameraShake cameraShake;
     private CombatStateMachine combat;
     private SpriteRenderer flashOverlay;
+    private BuffDebuffSystem buffDebuff;
+    private int bonePileRoundsLeft = -1;
+    private int beastRoundsLeft;
+    private float beastHPMultiplier = 1f;
 
     private void Awake()
     {
@@ -29,6 +33,8 @@ public class PartyMember : MonoBehaviour
         BuffDebuffSystem buffDebuff, FloatingTextSpawner textSpawner)
     {
         Data = data;
+        this.buffDebuff = buffDebuff;
+        bonePileRoundsLeft = -1;
         cameraShake = shake;
 
         Health.EntityName = data.CharacterName;
@@ -96,16 +102,89 @@ public class PartyMember : MonoBehaviour
     // The object stays alive so the party list and turn order keep working
     private void HandleDeath()
     {
-        if (SpriteRenderer != null) SpriteRenderer.enabled = false;
+        EndBeastForm(null);
+        var bones = FindPassiveEffect(PassiveEffectType.BonePileRevive);
+        bool showBones = bones != null && Data.BonePileSprite != null && SpriteRenderer != null;
+        if (bones != null) bonePileRoundsLeft = Mathf.Max(1, bones.ReviveRounds);
+
+        if (showBones) SpriteRenderer.sprite = Data.BonePileSprite;
+        else if (SpriteRenderer != null) SpriteRenderer.enabled = false;
         if (HealthBar != null && HealthBar.gameObject != gameObject) HealthBar.gameObject.SetActive(false);
         if (EffectGrid != null && EffectGrid.gameObject != gameObject) EffectGrid.gameObject.SetActive(false);
     }
 
     public void OnRevived()
     {
-        if (SpriteRenderer != null) SpriteRenderer.enabled = true;
+        bonePileRoundsLeft = -1;
+        if (SpriteRenderer != null)
+        {
+            SpriteRenderer.enabled = true;
+            if (Data != null && Data.Portrait != null) SpriteRenderer.sprite = Data.Portrait;
+        }
         if (HealthBar != null && HealthBar.gameObject != gameObject) HealthBar.gameObject.SetActive(true);
         if (EffectGrid != null && EffectGrid.gameObject != gameObject) EffectGrid.gameObject.SetActive(true);
+    }
+
+    // Called once per full party round: human -> beast for FormRounds -> human with a debuff
+    public void TickBeastForm(PassiveEffect fx)
+    {
+        if (Health.IsDead || buffDebuff == null) return;
+
+        if (beastRoundsLeft > 0)
+        {
+            if (--beastRoundsLeft == 0) EndBeastForm(fx);
+            return;
+        }
+
+        beastRoundsLeft = Mathf.Max(1, fx.FormRounds);
+        beastHPMultiplier = Mathf.Max(1f, fx.FormHPMultiplier);
+        Health.ScaleMaxHP(Mathf.RoundToInt(Health.MaxHP * beastHPMultiplier));
+        if (fx.FormEffects != null)
+            foreach (var buff in fx.FormEffects)
+                if (buff != null) buffDebuff.ApplyEffect(Health, buff, beastRoundsLeft);
+        if (SpriteRenderer != null && Data.BeastFormSprite != null) SpriteRenderer.sprite = Data.BeastFormSprite;
+        Health.TextSpawner?.SpawnEffectAppliedText("Beast Form!", true, transform.position + Vector3.up * 2f);
+    }
+
+    // debuffFx = null ends the form silently (room end, death)
+    public void EndBeastForm(PassiveEffect debuffFx)
+    {
+        if (beastRoundsLeft <= 0) return;
+        beastRoundsLeft = 0;
+        Health.ScaleMaxHP(Mathf.RoundToInt(Health.MaxHP / beastHPMultiplier));
+        if (SpriteRenderer != null && Data.Portrait != null && !Health.IsDead) SpriteRenderer.sprite = Data.Portrait;
+        if (debuffFx != null && debuffFx.EffectData != null && !Health.IsDead)
+            buffDebuff.ApplyEffect(Health, debuffFx.EffectData);
+    }
+
+    // Called once per full party round; returns the knight when the pile has waited long enough
+    public void TickBonePile() => ReviveFromBonePile(false);
+
+    // force = true when the room ends
+    public void ReviveFromBonePile(bool force)
+    {
+        if (bonePileRoundsLeft < 0 || !Health.IsDead) return;
+        if (!force && --bonePileRoundsLeft > 0) return;
+
+        var bones = FindPassiveEffect(PassiveEffectType.BonePileRevive);
+        if (bones == null) { bonePileRoundsLeft = -1; return; }
+
+        Health.Revive(0, bones.HealPercentMaxHP);
+        OnRevived();
+        if (bones.EffectData != null && buffDebuff != null)
+            buffDebuff.ApplyEffect(Health, bones.EffectData, bones.DurationOverride > 0 ? bones.DurationOverride : -1);
+    }
+
+    private PassiveEffect FindPassiveEffect(PassiveEffectType type)
+    {
+        if (Data == null || Data.Passives == null) return null;
+        foreach (var p in Data.Passives)
+        {
+            if (p == null) continue;
+            foreach (var fx in p.Effects)
+                if (fx != null && fx.Type == type) return fx;
+        }
+        return null;
     }
 
     public void PlayAttackAnimation() => Animator?.PlayAttackReaction();

@@ -32,6 +32,28 @@
       { "type": "ApplyBuffToSelf", "effectId": "effect_immunity", "durationOverride": 1 },
       { "type": "ApplyBuffToSelf", "effectId": "effect_attack_up_1_5", "durationOverride": 1 } ] },
     { "id": "passive_undead_favour", "displayName": "Undead Favour", "description": "Heal 50% max HP when hit by an element you are weak to.", "trigger": "OnWeakElementHit", "effects": [
-      { "type": "HealSelf", "healPercentMaxHP": 0.5 } ] }
+      { "type": "HealSelf", "healPercentMaxHP": 0.5 } ] },
+    { "id": "passive_survival_tactics", "displayName": "Survival Tactics", "description": "+10% gold from all sources and regenerate 5% max HP at the end of every round.", "trigger": "OnTurnEnd", "effects": [
+      { "type": "HealSelf", "healPercentMaxHP": 0.05 },
+      { "type": "GoldGainPercent", "goldGainPercent": 0.1 } ] },
+    { "id": "passive_rabies", "displayName": "Rabies", "description": "Poison attacks deal +100% damage.", "trigger": "OnElementUsed", "requiredElement": "Poison", "effects": [
+      { "type": "PercentDamageBonus", "percentDamageBonus": 1 } ] },
+
+    { "id": "passive_magic_vials", "displayName": "Magic Vials", "description": "Each landed attack buffs a random ally and debuffs the target based on the element rolled. Confusion swaps the targets.", "trigger": "OnAttackResolved", "effects": [
+      { "type": "ElementBuffDebuff", "elementTable": [
+        { "element": "Ice", "buffEffectId": "effect_defense_up_1_5", "debuffEffectId": "effect_defense_down_0_5" },
+        { "element": "Fire", "buffEffectId": "effect_attack_up_2", "debuffEffectId": "effect_attack_down_0_5" },
+        { "element": "Lightning", "buffEffectId": "effect_immunity", "debuffEffectId": "effect_stun" },
+        { "element": "Holy", "buffEffectId": "effect_immunity", "debuffEffectId": "effect_stun" },
+        { "element": "Poison", "buffEffectId": "effect_regen_20", "debuffEffectId": "effect_freeze" },
+        { "element": "Magic", "buffEffectId": "effect_regen_20", "debuffEffectId": "effect_freeze" },
+        { "element": "Paranormal", "buffEffectId": "effect_reflect", "debuffEffectId": "effect_inferno", "debuffDuration": 2 },
+        { "element": "Water", "buffEffectId": "effect_regen_20", "debuffEffectId": "effect_wet" } ] } ] },
+
+    { "id": "passive_undying_bones", "displayName": "Undying Bones", "description": "When defeated, collapses into a bone pile. Returns after 3 full rounds, or when the room is cleared, with 10% HP and Attack Up x2.", "trigger": "OnAllyDeath", "effects": [
+      { "type": "BonePileRevive", "reviveRounds": 3, "healPercentMaxHP": 0.1, "effectId": "effect_attack_up_2", "durationOverride": 1 } ] },
+
+    { "id": "passive_beast_curse", "displayName": "Beast Curse", "description": "After one human round, transforms for 2 rounds: +100% max HP, current HP, defense and damage. Returns to human with -50% defense for a round.", "trigger": "OnTurnEnd", "effects": [
+      { "type": "BeastForm", "formRounds": 2, "formHPMultiplier": 2, "effectId": "effect_defense_down_0_5", "formEffectIds": ["effect_attack_up_2", "effect_defense_up"] } ] }
   ]
 }

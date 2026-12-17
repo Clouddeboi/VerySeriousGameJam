@@ -144,6 +144,23 @@ namespace CasinoDungeon.ContentFactory
         public int healAmount;
         public float healPercentMaxHP;
         public string[] randomPoolPassiveIds; // GrantRandomPassive only
+        public float percentDamageBonus;      // PercentDamageBonus (1 = +100%)
+        public float goldGainPercent;         // GoldGainPercent (0.1 = +10%)
+        public int reviveRounds;              // BonePileRevive: full rounds as bones (healPercentMaxHP = HP on return)
+        public int formRounds;                // BeastForm: rounds as the beast (effectId = debuff on return)
+        public float formHPMultiplier;        // BeastForm: max/current HP multiplier
+        public string[] formEffectIds;        // BeastForm: buffs for the whole form
+        public ElementEffectDef[] elementTable; // ElementBuffDebuff only
+    }
+
+    [Serializable]
+    public class ElementEffectDef
+    {
+        public string element;                // ElementType enum name
+        public string buffEffectId;
+        public int buffDuration;              // 0 = the effect's own duration
+        public string debuffEffectId;
+        public int debuffDuration;
     }
 
     [Serializable]
@@ -177,6 +194,7 @@ namespace CasinoDungeon.ContentFactory
         public float percentMaxHP;            // HealSelfPercent / DamageSelfPercent
         public string modifierId;             // GrantModifier
         public int stacks;                    // ExtraElementStacks
+        public float amount;                  // ElementChanceBonus / LifestealBonus
         public bool affectsAllEnemies;
     }
 

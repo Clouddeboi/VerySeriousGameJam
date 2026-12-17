@@ -131,6 +131,13 @@ public class BuffDebuffSystem : MonoBehaviour
         }
     }
 
+    public void RemoveBuffs(Health target)
+    {
+        if (target == null || !activeEffects.TryGetValue(target, out var list)) return;
+        if (list.RemoveAll(e => e.Data.Category == EffectCategory.Buff) > 0)
+            OnEffectsChanged?.Invoke(target);
+    }
+
     public void RemoveEffect(Health target, EffectDataSO data)
     {
         if (data == null || !activeEffects.ContainsKey(target)) return;

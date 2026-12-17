@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b9bac694761abd4ca97a13e38c894b8, type: 3}
+  m_Name: character_glorp
+  m_EditorClassIdentifier: Assembly-CSharp::Character
+  CharacterName: Glorp
+  Description: A barely sentient pile of goo, driven by instincts it can scarcely
+    understand. Nobody knows where it came from or why it has entered the dungeon.
+  Portrait: {fileID: 0}
+  RewardCardPortrait: {fileID: 0}
+  Role: {fileID: 11400000, guid: 7e4ed024855e2c24f9c0404372e3e942, type: 2}
+  RecruitCost: 100
+  MaxHP: 85
+  DamageMultiplier: 0.9
+  HealMultiplier: 1.6
+  BaseDefense: 0
+  ElementalWeakness: 0
+  ElementalAffinities:
+  - Element: 5
+    Response: 2
+  - Element: 7
+    Response: 1
+  WeaponLock: {fileID: 11400000, guid: ae1acc5d795943f46be5509f69bf69bc, type: 2}
+  WeaponReelConfig: {fileID: 11400000, guid: 0be15d4928fcc434693cecb25b32da69, type: 2}
+  ElementReelConfig: {fileID: 11400000, guid: 70a04e3076493924582b923c92889d01, type: 2}
+  ModifierReelConfig: {fileID: 11400000, guid: f76fa82d2cfe04a44a721fd2ea9b0fb9, type: 2}
+  Passives:
+  - {fileID: 11400000, guid: c5c3ca1af2b7deb4b8f883e51467b2c5, type: 2}
+  BonePileSprite: {fileID: 0}
+  BeastFormSprite: {fileID: 0}
+  Animations:
+    Idle: {fileID: 0}
+    Attack: {fileID: 0}
+    Heal: {fileID: 0}
+    Support: {fileID: 0}
+    TakeDamage: {fileID: 0}
+    Death: {fileID: 0}
+  AttackSFX: []
