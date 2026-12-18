@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Character
   CharacterName: Skeleton Knight
   Description: Calcumer
-  Portrait: {fileID: 0}
+  Portrait: {fileID: -6417772186965252266, guid: a6a6017e2b076a34bb2ef93c66ebd9e2, type: 3}
   RewardCardPortrait: {fileID: 0}
   Role: {fileID: 11400000, guid: b2f25813df80f4c49b122738e68996e7, type: 2}
-  RecruitCost: 100
+  RecruitCost: 130
   MaxHP: 120
   DamageMultiplier: 1.5
   HealMultiplier: 1
@@ -44,7 +44,7 @@ MonoBehaviour:
   ModifierReelConfig: {fileID: 11400000, guid: bfa40c102c7578246a471a2c66cc2b67, type: 2}
   Passives:
   - {fileID: 11400000, guid: d7d8590ebe41edd4780446f8e69bbbad, type: 2}
-  BonePileSprite: {fileID: 0}
+  BonePileSprite: {fileID: 4974923855609692890, guid: a6a6017e2b076a34bb2ef93c66ebd9e2, type: 3}
   BeastFormSprite: {fileID: 0}
   Animations:
     Idle: {fileID: 0}

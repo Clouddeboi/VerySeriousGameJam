@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: weapon_fists
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSymbol
   DisplayName: Fists
-  BaseDamage: 9
+  BaseDamage: 5
   BaseHitCount: 1
-  Icon: {fileID: 0}
+  Icon: {fileID: 4679358772212776269, guid: fc68a13d060046e4391f950bde2e834f, type: 3}

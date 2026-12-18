@@ -16,13 +16,13 @@ MonoBehaviour:
   Description: Cursed by a vengeful god for his past sins, he is doomed to bear the
     curse of the beast for eternity. Desperate to reclaim his humanity, he ventures
     into the dungeon in search of a cure.
-  Portrait: {fileID: 0}
+  Portrait: {fileID: -5561594049347351607, guid: a6a6017e2b076a34bb2ef93c66ebd9e2, type: 3}
   RewardCardPortrait: {fileID: 0}
   Role: {fileID: 11400000, guid: b2f25813df80f4c49b122738e68996e7, type: 2}
-  RecruitCost: 100
-  MaxHP: 100
-  DamageMultiplier: 1.2
-  HealMultiplier: 0.8
+  RecruitCost: 150
+  MaxHP: 70
+  DamageMultiplier: 1.1
+  HealMultiplier: 0.5
   BaseDefense: 0
   ElementalWeakness: 0
   ElementalAffinities:
@@ -41,7 +41,7 @@ MonoBehaviour:
   Passives:
   - {fileID: 11400000, guid: ee2773cfb5521d74a90b165b897a7557, type: 2}
   BonePileSprite: {fileID: 0}
-  BeastFormSprite: {fileID: 0}
+  BeastFormSprite: {fileID: -4970869939431261499, guid: a6a6017e2b076a34bb2ef93c66ebd9e2, type: 3}
   Animations:
     Idle: {fileID: 0}
     Attack: {fileID: 0}

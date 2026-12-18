@@ -19,6 +19,7 @@ public class PartyMember : MonoBehaviour
     private BuffDebuffSystem buffDebuff;
     private int bonePileRoundsLeft = -1;
     private int beastRoundsLeft;
+    private bool isBeast;
     private float beastHPMultiplier = 1f;
 
     private void Awake()
@@ -130,12 +131,13 @@ public class PartyMember : MonoBehaviour
     {
         if (Health.IsDead || buffDebuff == null) return;
 
-        if (beastRoundsLeft > 0)
+        if (isBeast)
         {
-            if (--beastRoundsLeft == 0) EndBeastForm(fx);
+            if (--beastRoundsLeft <= 0) EndBeastForm(fx);
             return;
         }
 
+        isBeast = true;
         beastRoundsLeft = Mathf.Max(1, fx.FormRounds);
         beastHPMultiplier = Mathf.Max(1f, fx.FormHPMultiplier);
         Health.ScaleMaxHP(Mathf.RoundToInt(Health.MaxHP * beastHPMultiplier));
@@ -149,7 +151,8 @@ public class PartyMember : MonoBehaviour
     // debuffFx = null ends the form silently (room end, death)
     public void EndBeastForm(PassiveEffect debuffFx)
     {
-        if (beastRoundsLeft <= 0) return;
+        if (!isBeast) return;
+        isBeast = false;
         beastRoundsLeft = 0;
         Health.ScaleMaxHP(Mathf.RoundToInt(Health.MaxHP / beastHPMultiplier));
         if (SpriteRenderer != null && Data.Portrait != null && !Health.IsDead) SpriteRenderer.sprite = Data.Portrait;

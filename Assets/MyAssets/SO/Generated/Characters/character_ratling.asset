@@ -16,10 +16,10 @@ MonoBehaviour:
   Description: A grotesque mutation of rat and man, banished to the kingdom's sewers
     and forgotten by society. His origins are a mystery, and his intentions even
     more so.
-  Portrait: {fileID: 0}
+  Portrait: {fileID: 501713222200642446, guid: a6a6017e2b076a34bb2ef93c66ebd9e2, type: 3}
   RewardCardPortrait: {fileID: 0}
   Role: {fileID: 11400000, guid: 01279030102757f42a236dc5ca26dfab, type: 2}
-  RecruitCost: 100
+  RecruitCost: 80
   MaxHP: 90
   DamageMultiplier: 1.3
   HealMultiplier: 1.1

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EffectDataSO
   EffectId: effect_taunt
   DisplayName: Taunt
-  Icon: {fileID: 0}
+  Icon: {fileID: 21300000, guid: 68f113276a1ed0546b0780777673f1f4, type: 2}
   Category: 0
   ApplySFX: {fileID: 0}
   Stacking: 2

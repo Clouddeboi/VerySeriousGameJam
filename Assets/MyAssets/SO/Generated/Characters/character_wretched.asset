@@ -16,10 +16,10 @@ MonoBehaviour:
   Description: A man forsaken by both mortals and gods, deemed worthless by those
     above and below. With nothing left to lose, he enters the dungeon in search of
     purpose.
-  Portrait: {fileID: 0}
+  Portrait: {fileID: 5829396269976093951, guid: a6a6017e2b076a34bb2ef93c66ebd9e2, type: 3}
   RewardCardPortrait: {fileID: 0}
   Role: {fileID: 11400000, guid: 01279030102757f42a236dc5ca26dfab, type: 2}
-  RecruitCost: 100
+  RecruitCost: 50
   MaxHP: 100
   DamageMultiplier: 1
   HealMultiplier: 1

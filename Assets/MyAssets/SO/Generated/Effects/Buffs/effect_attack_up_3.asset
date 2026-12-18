@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EffectDataSO
   EffectId: effect_attack_up_3
   DisplayName: Attack Up x3
-  Icon: {fileID: 0}
+  Icon: {fileID: 7084998548443337740, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
   Category: 0
+  ApplySFX: {fileID: 0}
   Stacking: 2
   MaxStacks: 0
   DurationTurns: 1
@@ -36,6 +37,7 @@ MonoBehaviour:
   HealPerTurn: 0
   HealPercentMaxHP: 0
   PreventsAction: 0
+  Taunts: 0
   BlocksIncomingDamage: 0
   OnlyBlocksEnemyAttacks: 1
   OutgoingDamageMultiplier: 3

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EffectDataSO
   EffectId: effect_attack_down_0_5
   DisplayName: Attack Down x0.5
-  Icon: {fileID: 0}
+  Icon: {fileID: 21300000, guid: 0a2cb908e8dd6764e88d3ec9d586adb5, type: 2}
   Category: 1
   ApplySFX: {fileID: 0}
   Stacking: 2

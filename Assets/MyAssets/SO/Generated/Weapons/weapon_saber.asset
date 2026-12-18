@@ -15,4 +15,4 @@ MonoBehaviour:
   DisplayName: Saber
   BaseDamage: 11
   BaseHitCount: 1
-  Icon: {fileID: 0}
+  Icon: {fileID: -91762312389628625, guid: fc68a13d060046e4391f950bde2e834f, type: 3}

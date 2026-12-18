@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EffectDataSO
   EffectId: effect_permafrost
   DisplayName: Permafrost
-  Icon: {fileID: 0}
+  Icon: {fileID: 3623445566003861806, guid: 960fa2d7220afd34f805d30c63635470, type: 3}
   Category: 1
   ApplySFX: {fileID: 0}
   Stacking: 2
