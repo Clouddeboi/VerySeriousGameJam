@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: Floor_02
   m_EditorClassIdentifier: Assembly-CSharp::FloorConfigSO
   FloorName: Cellars
-  DifficultyMultiplier: 1.075
+  DifficultyMultiplier: 1.1
   AmbushChance: 0.05
   AmbushRooms:
   - {fileID: 11400000, guid: 60607236860c66149a235c1e9d150c83, type: 2}
+  ItemRarityWeights: []
   Playlist:
   - {fileID: 8300000, guid: ad4a889944bf4e146b7e4fb7302bf36a, type: 3}
   - {fileID: 8300000, guid: 4f027eba9165bf3408b14a65aed45489, type: 3}

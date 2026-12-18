@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69fc5bc385d25be44baef2a419aa279b, type: 3}
+  m_Name: Enemy_LizardKing
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  EnemyName: Lizard King
+  Portrait: {fileID: 21300000, guid: af64dcfe903cf00499cc519ef9083a1c, type: 2}
+  Types: []
+  Tier: 1
+  Faction: {fileID: 0}
+  Role: {fileID: 0}
+  BaseMaxHP: 150
+  BaseAttackDamage: 30
+  HealAmount: 25
+  AttackElement: 6
+  ImmuneToOneShot: 0
+  AttackWeight: 10
+  MissWeight: 10
+  HealWeight: 40
+  SupportWeight: 40
+  AttackBehavior: {fileID: 11400000, guid: a2df99445692c274d9525555066c66b2, type: 2}
+  HealBehavior: {fileID: 0}
+  SupportBehavior: {fileID: 11400000, guid: 3b65882dd2ed7674ba9f1ee55b90bf98, type: 2}
+  AffinityOverrides: []
+  TargetStrategy: 0
+  AttackSFX: []

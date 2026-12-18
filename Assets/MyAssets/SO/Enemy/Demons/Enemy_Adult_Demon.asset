@@ -20,7 +20,7 @@ MonoBehaviour:
   Faction: {fileID: 0}
   Role: {fileID: 0}
   BaseMaxHP: 75
-  BaseAttackDamage: 15
+  BaseAttackDamage: 20
   HealAmount: 0
   AttackElement: 1
   ImmuneToOneShot: 0

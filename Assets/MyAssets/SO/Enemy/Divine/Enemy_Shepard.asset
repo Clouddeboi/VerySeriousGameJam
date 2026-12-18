@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69fc5bc385d25be44baef2a419aa279b, type: 3}
+  m_Name: Enemy_Shepard
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  EnemyName: Shepard
+  Portrait: {fileID: 21300000, guid: b7f433a85905a7845b071491f8dc4537, type: 2}
+  Types:
+  - {fileID: 11400000, guid: 430b626e9ce265b4ba4f4593ead5562c, type: 2}
+  Tier: 0
+  Faction: {fileID: 0}
+  Role: {fileID: 0}
+  BaseMaxHP: 100
+  BaseAttackDamage: 20
+  HealAmount: 35
+  AttackElement: 6
+  ImmuneToOneShot: 0
+  AttackWeight: 45
+  MissWeight: 15
+  HealWeight: 20
+  SupportWeight: 20
+  AttackBehavior: {fileID: 11400000, guid: e163613e501f7a44198084acd40edb5f, type: 2}
+  HealBehavior: {fileID: 0}
+  SupportBehavior: {fileID: 11400000, guid: a2df99445692c274d9525555066c66b2, type: 2}
+  AffinityOverrides: []
+  TargetStrategy: 0
+  AttackSFX: []
