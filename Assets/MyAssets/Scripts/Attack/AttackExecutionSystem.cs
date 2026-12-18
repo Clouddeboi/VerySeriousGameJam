@@ -106,6 +106,7 @@ public class AttackExecutionSystem : MonoBehaviour
         var effect = isPrimary && attack.ElementEffectOverride != null && element != null && element.AppliedEffect != null
             ? attack.ElementEffectOverride
             : element?.AppliedEffect;
+        if (!attack.Misses && element != null) BuffDebuff.NoteElementHit(target, element.Type);
         if (attack.Misses || element == null || effect == null) return;
 
         Health recipient = element.AppliesEffectToAttacker ? attack.Source : target;

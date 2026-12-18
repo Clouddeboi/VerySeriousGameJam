@@ -132,6 +132,9 @@ public class RoomSystem : MonoBehaviour
 
     private void RunRoom(RoomDataSO room, System.Action onComplete)
     {
+        var type = room.Type;
+        var inner = onComplete;
+        onComplete = () => { Journal.DiscoverRoom(type); inner?.Invoke(); };
         {
             if (room.Type == RoomType.Combat || room.Type == RoomType.Elite
                 || room.Type == RoomType.MiniBoss || room.Type == RoomType.Boss)

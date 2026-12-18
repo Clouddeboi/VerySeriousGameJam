@@ -8797,15 +8797,15 @@ MonoBehaviour:
   HorizontalSpacing: 350
   VerticalSpacing: 250
   MapScrollRect: {fileID: 752617675}
-  CombatIcon: {fileID: 21300000, guid: 93751deef2a6c274ca0baf3d1f5d9895, type: 2}
-  EliteIcon: {fileID: 21300000, guid: 68bae2986a8902f4185e47a90afce8eb, type: 2}
-  ShopIcon: {fileID: 21300000, guid: 1f5a42b3eb67602488d51b5c36414072, type: 2}
-  BossIcon: {fileID: 21300000, guid: 6cf43c170343ec949945b1f465ef45d5, type: 2}
-  MidBossIcon: {fileID: 21300000, guid: 549cac9b0a7f41d49a0ec7aba739c0ae, type: 2}
-  RecruitmentIcon: {fileID: 21300000, guid: a3683553efdf81f46b81e45892ce5122, type: 2}
-  SacrificeIcon: {fileID: 21300000, guid: 555d83b02b6b51a4796a1904bfc87081, type: 2}
-  BlessingIcon: {fileID: 21300000, guid: 19b2fdcd1cbcbb24b8e59723aedf0735, type: 2}
-  BlackMarketIcon: {fileID: 21300000, guid: 23c2944ae46eccb4fa5d35dce9ec38e8, type: 2}
+  CombatIcon: {fileID: 1597000334, guid: 609a3580eed8fc14faf28524b88c0920, type: 3}
+  EliteIcon: {fileID: -1662572049, guid: 609a3580eed8fc14faf28524b88c0920, type: 3}
+  ShopIcon: {fileID: 874313682, guid: 609a3580eed8fc14faf28524b88c0920, type: 3}
+  BossIcon: {fileID: -811095903, guid: 609a3580eed8fc14faf28524b88c0920, type: 3}
+  MidBossIcon: {fileID: -432607572, guid: 609a3580eed8fc14faf28524b88c0920, type: 3}
+  RecruitmentIcon: {fileID: -938838916854586265, guid: 609a3580eed8fc14faf28524b88c0920, type: 3}
+  SacrificeIcon: {fileID: 1065171771, guid: 609a3580eed8fc14faf28524b88c0920, type: 3}
+  BlessingIcon: {fileID: 1546203124, guid: 609a3580eed8fc14faf28524b88c0920, type: 3}
+  BlackMarketIcon: {fileID: -681081750, guid: 609a3580eed8fc14faf28524b88c0920, type: 3}
 --- !u!1 &1111269860
 GameObject:
   m_ObjectHideFlags: 0
