@@ -64,6 +64,7 @@ public class CombatStateMachine : MonoBehaviour
 
     private void Update()
     {
+        if (JournalUI.IsOpen) return;
         if (Input.GetKeyDown(KeyCode.Space)) PlayerSpinAndAttack();
     }
 
@@ -153,6 +154,8 @@ public class CombatStateMachine : MonoBehaviour
             attack.Source = CurrentPartyMember?.Health;
             attack.Owner = CurrentPartyMember?.Data;
             ItemEffects.ModifyAttack(ref attack, CurrentTarget);
+            if (result.Element != null) Journal.DiscoverElement(result.Element.Type);
+            Journal.DiscoverModifier(result.Modifier);
 
             JackpotType jackpot = JackpotSystem.Detect(result);
             JackpotSystem.TriggerVisuals(jackpot);
@@ -163,6 +166,7 @@ public class CombatStateMachine : MonoBehaviour
                 {
                     string displayText = synergies.MatchedSynergies[i].GetDisplayText(result);
                     AudioManager.Instance.PlaySFX(synergies.MatchedSynergies[i].TriggerSFX);
+                    Journal.DiscoverSynergy(synergies.MatchedSynergies[i]);
                     TextSpawner.SpawnSynergyText(displayText,
                         SlotUI.SlotResultTextSpawnPoint.position + Vector3.up * i * 0.5f);
                 }

@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: Floor_03
   m_EditorClassIdentifier: Assembly-CSharp::FloorConfigSO
   FloorName: Solitary
-  DifficultyMultiplier: 1.2
+  DifficultyMultiplier: 1.3
   AmbushChance: 0.1
   AmbushRooms:
   - {fileID: 11400000, guid: 08b35316a4905cf409cc55b3ec8aba09, type: 2}
+  ItemRarityWeights: []
   Playlist:
   - {fileID: 8300000, guid: ffb3bfe114647174e8b3c04271368b5f, type: 3}
   - {fileID: 8300000, guid: c925a83e509659f45908f4fb7bc4a44a, type: 3}

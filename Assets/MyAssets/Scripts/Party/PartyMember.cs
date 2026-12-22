@@ -34,6 +34,7 @@ public class PartyMember : MonoBehaviour
         BuffDebuffSystem buffDebuff, FloatingTextSpawner textSpawner)
     {
         Data = data;
+        Journal.DiscoverCharacter(data);
         this.buffDebuff = buffDebuff;
         bonePileRoundsLeft = -1;
         cameraShake = shake;

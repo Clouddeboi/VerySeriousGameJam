@@ -32,7 +32,7 @@ public class BuffDebuffSystem : MonoBehaviour
         if (data.Interactions != null)
         {
             foreach (var rule in data.Interactions)
-                ResolveInteraction(target, rule, data.DisplayName);
+                ResolveInteraction(target, rule, data);
         }
 
         int duration = durationOverride > 0 ? durationOverride : data.DurationTurns;
@@ -80,6 +80,7 @@ public class BuffDebuffSystem : MonoBehaviour
         }
 
         AudioManager.Instance?.PlaySFX(data.ApplySFX);
+        Journal.DiscoverEffect(data);
         OnEffectsChanged?.Invoke(target);
     }
 
@@ -109,6 +110,7 @@ public class BuffDebuffSystem : MonoBehaviour
             if (blocker == null) continue;
             var match = list.Find(e => e.Data.EffectId == blocker.EffectId);
             if (match == null) continue;
+            Journal.DiscoverInteraction(data, blocker);
 
             if (data.ConsumesBlockingEffect)
             {
@@ -202,7 +204,7 @@ public class BuffDebuffSystem : MonoBehaviour
         OnEffectsChanged?.Invoke(target);
     }
 
-    private void ResolveInteraction(Health target, EffectInteractionRule rule, string sourceName)
+    private void ResolveInteraction(Health target, EffectInteractionRule rule, EffectDataSO source)
     {
         if (rule.TargetEffect == null || !activeEffects.ContainsKey(target)) return;
 
@@ -210,6 +212,8 @@ public class BuffDebuffSystem : MonoBehaviour
         var match = list.Find(e => e.Data.EffectId == rule.TargetEffect.EffectId);
         if (match == null) return;
 
+        string sourceName = source.DisplayName;
+        Journal.DiscoverInteraction(source, match.Data);
         string interactionText = $"{rule.TargetEffect.DisplayName} removed!";
 
         switch (rule.InteractionType)
@@ -287,6 +291,15 @@ public class BuffDebuffSystem : MonoBehaviour
     }
 
     // Wet + Ice style bonuses: extra chance for this element's effect to land
+    // Records for the journal that this element hit a target whose effect reacts to it
+    public void NoteElementHit(Health target, ElementType element)
+    {
+        if (element == ElementType.None || target == null || !activeEffects.ContainsKey(target)) return;
+        foreach (var e in activeEffects[target])
+            if (e.Data.ChanceBoostElement == element || (e.Data.BonusDamageElement == element && e.Data.SpreadsBonusDamageToSameEffect))
+                Journal.DiscoverElementOnEffect(element, e.Data);
+    }
+
     public float GetChanceBoost(Health target, ElementType element)
     {
         if (element == ElementType.None || target == null || !activeEffects.ContainsKey(target)) return 0f;

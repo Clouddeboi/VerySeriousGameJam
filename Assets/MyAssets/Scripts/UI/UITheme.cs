@@ -137,6 +137,16 @@ public class UITheme : ScriptableObject
     public float PickerNameSize = 34f;
     public Color PickerNameColor = Color.white;
 
+    [Header("Journal (opened with the key below)")]
+    public KeyCode JournalKey = KeyCode.J;
+    public Vector2 JournalPanelSize = new Vector2(1600f, 900f);
+    public float JournalTabHeight = 70f;
+    public Color JournalTabColor = new Color(0.2f, 0.3f, 0.45f, 1f);
+    public Color JournalTabActiveColor = new Color(0.85f, 0.65f, 0.15f, 1f);
+    public Vector2 JournalCardSize = new Vector2(320f, 270f);
+    public Vector2 JournalCharacterCardSize = new Vector2(210f, 330f);
+    public string JournalUnknownText = "???";
+
     [Header("Party panel (top-left button and character cards)")]
     public KeyCode PartyPanelKey = KeyCode.Tab;
     public string PartyButtonLabel = "Party";

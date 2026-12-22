@@ -31,6 +31,7 @@ public static class ItemEffects
     {
         if (!CanAdd(c, item)) return false;
         ItemsOf(c).Add(item);
+        Journal.DiscoverItem(item);
         ApplyReelWeights(c, item, slots, 1f);
         return true;
     }

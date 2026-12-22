@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: Floor_04
   m_EditorClassIdentifier: Assembly-CSharp::FloorConfigSO
   FloorName: 'Boiling Deep '
-  DifficultyMultiplier: 1.4
+  DifficultyMultiplier: 1.55
   AmbushChance: 0.1
   AmbushRooms:
   - {fileID: 11400000, guid: 10cf43b8c0d03114da59c5d7599d5bbe, type: 2}
+  ItemRarityWeights: []
   Playlist:
   - {fileID: 8300000, guid: 95e34e18f2537db40ba9092ccc4234cd, type: 3}
   - {fileID: 8300000, guid: 2049ec01b0e08f14ba8e8db30172b235, type: 3}

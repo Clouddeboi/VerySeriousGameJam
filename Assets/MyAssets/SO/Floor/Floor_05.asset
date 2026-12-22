@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: Floor_05
   m_EditorClassIdentifier: Assembly-CSharp::FloorConfigSO
   FloorName: Depths
-  DifficultyMultiplier: 1.5
+  DifficultyMultiplier: 1.6
   AmbushChance: 0.1
   AmbushRooms:
   - {fileID: 11400000, guid: 11f8c3648f2fe89459ebac98d86a58d9, type: 2}
+  ItemRarityWeights: []
   Playlist:
   - {fileID: 8300000, guid: 7b8f235a7b51d294e8db82c536daa582, type: 3}
   - {fileID: 8300000, guid: 2f7fd37bc9994b54281d1b79a8a3fa8f, type: 3}

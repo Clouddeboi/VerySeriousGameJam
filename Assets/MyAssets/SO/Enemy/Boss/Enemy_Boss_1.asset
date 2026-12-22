@@ -19,7 +19,7 @@ MonoBehaviour:
   Tier: 3
   Faction: {fileID: 0}
   Role: {fileID: 0}
-  BaseMaxHP: 220
+  BaseMaxHP: 250
   BaseAttackDamage: 45
   HealAmount: 0
   AttackElement: 1

@@ -45,7 +45,7 @@ public class GameSpeedController : MonoBehaviour
 
     private void Update()
     {
-        if (!InCombat()) return;
+        if (!InCombat() || JournalUI.IsOpen) return;
 
         if (Input.GetKeyDown(KeyCode.Alpha1) || Input.GetKeyDown(KeyCode.Keypad1)) SetSpeed(1);
         else if (Input.GetKeyDown(KeyCode.Alpha2) || Input.GetKeyDown(KeyCode.Keypad2)) SetSpeed(2);

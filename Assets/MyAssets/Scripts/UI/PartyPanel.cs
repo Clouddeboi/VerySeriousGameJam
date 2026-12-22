@@ -53,6 +53,7 @@ public class PartyPanel : MonoBehaviour
             return;
         }
 
+        if (JournalUI.IsOpen) return;
         if (Input.GetKeyDown(Theme.PartyPanelKey)) Toggle();
         else if (IsOpen && Input.GetKeyDown(KeyCode.Escape)) Close();
 

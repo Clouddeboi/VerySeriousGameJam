@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 555c4d94931828341a40d9a593dd617a, type: 3}
+  m_Name: Floor_07
+  m_EditorClassIdentifier: Assembly-CSharp::FloorConfigSO
+  FloorName: The Divine
+  DifficultyMultiplier: 1.8
+  AmbushChance: 0.1
+  AmbushRooms:
+  - {fileID: 11400000, guid: c5c5bf0bd07d4e540986eeb9ee6c1b3c, type: 2}
+  ItemRarityWeights: []
+  Playlist: []
+  Sections:
+  - {fileID: 11400000, guid: 8c93b80683a20f741a754d52035c5b12, type: 2}
+  - {fileID: 11400000, guid: 581145911a7517f458c4c14c7ce19b59, type: 2}
+  - {fileID: 11400000, guid: e7f49663970a3be4d83b78cd197cc4fb, type: 2}
+  MidBossRoom: {fileID: 11400000, guid: 458a1449d1c11c94e818d3130d1ccf13, type: 2}
+  BossRoom: {fileID: 11400000, guid: 102d4fef2fb1a724982bcb9209593f5b, type: 2}
+  FixedLayout: 
+  Rules:
+    UseRules: 1
+    StartRows: 3
+    PreMidLayers: 7
+    ForcedCombatColumns: 2
+    ThirdColumnEliteChance: 0.75
+    RecruitmentColumn: 4
+    FunnelElites: 2
+    PostMidLanes: 3
+    PostMidLayers: 4
+    RecruitmentAfterMidBoss: 1
+    SacrificeRooms: 1
+    BlessingRooms: 1
+    BlackMarketRooms: 1
