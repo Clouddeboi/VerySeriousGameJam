@@ -10,12 +10,8 @@ public class SlotMachineUI : MonoBehaviour
     public SlotReelVisual ElementReelVisual;
     public SlotReelVisual ModifierReelVisual;
 
-    [Header("Extra Reels (Weather Orb / Weighted Dice)")]
-    [Tooltip("Prefab with a SlotReelVisual, spawned as a child of each anchor")]
-    public SlotReelVisual ExtraReelPrefab;
-    [Tooltip("Slot 0 = used for 1 copy (and 2 copies), slot 1 = second copy")]
-    public Transform[] ExtraElementAnchors;
-    public Transform[] ExtraModifierAnchors;
+    [Tooltip("Row above the slot machine that shows the attack as icons (Weather Orb / Weighted Dice re-rolls are added here)")]
+    public AttackIconRow IconRow;
 
     public GameObject WeaponLockIcon;
     public GameObject ElementLockIcon;
@@ -42,73 +38,68 @@ public class SlotMachineUI : MonoBehaviour
         Sprite elementSprite = result.Element ? result.Element.Icon : null;
         Sprite modifierSprite = result.Modifier ? result.Modifier.Icon : null;
 
-        int extraElements = result.ExtraElements != null ? result.ExtraElements.Length : 0;
-        int extraModifiers = result.ExtraModifiers != null ? result.ExtraModifiers.Length : 0;
-        SyncExtras(ExtraElementAnchors, extraElementVisuals, extraElements);
-        SyncExtras(ExtraModifierAnchors, extraModifierVisuals, extraModifiers);
-
-        var extraElementSprites = new Sprite[extraElements];
-        for (int i = 0; i < extraElements; i++)
-            extraElementSprites[i] = result.ExtraElements[i] ? result.ExtraElements[i].Icon : null;
-        var extraModifierSprites = new Sprite[extraModifiers];
-        for (int i = 0; i < extraModifiers; i++)
-            extraModifierSprites[i] = result.ExtraModifiers[i] ? result.ExtraModifiers[i].Icon : null;
-
-        System.Action spinElement = null;
-        System.Action spinModifier = null;
-        spinElement = () => SpinReel(ElementReelVisual, extraElementVisuals, elementSprite, extraElementSprites, () =>
+        // Weapon, element and modifier first, then each extra roll re-spins the same element or modifier reel
+        var steps = new List<(SlotReelVisual reel, Sprite sprite, int group)>
         {
-            CameraShake.Shake(CameraShakeDuration, CameraShakeMagnitude);
-            spinModifier();
-        });
-        spinModifier = () => SpinReel(ModifierReelVisual, extraModifierVisuals, modifierSprite, extraModifierSprites, () =>
-        {
-            CameraShake.Shake(CameraShakeDuration, CameraShakeMagnitude);
-            onComplete?.Invoke();
-        });
+            (ElementReelVisual, elementSprite, AttackIconRow.ElementGroup),
+            (ModifierReelVisual, modifierSprite, AttackIconRow.ModifierGroup)
+        };
+        if (result.ExtraElements != null)
+            foreach (var e in result.ExtraElements)
+                steps.Add((ElementReelVisual, e ? e.Icon : null, AttackIconRow.ElementGroup));
+        if (result.ExtraModifiers != null)
+            foreach (var m in result.ExtraModifiers)
+                steps.Add((ModifierReelVisual, m ? m.Icon : null, AttackIconRow.ModifierGroup));
 
+        if (IconRow != null) IconRow.Clear();
+
+        System.Action runSteps = () => RunSteps(steps, 0, onComplete);
         if (skipWeaponSpin)
         {
             WeaponReelVisual.SetIdle(weaponSprite);
-            spinElement();
+            AddToRow(weaponSprite, AttackIconRow.WeaponGroup, WeaponReelVisual);
+            runSteps();
         }
         else
         {
             WeaponReelVisual.PlaySpin(weaponSprite, () =>
             {
                 CameraShake.Shake(CameraShakeDuration, CameraShakeMagnitude);
-                spinElement();
+                AddToRow(weaponSprite, AttackIconRow.WeaponGroup, WeaponReelVisual);
+                runSteps();
             });
         }
     }
 
-    // Extra reels spin silently alongside their main reel; the main reel drives the sequence
-    private static void SpinReel(SlotReelVisual main, List<SlotReelVisual> extras, Sprite sprite, Sprite[] extraSprites, System.Action done)
+    private void RunSteps(List<(SlotReelVisual reel, Sprite sprite, int group)> steps, int index, System.Action onComplete)
     {
-        for (int i = 0; i < extras.Count; i++)
-            if (extras[i].gameObject.activeSelf)
-                extras[i].PlaySpin(i < extraSprites.Length ? extraSprites[i] : null, null, true);
-        main.PlaySpin(sprite, done);
+        if (index >= steps.Count) { onComplete?.Invoke(); return; }
+
+        var step = steps[index];
+        step.reel.PlaySpin(step.sprite, () =>
+        {
+            CameraShake.Shake(CameraShakeDuration, CameraShakeMagnitude);
+            AddToRow(step.sprite, step.group, step.reel);
+            StartCoroutine(NextStep(steps, index + 1, onComplete));
+        });
     }
 
-    private readonly List<SlotReelVisual> extraElementVisuals = new List<SlotReelVisual>();
-    private readonly List<SlotReelVisual> extraModifierVisuals = new List<SlotReelVisual>();
-
-    // Copies of the reel: one extra sits above it, two sit above and below
-    private void SyncExtras(Transform[] anchors, List<SlotReelVisual> clones, int count)
+    private System.Collections.IEnumerator NextStep(List<(SlotReelVisual reel, Sprite sprite, int group)> steps, int index, System.Action onComplete)
     {
-        count = Mathf.Min(count, anchors != null ? anchors.Length : 0);
-        while (clones.Count < count)
-        {
-            var clone = Instantiate(ExtraReelPrefab, anchors[clones.Count]);
-            clone.transform.localPosition = Vector3.zero;
-            clone.transform.localRotation = Quaternion.identity;
-            clone.transform.localScale = Vector3.one;
-            clones.Add(clone);
-        }
+        var theme = UITheme.Instance;
+        if (index < steps.Count && theme.AttackIconStagger > 0f)
+            yield return new WaitForSeconds(theme.AttackIconStagger);
+        RunSteps(steps, index, onComplete);
+    }
 
-        for (int i = 0; i < clones.Count; i++)
-            clones[i].gameObject.SetActive(i < count);
+    public void ShowJackpotText()
+    {
+        if (IconRow != null) IconRow.ShowJackpot();
+    }
+
+    private void AddToRow(Sprite sprite, int group, SlotReelVisual reel)
+    {
+        if (IconRow != null) IconRow.Add(sprite, group, reel.IconImage.transform.position);
     }
 
     public void ResetReelsToIdle()
@@ -121,10 +112,7 @@ public class SlotMachineUI : MonoBehaviour
         ElementReelVisual.SetIdle(ElementIdleSprite);
         ModifierReelVisual.SetIdle(ModifierIdleSprite);
 
-        SyncExtras(ExtraElementAnchors, extraElementVisuals, SlotMachine.ExtraElementCount);
-        SyncExtras(ExtraModifierAnchors, extraModifierVisuals, SlotMachine.ExtraModifierCount);
-        foreach (var v in extraElementVisuals) if (v.gameObject.activeSelf) v.SetIdle(ElementIdleSprite);
-        foreach (var v in extraModifierVisuals) if (v.gameObject.activeSelf) v.SetIdle(ModifierIdleSprite);
+        if (IconRow != null) IconRow.Clear();
     }
 
     public void RefreshLockIcons()

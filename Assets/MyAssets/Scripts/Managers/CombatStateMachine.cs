@@ -159,23 +159,16 @@ public class CombatStateMachine : MonoBehaviour
 
             JackpotType jackpot = JackpotSystem.Detect(result);
             JackpotSystem.TriggerVisuals(jackpot);
+            if (jackpot != JackpotType.None || synergies.MatchedSynergies.Count > 0)
+                SlotUI.ShowJackpotText();
 
             if (synergies.MatchedSynergies.Count > 0)
             {
                 for (int i = 0; i < synergies.MatchedSynergies.Count; i++)
                 {
-                    string displayText = synergies.MatchedSynergies[i].GetDisplayText(result);
                     AudioManager.Instance.PlaySFX(synergies.MatchedSynergies[i].TriggerSFX);
                     Journal.DiscoverSynergy(synergies.MatchedSynergies[i]);
-                    TextSpawner.SpawnSynergyText(displayText,
-                        SlotUI.SlotResultTextSpawnPoint.position + Vector3.up * i * 0.5f);
                 }
-            }
-            else
-            {
-                string combo = $"{result.Weapon?.DisplayName} " +
-                    $"{result.Element?.DisplayName} {result.Modifier?.DisplayName}";
-                TextSpawner.SpawnSlotResultText(combo, SlotUI.SlotResultTextSpawnPoint.position);
             }
 
             if (!attack.Misses)

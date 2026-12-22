@@ -115,9 +115,25 @@ public class UITheme : ScriptableObject
     public Color AmbushButtonColor = new Color(0.2f, 0.6f, 0.3f, 1f);
     public Vector2 CoinOffset = Vector2.zero;
 
-    [Header("Extra slot reels (Weather Changing Orb, Weighted Dice)")]
-    [Tooltip("Gap in pixels between a reel and its extra copies")]
-    public float ExtraReelSpacing = 10f;
+    [Header("Attack icon row (above the slot machine)")]
+    public Vector2 AttackIconSize = new Vector2(64f, 64f);
+    public float AttackIconSpacing = 8f;
+    public int AttackPlusFontSize = 48;
+    public Color AttackPlusColor = Color.white;
+    public string AttackPlusText = "+";
+    [Tooltip("Seconds a copy of the icon takes to float from the reel into the row")]
+    public float AttackIconFlyTime = 0.35f;
+    [Tooltip("Seconds between one reel landing and the next extra roll")]
+    public float AttackIconStagger = 0.15f;
+    public string JackpotText = "Jackpot!";
+    public Color JackpotColor = new Color(1f, 0.84f, 0f, 1f);
+    public int JackpotFontSize = 56;
+    [Tooltip("Pixels between the top of the icons and the text")]
+    public float JackpotOffset = 30f;
+    public float JackpotPopTime = 0.3f;
+    public float JackpotPopScale = 1.6f;
+    public float JackpotShakeTime = 0.4f;
+    public float JackpotShakeMagnitude = 8f;
 
     [Header("Reward character picker (room rewards and shop)")]
     [Tooltip("Optional full-screen background. Empty = flat colour.")]
