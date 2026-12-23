@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa76617c4bc210e44b685c8b48cc4a3c, type: 3}
+  m_Name: item_ring_of_reversal
+  m_EditorClassIdentifier: Assembly-CSharp::UniqueItemSO
+  ItemName: Ring of Reversal
+  Description: An enchanted ring that twists misfortune into fortune, turning harmful
+    magic against its caster.
+  EffectDescription: Whenever receiving a debuff, 50% chance to convert it into a
+    random buff instead. Max 1.
+  ConditionText: 
+  Icon: {fileID: 1162651719, guid: 7339a28d8701f8243987835e347bbda3, type: 3}
+  Rarity: 3
+  MaxStack: 1
+  Effects:
+  - Type: 54
+    Value: 0
+    Value2: 0
+    Value3: 0
+    Chance: 0.5
+    Duration: 1
+    Effect: {fileID: 11400000, guid: cb53e7645f5e2cc489f89fd9bb7c9fba, type: 2}
+    Modifier: {fileID: 0}
+    Element: 0
+    EnemyTypeName: 
+  - Type: 54
+    Value: 0
+    Value2: 0
+    Value3: 0
+    Chance: 0.5
+    Duration: 1
+    Effect: {fileID: 11400000, guid: efe9593893395874eb835194c71163b0, type: 2}
+    Modifier: {fileID: 0}
+    Element: 0
+    EnemyTypeName: 
+  - Type: 54
+    Value: 0
+    Value2: 0
+    Value3: 0
+    Chance: 0.5
+    Duration: 1
+    Effect: {fileID: 11400000, guid: 9af0ca42bfa348642a067b63d8748368, type: 2}
+    Modifier: {fileID: 0}
+    Element: 0
+    EnemyTypeName: 
+  - Type: 54
+    Value: 0
+    Value2: 0
+    Value3: 0
+    Chance: 0.5
+    Duration: 1
+    Effect: {fileID: 11400000, guid: a985824130cd54046b6628d8906151ac, type: 2}
+    Modifier: {fileID: 0}
+    Element: 0
+    EnemyTypeName: 
+  - Type: 54
+    Value: 0
+    Value2: 0
+    Value3: 0
+    Chance: 0.5
+    Duration: 1
+    Effect: {fileID: 11400000, guid: 82a585953a9824248a4a6b127adc58ab, type: 2}
+    Modifier: {fileID: 0}
+    Element: 0
+    EnemyTypeName: 
+  - Type: 54
+    Value: 0
+    Value2: 0
+    Value3: 0
+    Chance: 0.5
+    Duration: 1
+    Effect: {fileID: 11400000, guid: 8dce620cc1618f1479659f4c8f4a34d4, type: 2}
+    Modifier: {fileID: 0}
+    Element: 0
+    EnemyTypeName: 
+  TriggerSFX: {fileID: 0}

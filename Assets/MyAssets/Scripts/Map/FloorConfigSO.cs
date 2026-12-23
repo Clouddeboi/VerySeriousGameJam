@@ -16,7 +16,7 @@ public class FloorConfigSO : ScriptableObject
     public RoomDataSO[] AmbushRooms;
 
     [Header("Item odds")]
-    [Tooltip("Relative weights for item rarity on this floor: Common, Rare, Epic, Legendary, Mythical. Leave empty to use RewardSystem's defaults.")]
+    [Tooltip("Relative weights for item rarity on this floor: Common, Rare, Epic, Legendary, Mythic. Leave empty to use RewardSystem's defaults.")]
     public float[] ItemRarityWeights;
 
     [Header("Audio")]

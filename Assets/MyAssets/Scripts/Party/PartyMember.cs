@@ -49,6 +49,8 @@ public class PartyMember : MonoBehaviour
         Health.OnDamaged += HandleDamaged;
         Health.OnDeath += HandleDeath;
         Health.TryPreventDeath = () => ItemEffects.TryRevive(this, buffDebuff);
+        Health.HealReceivedMultiplier = () => ItemEffects.HealReceivedMultiplier(data);
+        Health.OverhealEnabled = () => ItemEffects.Sum(data, ItemEffectType.AllowOverheal) > 0f;
 
         HealthBar?.Initialize(Health, transform);
         EffectGrid?.Initialize(buffDebuff, Health, transform);

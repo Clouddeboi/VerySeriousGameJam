@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UniqueItemSO
   ItemName: King's Crown
   Description: A golden crown covered in jewels.
-  EffectDescription: On entering battle, the whole party gains Immunity, Defense
-    Up x2 and Healing for 1 turn. Max 1.
+  EffectDescription: On entering battle, the whole party gains Immunity Lvl 1, Defense
+    Up Lvl 2 and Healing Lvl 1 for 1 turn. Max 1.
   ConditionText: 
   Icon: {fileID: 133596003, guid: b4f7bce84d1c6914b82dcc1724de17b4, type: 3}
   Rarity: 3
@@ -27,7 +27,7 @@ MonoBehaviour:
     Value3: 0
     Chance: 1
     Duration: 1
-    Effect: {fileID: 11400000, guid: 53fadbc3d43a6484081091cda82350e1, type: 2}
+    Effect: {fileID: 11400000, guid: 7ca5550c5b06982489f5570f16be0383, type: 2}
     Modifier: {fileID: 0}
     Element: 0
     EnemyTypeName: 
@@ -37,7 +37,7 @@ MonoBehaviour:
     Value3: 0
     Chance: 1
     Duration: 1
-    Effect: {fileID: 11400000, guid: d7426678e83aab04ca0ec9d22e18ca84, type: 2}
+    Effect: {fileID: 11400000, guid: 9629f26fb95c4994e87f9afde9af99e2, type: 2}
     Modifier: {fileID: 0}
     Element: 0
     EnemyTypeName: 
@@ -47,7 +47,7 @@ MonoBehaviour:
     Value3: 0
     Chance: 1
     Duration: 1
-    Effect: {fileID: 11400000, guid: af2da377f28da0e4e837aab753cde888, type: 2}
+    Effect: {fileID: 11400000, guid: cb53e7645f5e2cc489f89fd9bb7c9fba, type: 2}
     Modifier: {fileID: 0}
     Element: 0
     EnemyTypeName: 

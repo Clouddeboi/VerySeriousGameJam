@@ -70,13 +70,13 @@ public class RewardSystem : MonoBehaviour
     [System.Serializable]
     public class RarityRow
     {
-        [Tooltip("Common, Rare, Epic, Legendary, Mythical")]
+        [Tooltip("Common, Rare, Epic, Legendary, Mythic")]
         public float[] Weights = new float[5];
         public RarityRow() { }
         public RarityRow(params float[] w) { Weights = w; }
     }
 
-    // Default floor weights, one row per floor (Common, Rare, Epic, Legendary, Mythical).
+    // Default floor weights, one row per floor (Common, Rare, Epic, Legendary, Mythic).
     // Floors beyond the last row use the last row. A floor asset's ItemRarityWeights overrides these.
     public RarityRow[] ItemRarityWeightsByFloor =
     {
@@ -98,8 +98,9 @@ public class RewardSystem : MonoBehaviour
             ChooseTarget(item.ItemName, member =>
             {
                 ItemEffects.Add(member.Data, item, SlotMachine);
+                if (ItemEffects.RollMimic() && ItemEffects.CanAdd(member.Data, item))
+                    ItemEffects.Add(member.Data, item, SlotMachine);
                 ItemEffects.RefreshMaxHP(member);
-                Debug.Log($"[Reward] {item.ItemName} -> {member.Data.CharacterName}");
                 onComplete?.Invoke();
             }, ChoiceUI.Reopen, member => ItemEffects.CanAdd(member.Data, item));
         }, () =>
@@ -126,9 +127,17 @@ public class RewardSystem : MonoBehaviour
         }
         if (weights == null) return result;
 
+        // Rabbit's Foot: luck raises the odds of Rare and better
+        float luck = ItemEffects.LuckMultiplier();
+        if (luck != 1f)
+        {
+            weights = (float[])weights.Clone();
+            for (int i = 1; i < weights.Length; i++) weights[i] *= luck;
+        }
+
         var candidates = new List<UniqueItemSO>();
         foreach (var item in ItemPool)
-            if (item != null && weights[(int)item.Rarity] > 0f && AnyLivingMemberCanTake(item)) candidates.Add(item);
+            if (item != null && ItemToggles.IsEnabled(item) && weights[(int)item.Rarity] > 0f && AnyLivingMemberCanTake(item)) candidates.Add(item);
 
         while (result.Count < count && candidates.Count > 0)
         {
@@ -156,6 +165,17 @@ public class RewardSystem : MonoBehaviour
     }
 
     public void ApplyReward(RewardData reward, PartyMember target = null)
+    {
+        ApplyOnce(reward, target);
+        // Mimic: a second copy of anything chosen or bought (Phoenix Tear excluded)
+        if (reward.Type != RewardType.Revive && ItemEffects.RollMimic())
+        {
+            Debug.Log($"[Reward] Mimic duplicated {reward.DisplayName}");
+            ApplyOnce(reward, target);
+        }
+    }
+
+    private void ApplyOnce(RewardData reward, PartyMember target)
     {
         switch (reward.Type)
         {

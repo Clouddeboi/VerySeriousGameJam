@@ -64,7 +64,7 @@ public class RoomSystem : MonoBehaviour
     private bool RollsAmbush(RoomDataSO room)
     {
         var floor = RunState.Current.FloorConfig;
-        float chance = floor != null ? floor.AmbushChance : AmbushChance;
+        float chance = (floor != null ? floor.AmbushChance : AmbushChance) * ItemEffects.AmbushChanceMultiplier();
         bool eligible = room.Type == RoomType.Combat || room.Type == RoomType.Elite || room.Type == RoomType.Shop;
         return eligible && chance > 0f && AmbushSource(room) != null && Random.value < chance;
     }
@@ -111,7 +111,7 @@ public class RoomSystem : MonoBehaviour
                 chosenAmbush = AmbushSource(room);
                 Ambush.Open(won =>
                 {
-                    if (won) { PlayMusicFor(room); RunRoom(room, onComplete); }
+                    if (won) { ItemEffects.OnAmbushAvoided(); PlayMusicFor(room); RunRoom(room, onComplete); }
                     else StartAmbush(room, () => { PlayMusicFor(room); RunRoom(room, onComplete); });
                 });
                 if (chosenAmbush.Music != null) AudioManager.Instance.PlayRoomMusic(chosenAmbush.Music);
@@ -134,7 +134,7 @@ public class RoomSystem : MonoBehaviour
     {
         var type = room.Type;
         var inner = onComplete;
-        onComplete = () => { Journal.DiscoverRoom(type); inner?.Invoke(); };
+        onComplete = () => { Journal.DiscoverRoom(type); ItemEffects.OnRoomCompleted(); inner?.Invoke(); };
         {
             if (room.Type == RoomType.Combat || room.Type == RoomType.Elite
                 || room.Type == RoomType.MiniBoss || room.Type == RoomType.Boss)

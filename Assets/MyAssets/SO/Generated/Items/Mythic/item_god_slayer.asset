@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa76617c4bc210e44b685c8b48cc4a3c, type: 3}
+  m_Name: item_god_slayer
+  m_EditorClassIdentifier: Assembly-CSharp::UniqueItemSO
+  ItemName: God Slayer
+  Description: 'A legendary weapon forged for one purpose: to challenge even the
+    mightiest beings in existence.'
+  EffectDescription: Roll the slots twice against bosses, once per battle. Max 1.
+  ConditionText: 
+  Icon: {fileID: -118071268, guid: caf645d01d9588647a79ec746e3b7314, type: 3}
+  Rarity: 4
+  MaxStack: 1
+  Effects:
+  - Type: 71
+    Value: 0
+    Value2: 0
+    Value3: 0
+    Chance: 1
+    Duration: 0
+    Effect: {fileID: 0}
+    Modifier: {fileID: 0}
+    Element: 0
+    EnemyTypeName: 
+  TriggerSFX: {fileID: 0}

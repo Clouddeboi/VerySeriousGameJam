@@ -4,5 +4,5 @@ public enum Rarity
     Rare,
     Epic,
     Legendary,
-    Mythical
+    Mythic
 }

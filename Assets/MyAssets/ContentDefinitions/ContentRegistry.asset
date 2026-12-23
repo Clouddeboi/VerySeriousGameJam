@@ -874,3 +874,444 @@ MonoBehaviour:
   - id: synergy_frozen_slash
     guid: 5bdfb9d80b6f83a4c95749cfaff2786e
     adopted: 0
+  - id: effect_healing_l1
+    guid: cb53e7645f5e2cc489f89fd9bb7c9fba
+    adopted: 0
+  - id: effect_healing_l2
+    guid: 2dbbab7b0da65d542921240ab04bff7b
+    adopted: 0
+  - id: effect_healing_l3
+    guid: f70a1c74f4a93a343b1796c9079a84ef
+    adopted: 0
+  - id: effect_healing_l4
+    guid: 1774e0d6996757a49b1e804504a80ea5
+    adopted: 0
+  - id: effect_healing_l5
+    guid: 68f1a9920dc55f045a1efec6013ab0ee
+    adopted: 0
+  - id: effect_attack_up_l1
+    guid: efe9593893395874eb835194c71163b0
+    adopted: 0
+  - id: effect_attack_up_l2
+    guid: 334f6406cbd5ff841bdc146091f82ea6
+    adopted: 0
+  - id: effect_attack_up_l3
+    guid: 845e264850f7a844a8d4f6e24f2e85a9
+    adopted: 0
+  - id: effect_attack_up_l4
+    guid: 12155878142a5ac41988db1b3226364e
+    adopted: 0
+  - id: effect_attack_up_l5
+    guid: cfe2c2e6070cb554aac65eed7b42daa8
+    adopted: 0
+  - id: effect_defense_up_l1
+    guid: 9af0ca42bfa348642a067b63d8748368
+    adopted: 0
+  - id: effect_defense_up_l2
+    guid: 9629f26fb95c4994e87f9afde9af99e2
+    adopted: 0
+  - id: effect_defense_up_l3
+    guid: 2b34ffdb60007614ba0c88a6e6760ede
+    adopted: 0
+  - id: effect_defense_up_l4
+    guid: 3aa790ce4b30a904388227c3db66dcc7
+    adopted: 0
+  - id: effect_defense_up_l5
+    guid: b8ffd71e0b91d9f42803d8ee7998b852
+    adopted: 0
+  - id: effect_shield_l1
+    guid: a985824130cd54046b6628d8906151ac
+    adopted: 0
+  - id: effect_shield_l2
+    guid: fb47c98432528b149a2fa5b0476586d7
+    adopted: 0
+  - id: effect_shield_l3
+    guid: d37ae7758db37ab408856680359db3f2
+    adopted: 0
+  - id: effect_shield_l4
+    guid: 506414a539159284c9688a8eb8827e58
+    adopted: 0
+  - id: effect_shield_l5
+    guid: 863466e8d534ec04d8043e1e8ce1134f
+    adopted: 0
+  - id: effect_immunity_l1
+    guid: 7ca5550c5b06982489f5570f16be0383
+    adopted: 0
+  - id: effect_immunity_l2
+    guid: 343a2ad22094e394ba06dc27399ed844
+    adopted: 0
+  - id: effect_immunity_l3
+    guid: f18031f6c0ac27f46898e1a10f273d02
+    adopted: 0
+  - id: effect_immunity_l4
+    guid: cf198e65ad0832f49b37f7c32455c06a
+    adopted: 0
+  - id: effect_immunity_l5
+    guid: f6571d8dd366ca14082ee484aef250f8
+    adopted: 0
+  - id: effect_stealth_l1
+    guid: 8dce620cc1618f1479659f4c8f4a34d4
+    adopted: 0
+  - id: effect_stealth_l2
+    guid: e13141b923df4b744b7050e0decc08ca
+    adopted: 0
+  - id: effect_stealth_l3
+    guid: 15121c9dc08fb854888da0f7b30c7bff
+    adopted: 0
+  - id: effect_stealth_l4
+    guid: b3bf4e3b569f2b84ba3f7129e2e27285
+    adopted: 0
+  - id: effect_stealth_l5
+    guid: 4211a636c2568a84a9dabdcda3d450c2
+    adopted: 0
+  - id: effect_lifesteal_l1
+    guid: 82a585953a9824248a4a6b127adc58ab
+    adopted: 0
+  - id: effect_lifesteal_l2
+    guid: d7f447d1522290841b97a707cc292d3a
+    adopted: 0
+  - id: effect_lifesteal_l3
+    guid: 9a6c926bafd632145885054ba27836de
+    adopted: 0
+  - id: effect_lifesteal_l4
+    guid: 6b95a8d04fad22d479b46cb6de1e74b7
+    adopted: 0
+  - id: effect_lifesteal_l5
+    guid: 79a151f8c3313314cb0f900736dfcc49
+    adopted: 0
+  - id: effect_fire_of_the_forge_l1
+    guid: 0afd7dbdb5e691546a1e5a8ae1ab26dc
+    adopted: 0
+  - id: effect_fire_of_the_forge_l2
+    guid: f175828e2a5be094d83dfe9971b0dc6a
+    adopted: 0
+  - id: effect_fire_of_the_forge_l3
+    guid: 63caa92bc1f8661418fdd032315ef6dd
+    adopted: 0
+  - id: effect_fire_of_the_forge_l4
+    guid: cbf9f67a491a1244eb6865136404d3a7
+    adopted: 0
+  - id: effect_fire_of_the_forge_l5
+    guid: ebdb4b9843426dd4183475a1da9e18b1
+    adopted: 0
+  - id: effect_beast_mode_l1
+    guid: 493ff3e5697e84a4d87b77ba13640ce9
+    adopted: 0
+  - id: effect_beast_mode_l2
+    guid: 811d8caaf20e8c74a999a9274e0d4085
+    adopted: 0
+  - id: effect_beast_mode_l3
+    guid: 165ea62552b4c1e46b1212596bc1c3f7
+    adopted: 0
+  - id: effect_beast_mode_l4
+    guid: fa9496e1b542ac4428fd3c1dac5bd978
+    adopted: 0
+  - id: effect_beast_mode_l5
+    guid: eb5ba42769842e84c8dc5a981841dcd0
+    adopted: 0
+  - id: effect_greed_l1
+    guid: d22338854b663fd43b270762d23357c1
+    adopted: 0
+  - id: effect_greed_l2
+    guid: a3d9ca0eb13838646860dee0bea42219
+    adopted: 0
+  - id: effect_greed_l3
+    guid: a0ec74c4d577a404e93143602902e34d
+    adopted: 0
+  - id: effect_greed_l4
+    guid: 462f98e4cdce68749af05fe8be4ba8b5
+    adopted: 0
+  - id: effect_greed_l5
+    guid: 21c2f06cda782cc4bad61250237db3fa
+    adopted: 0
+  - id: effect_soul_stack_l1
+    guid: 90be0b91f36f830429ff901955f361d1
+    adopted: 0
+  - id: effect_soul_stack_l2
+    guid: f0174e27ad8b911459bf5baf7f1d6e3c
+    adopted: 0
+  - id: effect_soul_stack_l3
+    guid: 3d5eb8fcce8d0914d9f3f996cf58b33c
+    adopted: 0
+  - id: effect_soul_stack_l4
+    guid: 6902a691d659cfe479f37ec966b284ce
+    adopted: 0
+  - id: effect_soul_stack_l5
+    guid: 652906d388a0b154e818883d9f5b051c
+    adopted: 0
+  - id: effect_knowledge_l1
+    guid: 0f48716e9b6b5164bbbf7172a81ec0a3
+    adopted: 0
+  - id: effect_knowledge_l2
+    guid: 0073468b47eb89e4897b7751288b5514
+    adopted: 0
+  - id: effect_knowledge_l3
+    guid: b820953c78f9fd64d9ce6c5361e393f9
+    adopted: 0
+  - id: effect_knowledge_l4
+    guid: 1a35c4f9a2d4a4042bb2d95fb64bb710
+    adopted: 0
+  - id: effect_knowledge_l5
+    guid: 83cec337cfd791b4cb42a4194cf7355c
+    adopted: 0
+  - id: effect_burn_l2
+    guid: 55eb072c643039e429b7b3edce8d4211
+    adopted: 0
+  - id: effect_burn_l3
+    guid: 4ef6596e74d1717439f0231f8a146434
+    adopted: 0
+  - id: effect_burn_l4
+    guid: 50a685ce19be67d4c8adff9168e57250
+    adopted: 0
+  - id: effect_burn_l5
+    guid: 8a26dc522ff2e5d4d8deca5e83f0d916
+    adopted: 0
+  - id: effect_inferno_l2
+    guid: 2cf4e53ef963f314baa21f5c9bd4b098
+    adopted: 0
+  - id: effect_inferno_l3
+    guid: 796f9b4537576ce459993a453c11f7ca
+    adopted: 0
+  - id: effect_inferno_l4
+    guid: bba2330f58353964a9d35d80b0bdf40d
+    adopted: 0
+  - id: effect_inferno_l5
+    guid: 87a0c84d3b6983744956e51ab64be1a3
+    adopted: 0
+  - id: effect_freeze_l2
+    guid: 64e2c1132bc5edc41ac10bb5a05b88d9
+    adopted: 0
+  - id: effect_freeze_l3
+    guid: d4c56336ffe6b4543b4ad6653e131754
+    adopted: 0
+  - id: effect_freeze_l4
+    guid: fa4ca42192d3e09408a70c274275f004
+    adopted: 0
+  - id: effect_freeze_l5
+    guid: 8d831b54622dcab40b2f26f453d0721e
+    adopted: 0
+  - id: effect_poison_l2
+    guid: ba797270680e6d74eb3e9110e888e87f
+    adopted: 0
+  - id: effect_poison_l3
+    guid: 943e5706a37ef864ca2fef652fb7426c
+    adopted: 0
+  - id: effect_poison_l4
+    guid: abce71346332b48488d9bf82c2713fcf
+    adopted: 0
+  - id: effect_poison_l5
+    guid: de1aaf79f467aeb40b01a172d80b7d37
+    adopted: 0
+  - id: effect_fear_l2
+    guid: 052569054c27de34d95529651380a0e5
+    adopted: 0
+  - id: effect_fear_l3
+    guid: 5a75e159c814be249b210cb239fd3b8a
+    adopted: 0
+  - id: effect_fear_l4
+    guid: ac76ac5dc49ff8946887e3b47531629c
+    adopted: 0
+  - id: effect_fear_l5
+    guid: fa49623228659ad49940d1a6b894fa49
+    adopted: 0
+  - id: effect_defense_down_l1
+    guid: 86381e8d40c13a14e8e174085ebde81e
+    adopted: 0
+  - id: effect_defense_down_l2
+    guid: bdd00cbea8e2e9e4ea3db40034c8db97
+    adopted: 0
+  - id: effect_defense_down_l3
+    guid: c0be01c493d91ad4ba3474124f2dccf8
+    adopted: 0
+  - id: effect_defense_down_l4
+    guid: feae37108d59aaa419ea90e86297ac5d
+    adopted: 0
+  - id: effect_defense_down_l5
+    guid: 0a125b3977cbaf1428227d34a8420f6e
+    adopted: 0
+  - id: item_blood_contract
+    guid: 04cc56bb5f6d90141939056e884a961d
+    adopted: 0
+  - id: item_broken_crown
+    guid: b680449a76768a14d9e7cd16243c6b5f
+    adopted: 0
+  - id: item_ledger
+    guid: 66d0261dd4363d942928924c3a18e77c
+    adopted: 0
+  - id: item_dragon_scale
+    guid: ca16cfdfd2da1df4eb77ad9222b6fa3a
+    adopted: 0
+  - id: item_crown_of_battle
+    guid: 302648cb6945b4746a9e0566d435cb7b
+    adopted: 0
+  - id: item_thorn_armor
+    guid: 26e5dc7cfa6755d498bcb9fb82c676a9
+    adopted: 0
+  - id: item_goblins_purse
+    guid: f6314b5c8bfcc67459fecd56f40e183f
+    adopted: 0
+  - id: item_bitter_tonic
+    guid: e35f2ddbc761e4049ba8028574653732
+    adopted: 0
+  - id: item_funky_mushrooms
+    guid: 93f0f3b2a834d304e8c6a89ae676b0ef
+    adopted: 0
+  - id: item_rusty_horseshoe
+    guid: bd830a9d6485d6943801335d3ab9bd15
+    adopted: 0
+  - id: item_rusty_nail
+    guid: 9aefe72521033a245880aa41b629f63e
+    adopted: 0
+  - id: item_cracked_skull
+    guid: bb3e18143a3903d4686531200903d936
+    adopted: 0
+  - id: item_broken_shell
+    guid: ff26c8fb306752e4aa3bda33ae9fd757
+    adopted: 0
+  - id: item_titans_gauntlet
+    guid: 8b8f6210943db114d9af5aa4ca298027
+    adopted: 0
+  - id: item_focus_ring
+    guid: 7b895eeb9b63a104b946d2217af50263
+    adopted: 0
+  - id: item_executioners_hood
+    guid: 2f5fb33a977059d4ebfc02a47efdb740
+    adopted: 0
+  - id: item_golden_hourglass
+    guid: 1b2d942fe42776a4cbeb4c4120ce1b9d
+    adopted: 0
+  - id: item_hourglass
+    guid: 2a621e3f4ecda414fb47dde381becaa2
+    adopted: 0
+  - id: item_vampires_fang
+    guid: 62b9fbf3fb17fcf4585fed055d2ec729
+    adopted: 0
+  - id: item_frozen_heart
+    guid: d59d619ae132ceb408499108b4fcd608
+    adopted: 0
+  - id: item_thunder_stone
+    guid: 84856704880473a47b9e57676cbb92d3
+    adopted: 0
+  - id: item_sacred_rosary_beads
+    guid: 18a0d719c3faf464aa2f7ac3e16b3b87
+    adopted: 0
+  - id: item_spider_egg
+    guid: a20cf5c9f8e04a242960c14f3d1aa4c9
+    adopted: 0
+  - id: item_heart_of_the_kraken_borne
+    guid: 0ee1c5b28fe91fb4f93ffd501aded684
+    adopted: 0
+  - id: item_eternal_flame
+    guid: f5fd8c90cdbe5fe40b34285a5512a4c7
+    adopted: 0
+  - id: item_eye_of_the_storm
+    guid: 0380decb7e050954aac3e71c8fe87fd5
+    adopted: 0
+  - id: item_holy_shield
+    guid: acdd73dc4a00af142a4b8ec7f3122b4c
+    adopted: 0
+  - id: item_cracked_mirror
+    guid: 8f97a61259965df4b8ad335d62bf9a9c
+    adopted: 0
+  - id: item_ring_of_reversal
+    guid: 9cc4d9380cb502b40b310c34045b040e
+    adopted: 0
+  - id: item_black_flame
+    guid: 26d84d04a6d196444b4ae41932093b98
+    adopted: 0
+  - id: item_hunters_spear
+    guid: 5f39ccd4b5bd863428b677377c5edfae
+    adopted: 0
+  - id: item_champions_medal
+    guid: 2fa7e7dfaea67ef4a8afd27de4fed7a6
+    adopted: 0
+  - id: item_beggars_bell
+    guid: 2f1131b75257a4d4bb0723efc0dc8099
+    adopted: 0
+  - id: item_grimoire
+    guid: 96b01d548791ac840b08326a4f127c05
+    adopted: 0
+  - id: item_soul_vial
+    guid: 2489b41bff2a67d4994511ab7c31f2c3
+    adopted: 0
+  - id: item_philosophers_stone
+    guid: 9355179057b0ab1439d430733e048d6b
+    adopted: 0
+  - id: item_world_eater
+    guid: 03ecf09f431e4c94b814fa538090eece
+    adopted: 0
+  - id: item_blood_moon
+    guid: f9b00dd5274d06f4b855f1ca3071f7c2
+    adopted: 0
+  - id: item_trumpet
+    guid: 311a822825bebba40b41827d6f433127
+    adopted: 0
+  - id: item_scythe
+    guid: fa3347e20651d2d4babcb9ba76b8793d
+    adopted: 0
+  - id: item_widows_veil
+    guid: 70bd46d982f05244181bbb9e71cbc662
+    adopted: 0
+  - id: item_angels_tear
+    guid: 31490681405f62b4ba549143346ea7e3
+    adopted: 0
+  - id: item_holy_locket
+    guid: 2ccfac82fbc81834193af514be9b78ee
+    adopted: 0
+  - id: item_celestial_compass
+    guid: 709749cb571e27740802ed3eb5f0f39c
+    adopted: 0
+  - id: item_dice_of_madness
+    guid: 6f93f6a59310ecf4d9af8ba288e4b6a7
+    adopted: 0
+  - id: item_gamblers_eye
+    guid: f140ffbfad5fa5e4b89a67b2a5269e9b
+    adopted: 0
+  - id: item_cursed_dice
+    guid: c37161d3024fead46b56c85b041c49e5
+    adopted: 0
+  - id: item_eye_of_fate
+    guid: e867afe58e24de744b442db0e76084c6
+    adopted: 0
+  - id: item_golden_slot
+    guid: a3456e8eb7d3ad143b6d43d34d2e7885
+    adopted: 0
+  - id: item_god_slayer
+    guid: b349095516e51794ba56a35c99ca7f9a
+    adopted: 0
+  - id: item_vengeful_soul
+    guid: bbe220e50c1625745b381d3a0328ec07
+    adopted: 0
+  - id: item_unlucky_charm
+    guid: 43ebb111b8ad32845808e9e3154604b6
+    adopted: 0
+  - id: item_forbidden_apple
+    guid: c301cd28a12e53d40bd9e0ab10cbff47
+    adopted: 0
+  - id: item_rabbits_foot
+    guid: f918192dba26f384b890f69efa2f033a
+    adopted: 0
+  - id: item_gamblers_hand
+    guid: 32488d228ad13b747b1348c6124c4cf5
+    adopted: 0
+  - id: item_golden_pickaxe
+    guid: 1eb68282364c8b44993ef477e412ba73
+    adopted: 0
+  - id: item_golden_goose
+    guid: 8b6321369e3489f45a3db165f80fe6b8
+    adopted: 0
+  - id: item_mimic
+    guid: 048ff1f6cc596794888902e2e49c738b
+    adopted: 0
+  - id: item_golden_seed
+    guid: 1ea88f75bf5ad43409484bc498ec1453
+    adopted: 0
+  - id: item_light_feather
+    guid: 98e8cac61494e704b9f2cec53f104951
+    adopted: 0
+  - id: item_angels_halo
+    guid: 307e7abc5bacb4048b676fe13f5b5dd0
+    adopted: 0
+  - id: item_crown_of_wrath
+    guid: 0ddb3e64620788448814116929edbbef
+    adopted: 0

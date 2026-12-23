@@ -13,19 +13,25 @@ public class BuffDebuffSystem : MonoBehaviour
     public System.Action<Health, ActiveEffect> OnEffectTick;
     public System.Action<Health, string> OnInteraction;
     public System.Action<Health> OnEffectsChanged;
+    // Fires for every buff or debuff that lands on a target (item hooks such as Totem of Greed)
+    public System.Action<Health, EffectDataSO> OnEffectReceived;
+    public System.Func<Health, EffectDataSO, bool> InterceptDebuff;
 
     private void Awake()
     {
         activeEffects.Clear();
     }
 
-    public void ApplyEffect(Health target, EffectDataSO data, int durationOverride = -1)
+    public void ApplyEffect(Health target, EffectDataSO data, int durationOverride = -1, bool ignoreImmunity = false)
     {
         if (target == null || data == null || target.IsDead) return;
 
         PruneDestroyedTargets();
 
-        if (IsApplicationBlocked(target, data)) return;
+        if (IsApplicationBlocked(target, data, ignoreImmunity)) return;
+
+        // Item hook (Cracked Mirror, Ring of Reversal): true means the effect was redirected or replaced
+        if (data.Category == EffectCategory.Debuff && InterceptDebuff != null && InterceptDebuff(target, data)) return;
 
         if (data.CleansesDebuffsOnApply) CleanseDebuffs(target);
 
@@ -75,6 +81,7 @@ public class BuffDebuffSystem : MonoBehaviour
             var effect = new ActiveEffect { Data = data, RemainingTurns = duration, StackCount = 1 };
             MarkDeferred(effect);
             list.Add(effect);
+            ApplyMaxHPBonus(target, effect);
             Debug.Log($"[BuffDebuff] Applied {data.DisplayName} to {target.EntityName} ({duration} turns)");
             OnEffectApplied?.Invoke(target, effect);
         }
@@ -82,6 +89,28 @@ public class BuffDebuffSystem : MonoBehaviour
         AudioManager.Instance?.PlaySFX(data.ApplySFX);
         Journal.DiscoverEffect(data);
         OnEffectsChanged?.Invoke(target);
+        OnEffectReceived?.Invoke(target, data);
+    }
+
+    // Beast Mode style max HP bonus: applied once when the effect lands, reverted whenever it is removed
+    private static void ApplyMaxHPBonus(Health target, ActiveEffect effect)
+    {
+        if (effect.Data.MaxHPBonusPercent <= 0f) return;
+        int before = target.MaxHP;
+        target.ChangeMaxHP(Mathf.RoundToInt(before * (1f + effect.Data.MaxHPBonusPercent)));
+        effect.MaxHPBonusGiven = target.MaxHP - before;
+    }
+
+    private static void RevertMaxHPBonus(Health target, ActiveEffect effect)
+    {
+        if (effect.MaxHPBonusGiven <= 0 || target == null) return;
+        target.ChangeMaxHP(target.MaxHP - effect.MaxHPBonusGiven);
+        effect.MaxHPBonusGiven = 0;
+    }
+
+    private static void RevertMaxHPBonuses(Health target, List<ActiveEffect> removed)
+    {
+        foreach (var e in removed) RevertMaxHPBonus(target, e);
     }
 
     // Set by combat once a party member has acted this round
@@ -94,11 +123,11 @@ public class BuffDebuffSystem : MonoBehaviour
     }
 
     // Debuff immunity and "blocked by" rules (e.g. Wet prevents Burn)
-    private bool IsApplicationBlocked(Health target, EffectDataSO data)
+    private bool IsApplicationBlocked(Health target, EffectDataSO data, bool ignoreImmunity = false)
     {
         if (!activeEffects.TryGetValue(target, out var list)) return false;
 
-        if (data.Category == EffectCategory.Debuff && list.Exists(e => e.Data.BlocksDebuffs))
+        if (!ignoreImmunity && data.Category == EffectCategory.Debuff && list.Exists(e => e.Data.BlocksDebuffs))
         {
             OnInteraction?.Invoke(target, "Immune!");
             return true;
@@ -136,15 +165,34 @@ public class BuffDebuffSystem : MonoBehaviour
     public void RemoveBuffs(Health target)
     {
         if (target == null || !activeEffects.TryGetValue(target, out var list)) return;
-        if (list.RemoveAll(e => e.Data.Category == EffectCategory.Buff) > 0)
-            OnEffectsChanged?.Invoke(target);
+        var removed = list.FindAll(e => e.Data.Category == EffectCategory.Buff);
+        if (removed.Count == 0) return;
+        list.RemoveAll(e => e.Data.Category == EffectCategory.Buff);
+        RevertMaxHPBonuses(target, removed);
+        OnEffectsChanged?.Invoke(target);
+    }
+
+    // Called when a battle ends: drops stack buffs such as Greed and Knowledge
+    public void ClearBattleEffects()
+    {
+        PruneDestroyedTargets();
+        foreach (var pair in activeEffects)
+        {
+            var removed = pair.Value.FindAll(e => e.Data.ExpiresAfterBattle);
+            if (removed.Count == 0) continue;
+            pair.Value.RemoveAll(e => e.Data.ExpiresAfterBattle);
+            OnEffectsChanged?.Invoke(pair.Key);
+        }
     }
 
     public void RemoveEffect(Health target, EffectDataSO data)
     {
         if (data == null || !activeEffects.ContainsKey(target)) return;
-        int removed = activeEffects[target].RemoveAll(e => e.Data.EffectId == data.EffectId);
-        if (removed > 0)
+        var list = activeEffects[target];
+        var removed = list.FindAll(e => e.Data.EffectId == data.EffectId);
+        list.RemoveAll(e => e.Data.EffectId == data.EffectId);
+        RevertMaxHPBonuses(target, removed);
+        if (removed.Count > 0)
         {
             Debug.Log($"[BuffDebuff] Removed {data.DisplayName} from {target.EntityName}");
             OnEffectsChanged?.Invoke(target);
@@ -174,6 +222,7 @@ public class BuffDebuffSystem : MonoBehaviour
                     damage = Mathf.RoundToInt(damage *
                         Mathf.Pow(effect.Data.TickEscalationFactor, effect.TurnsActive));
                 damage *= effect.StackCount;
+                damage = Mathf.RoundToInt(damage * ItemEffects.TickDamageMultiplier(target, effect.Data));
                 if (damage > 0)
                 {
                     target.ApplyDamage(damage);
@@ -194,6 +243,7 @@ public class BuffDebuffSystem : MonoBehaviour
             if (effect.RemainingTurns <= 0)
             {
                 Debug.Log($"[BuffDebuff] {effect.Data.DisplayName} expired on {target.EntityName}");
+                RevertMaxHPBonus(target, effect);
                 list.RemoveAt(i);
             }
         }
@@ -262,13 +312,44 @@ public class BuffDebuffSystem : MonoBehaviour
         // Attack buffs never multiply each other: only the strongest applies. Debuffs (<1) still multiply.
         float mult = 1f;
         float bestBuff = 1f;
+        float attackBonus = 0f;
         foreach (var e in activeEffects[source])
         {
             float m = e.Data.OutgoingDamageMultiplier;
             if (m > 1f) bestBuff = Mathf.Max(bestBuff, m);
             else mult *= m;
+            attackBonus += e.Data.AttackPercentPerStack * e.StackCount;
         }
-        return mult * bestBuff;
+        return mult * bestBuff * Mathf.Max(0f, 1f + attackBonus);
+    }
+
+    // Knowledge / Greed style Defense stat changes (0.05 = +5% Defense)
+    public float GetDefenseBonus(Health target)
+    {
+        if (target == null || !activeEffects.TryGetValue(target, out var list)) return 0f;
+        float bonus = 0f;
+        foreach (var e in list) bonus += e.Data.DefensePercentPerStack * e.StackCount;
+        return bonus;
+    }
+
+    // Defense Down: strongest reduction wins
+    public float GetDefenseReduction(Health target)
+    {
+        if (target == null || !activeEffects.TryGetValue(target, out var list)) return 0f;
+        float best = 0f;
+        foreach (var e in list) best = Mathf.Max(best, e.Data.DefenseReductionPercent);
+        return best;
+    }
+
+    public bool IsUntargetable(Health target)
+        => target != null && activeEffects.TryGetValue(target, out var list) && list.Exists(e => e.Data.Untargetable);
+
+    public float GetLifestealPercent(Health source)
+    {
+        if (source == null || !activeEffects.TryGetValue(source, out var list)) return 0f;
+        float total = 0f;
+        foreach (var e in list) total += e.Data.LifestealPercent;
+        return total;
     }
 
     public float GetIncomingDamageMultiplier(Health target)
@@ -344,6 +425,7 @@ public class BuffDebuffSystem : MonoBehaviour
         if (stolen.Count == 0) return 0;
 
         list.RemoveAll(e => e.Data.Category == EffectCategory.Buff);
+        RevertMaxHPBonuses(from, stolen);
         OnEffectsChanged?.Invoke(from);
         foreach (var e in stolen)
             ApplyEffect(to, e.Data, Mathf.Max(1, e.RemainingTurns));
@@ -363,5 +445,12 @@ public class BuffDebuffSystem : MonoBehaviour
     {
         if (!activeEffects.ContainsKey(target)) return false;
         return activeEffects[target].Exists(e => e.Data.EffectId == data.EffectId);
+    }
+
+    // Matches the base id or any of its levels, e.g. "effect_freeze" also finds "effect_freeze_l3"
+    public bool HasEffectId(Health target, string baseId)
+    {
+        if (target == null || !activeEffects.TryGetValue(target, out var list)) return false;
+        return list.Exists(e => e.Data.EffectId == baseId || e.Data.EffectId.StartsWith(baseId + "_l"));
     }
 }

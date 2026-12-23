@@ -45,7 +45,8 @@ public class UITheme : ScriptableObject
     public Color RareColor = new Color(0.25f, 0.5f, 0.95f, 1f);
     public Color EpicColor = new Color(0.65f, 0.3f, 0.85f, 1f);
     public Color LegendaryColor = new Color(1f, 0.8f, 0.15f, 1f);
-    public Color MythicalColor = new Color(0.9f, 0.2f, 0.2f, 1f);
+    [UnityEngine.Serialization.FormerlySerializedAs("MythicalColor")]
+    public Color MythicColor = new Color(0.9f, 0.2f, 0.2f, 1f);
 
     [Tooltip("Frame sprite with a transparent centre, tinted by rarity. Empty = a plain coloured outline.")]
     public Sprite ItemBorderSprite;
@@ -59,7 +60,7 @@ public class UITheme : ScriptableObject
             case Rarity.Rare: return RareColor;
             case Rarity.Epic: return EpicColor;
             case Rarity.Legendary: return LegendaryColor;
-            case Rarity.Mythical: return MythicalColor;
+            case Rarity.Mythic: return MythicColor;
             default: return CommonColor;
         }
     }

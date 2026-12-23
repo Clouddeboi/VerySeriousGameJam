@@ -6,6 +6,8 @@ public class CurrencySystem : MonoBehaviour
     public int Gold { get; private set; }
     public event Action<int> OnGoldChanged;
 
+    private void Awake() => ItemEffects.Currency = this;
+
     // Returns the gold actually added after item bonuses (Lucky Coin, Relic of Gousmont)
     public int AddGold(int amount)
     {

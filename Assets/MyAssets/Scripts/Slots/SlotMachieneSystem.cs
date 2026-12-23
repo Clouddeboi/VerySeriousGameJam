@@ -108,6 +108,61 @@ public class SlotMachineSystem : MonoBehaviour
         return result;
     }
 
+    // Item rules that change a rolled result before it is shown: Cursed Dice, Unlucky Charm,
+    // Eye of Fate and Golden Slot. Extra symbols ignore locks, like Orb and Dice.
+    public void ApplyItemRules(ref SlotResult r, EnemyData target, bool jackpot)
+    {
+        var c = currentCharacter;
+        if (c == null) return;
+
+        bool bad = r.Modifier != null && (r.Modifier.Misses || r.Modifier.IsConfusion);
+        if (bad && modifierReel != null && !ModifierLocked && ItemEffects.Sum(c, ItemEffectType.RerollOnBadModifier) > 0f)
+            r.Modifier = modifierReel.Spin();
+
+        if (r.Modifier != null && r.Modifier.Misses && ItemEffects.Sum(c, ItemEffectType.MissBecomesConfusion) > 0f)
+        {
+            for (int i = 0; modifierReel != null && i < modifierReel.Count; i++)
+                if (modifierReel.SymbolAt(i) != null && modifierReel.SymbolAt(i).IsConfusion)
+                {
+                    r.Modifier = modifierReel.SymbolAt(i);
+                    break;
+                }
+        }
+
+        if (target != null && r.Element != null && elementReel != null && !ElementLocked
+            && ItemEffects.Sum(c, ItemEffectType.RerollOnImmune) > 0f
+            && target.GetElementalResponse(r.Element.Type) == ElementalResponse.Immune)
+        {
+            var weak = new System.Collections.Generic.List<ElementSymbol>();
+            for (int i = 0; i < elementReel.Count; i++)
+            {
+                var s = elementReel.SymbolAt(i);
+                if (s != null && target.GetElementalResponse(s.Type) == ElementalResponse.Weak) weak.Add(s);
+            }
+            if (weak.Count > 0)
+            {
+                r.Element = weak[Random.Range(0, weak.Count)];
+                if (modifierReel != null) r.ExtraModifiers = Append(r.ExtraModifiers, modifierReel.Spin());
+            }
+        }
+
+        int slots = jackpot ? Mathf.RoundToInt(ItemEffects.Sum(c, ItemEffectType.ExtraReelsOnJackpot)) : 0;
+        for (int i = 0; i < slots; i++)
+        {
+            if (elementReel != null) r.ExtraElements = Append(r.ExtraElements, elementReel.Spin());
+            if (modifierReel != null) r.ExtraModifiers = Append(r.ExtraModifiers, modifierReel.Spin());
+        }
+    }
+
+    private static T[] Append<T>(T[] source, T value)
+    {
+        int n = source != null ? source.Length : 0;
+        var result = new T[n + 1];
+        for (int i = 0; i < n; i++) result[i] = source[i];
+        result[n] = value;
+        return result;
+    }
+
     public int ExtraElementCount => currentCharacter == null ? 0 : Mathf.RoundToInt(ItemEffects.Sum(currentCharacter, ItemEffectType.ExtraElementReel));
     public int ExtraModifierCount => currentCharacter == null ? 0 : Mathf.RoundToInt(ItemEffects.Sum(currentCharacter, ItemEffectType.ExtraModifierReel));
 

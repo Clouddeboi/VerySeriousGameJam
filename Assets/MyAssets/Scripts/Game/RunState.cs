@@ -19,6 +19,7 @@ public class RunState
     public static int RecruitPrice(Character c) =>
         Mathf.Max(0, Mathf.RoundToInt(c.RecruitCost * Current.DifficultyMultiplier));
     public int RoomsCleared;
+    public int ShopGoldSpent;   // gold spent in shops this run (Philosopher's Stone)
 
     private readonly Dictionary<Character, CharacterRunState> characters =
         new Dictionary<Character, CharacterRunState>();
@@ -76,7 +77,16 @@ public class CharacterRunState
     public float LeechHPFraction;     // permanent max HP gained from kills (Jar of Leeches)
     public float RelicGoldBonus;      // gold bonus earned from kills (Relic of Gousmont)
     public float RoomHPFraction;      // permanent max HP gained from rooms entered (Atlas)
+    public int BigKills;              // Elite/MiniBoss/Boss kills (Hunter's Spear, Beggar's Bell)
+    public int EliteKills;            // Elite kills (Champions Medal)
+    public readonly HashSet<string> KilledEnemyTypes = new HashSet<string>(); // Grimoire
 
+    // Per-battle item state, reset when combat starts
+    public int SoulStacks;
+    public bool LocketUsed;
+    public bool GodSlayerUsed;
+    public int AppleStacks;
+    public int GamblerStacks;         // spins since the holder's last jackpot (Gambler's Eye)
     // Per-battle item state, reset when combat starts
     public int DaggerStreak;
     public int PendingOHKO;

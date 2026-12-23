@@ -27,7 +27,7 @@ MonoBehaviour:
     Value3: 0
     Chance: 1
     Duration: 1
-    Effect: {fileID: 11400000, guid: 69af7c0fd58de8448a059f593e093b4e, type: 2}
+    Effect: {fileID: 11400000, guid: 334f6406cbd5ff841bdc146091f82ea6, type: 2}
     Modifier: {fileID: 0}
     Element: 0
     EnemyTypeName: 

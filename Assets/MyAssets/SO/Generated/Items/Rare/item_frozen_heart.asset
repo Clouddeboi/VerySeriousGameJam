@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa76617c4bc210e44b685c8b48cc4a3c, type: 3}
+  m_Name: item_frozen_heart
+  m_EditorClassIdentifier: Assembly-CSharp::UniqueItemSO
+  ItemName: Frozen Heart
+  Description: A small, icy heart that remains frozen no matter how long it is held.
+  EffectDescription: On hit, apply an additional turn of Freeze to enemies that are
+    already frozen.
+  ConditionText: 
+  Icon: {fileID: -1126485425, guid: cde19f8eb1ebaa144bd043ebe5fd84fc, type: 3}
+  Rarity: 1
+  MaxStack: 0
+  Effects:
+  - Type: 46
+    Value: 0
+    Value2: 0
+    Value3: 0
+    Chance: 1
+    Duration: 1
+    Effect: {fileID: 11400000, guid: bb8d4705cd52d8149a8e1b2d6c18f7fa, type: 2}
+    Modifier: {fileID: 0}
+    Element: 0
+    EnemyTypeName: 
+  TriggerSFX: {fileID: 0}

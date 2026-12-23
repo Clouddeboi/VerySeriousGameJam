@@ -65,6 +65,13 @@ public class EnemyAIExecutor : MonoBehaviour
             }
         }
 
+        if (!immune && ItemEffects.RollDodge(partyTarget.Data, actor))
+        {
+            TextSpawner?.SpawnEffectAppliedText("Dodged!", true,
+                partyTarget.transform.position + Vector3.up * 1.5f);
+            return;
+        }
+
         if (!immune)
         {
             DamageSystem.ResolveDamage(actor.Health, partyTarget.Health,
@@ -101,6 +108,10 @@ public class EnemyAIExecutor : MonoBehaviour
     {
         var living = GetLivingPartyMembers();
         if (living.Count == 0) return null;
+
+        // Stealth: hidden members can't be targeted unless everyone is hidden
+        var visible = living.FindAll(m => !BuffDebuff.IsUntargetable(m.Health));
+        if (visible.Count > 0) living = visible;
 
         var taunters = living.FindAll(m => BuffDebuff.IsTaunting(m.Health));
         if (taunters.Count > 0) living = taunters;

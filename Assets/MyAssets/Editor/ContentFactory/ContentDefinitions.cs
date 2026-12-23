@@ -88,6 +88,13 @@ namespace CasinoDungeon.ContentFactory
         public string chanceBoostElement;
         public float chanceBoostAmount;
         public bool spreadsBonusDamageToSameEffect;
+        public float attackPercentPerStack;
+        public float defensePercentPerStack;
+        public float defenseReductionPercent;
+        public bool untargetable;
+        public float lifestealPercent;
+        public float maxHPBonusPercent;
+        public bool expiresAfterBattle;
         public EffectInteractionDef[] interactions;
     }
 
@@ -220,6 +227,7 @@ namespace CasinoDungeon.ContentFactory
         public string conditionText;          // activation requirement, shown as its own tooltip section
         public string rarity;                 // Rarity enum name
         public int maxStack;                  // 0 = unlimited
+        public bool togglable = true;         // false = always in the pool, can't be turned off in the Items menu
         public ItemEffectDef[] effects;
     }
 

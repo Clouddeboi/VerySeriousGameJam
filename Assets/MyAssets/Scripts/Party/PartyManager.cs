@@ -217,6 +217,8 @@ public class PartyManager : MonoBehaviour
     private void HandleMemberDeath(PartyMember member)
     {
         Debug.Log($"[Party] {member.Data.CharacterName} died.");
+        ItemEffects.OnMemberDied(member, BuffDebuff);
+        if (!member.Health.IsDead) return;
         RunState.Current.Retired.Add(member.Data);
     }
 

@@ -46,6 +46,7 @@ public class CombatStateMachine : MonoBehaviour
     public void StartCombat(List<EnemyAI> enemies)
     {
         Enemies = enemies;
+        ItemEffects.Enemies = enemies;
         currentPartyTurnIndex = 0;
         SkipDeadPartyMembers();
 
@@ -105,14 +106,17 @@ public class CombatStateMachine : MonoBehaviour
 
         cricketUsed = false;
         ouroborosUsed = false;
+        inBonusSpin = false;
         SpinNow();
     }
 
     // Cricket and Ouroboros each grant at most one extra spin per turn
     private bool cricketUsed;
     private bool ouroborosUsed;
+    // Extra spins from items can't trigger further item spins (Cricket and Ouroboros excepted)
+    private bool inBonusSpin;
 
-    private bool TryBonusSpin(PartyMember attacker, bool wasMiss, bool wasKill)
+    private bool TryBonusSpin(PartyMember attacker, bool wasMiss, bool wasKill, ElementType element)
     {
         if (attacker == null || attacker.Health.IsDead) return false;
 
@@ -127,8 +131,12 @@ public class CombatStateMachine : MonoBehaviour
             ouroborosUsed = true;
             CurrentTarget = living[Random.Range(0, living.Count)];
         }
+        else if (!inBonusSpin && ItemEffects.TryExtraSpin(attacker, element, CurrentTarget))
+        {
+        }
         else return false;
 
+        inBonusSpin = true;
         SlotUI.ResetReelsToIdle();
         SpinNow();
         return true;
@@ -137,7 +145,18 @@ public class CombatStateMachine : MonoBehaviour
     private void SpinNow()
     {
         CurrentState = CombatState.ResolvingPlayerAttack;
+        SpinFor(CurrentPartyMember, CurrentTarget, false, OnPlayerAttackResolved);
+    }
+
+    // One full spin and attack for attacker at target. Reactions (outside the player's turn) skip the turn bookkeeping.
+    private void SpinFor(PartyMember attacker, EnemyAI target, bool reaction,
+        System.Action<bool, bool, ElementType> onResolved)
+    {
+        if (reaction) SlotMachine.LoadCharacter(attacker.Data);
         SlotResult result = SlotMachine.Spin();
+        bool preJackpot = JackpotSystem.Detect(result) != JackpotType.None
+            || SynergyResolver.Resolve(result).MatchedSynergies.Count > 0;
+        SlotMachine.ApplyItemRules(ref result, target.Data, preJackpot);
 
         SlotUI.PlaySpinAnimation(result, SlotMachine.IsWeaponLocked, () =>
         {
@@ -147,20 +166,21 @@ public class CombatStateMachine : MonoBehaviour
             ElementType element = result.Element?.Type ?? ElementType.None;
 
             var passiveBonuses = PassiveHandler.EvaluateOffensivePassives(
-                CurrentPartyMember, CurrentTarget, element, isCrit);
+                attacker, target, element, isCrit);
 
             Attack attack = AttackBuilder.Build(result, synergies,
-                passiveBonuses, CurrentPartyMember?.Data);
-            attack.Source = CurrentPartyMember?.Health;
-            attack.Owner = CurrentPartyMember?.Data;
-            ItemEffects.ModifyAttack(ref attack, CurrentTarget);
+                passiveBonuses, attacker.Data);
+            attack.Source = attacker.Health;
+            attack.Owner = attacker.Data;
+            ItemEffects.ModifyAttack(ref attack, target);
             if (result.Element != null) Journal.DiscoverElement(result.Element.Type);
             Journal.DiscoverModifier(result.Modifier);
 
             JackpotType jackpot = JackpotSystem.Detect(result);
             JackpotSystem.TriggerVisuals(jackpot);
-            if (jackpot != JackpotType.None || synergies.MatchedSynergies.Count > 0)
-                SlotUI.ShowJackpotText();
+            bool isJackpot = jackpot != JackpotType.None || synergies.MatchedSynergies.Count > 0;
+            if (isJackpot) SlotUI.ShowJackpotText();
+            ItemEffects.OnSpinResolved(attacker, isJackpot);
 
             if (synergies.MatchedSynergies.Count > 0)
             {
@@ -173,20 +193,54 @@ public class CombatStateMachine : MonoBehaviour
 
             if (!attack.Misses)
                 foreach (var debuff in passiveBonuses.DebuffsToApplyToTarget)
-                    BuffDebuff.ApplyEffect(CurrentTarget.Health, debuff);
+                    BuffDebuff.ApplyEffect(target.Health, debuff);
 
             foreach (var buff in passiveBonuses.BuffsToApplyToSelf)
-                BuffDebuff.ApplyEffect(CurrentPartyMember.Health, buff);
+                BuffDebuff.ApplyEffect(attacker.Health, buff);
 
-            CurrentPartyMember?.PlayAttackAnimation();
-            AudioManager.Instance.PlayPlayerAttack(CurrentPartyMember?.Data?.AttackSFX);
-            BuffDebuff.DeferNewBuffTicks = true;
-            AttackExecution.Execute(attack, CurrentTarget.Health,
-                synergies, Enemies, CurrentTarget.Data,
-                () => OnPlayerAttackResolved(attack.Misses,
+            attacker.PlayAttackAnimation();
+            AudioManager.Instance.PlayPlayerAttack(attacker.Data?.AttackSFX);
+            if (!reaction) BuffDebuff.DeferNewBuffTicks = true;
+            AttackExecution.Execute(attack, target.Health,
+                synergies, Enemies, target.Data,
+                () => onResolved(attack.Misses,
                     result.Modifier != null && result.Modifier.IsConfusion,
                     result.Element != null ? result.Element.Type : ElementType.None));
         });
+    }
+
+    // Vengeful Soul and Angel's Tear: each queued member spins once at its target
+    private IEnumerator RunReactions()
+    {
+        var queue = ItemEffects.Reactions;
+        while (queue.Count > 0)
+        {
+            var reaction = queue[0];
+            queue.RemoveAt(0);
+            if (reaction.Who == null || reaction.Who.Health.IsDead) continue;
+
+            var target = reaction.Target;
+            if (target == null || target.Health.IsDead)
+            {
+                var living = Enemies.FindAll(e => e != null && !e.Health.IsDead);
+                if (living.Count == 0) yield break;
+                target = living[Random.Range(0, living.Count)];
+            }
+
+            SlotUI.ResetReelsToIdle();
+            bool done = false;
+            var who = reaction.Who;
+            SpinFor(who, target, true, (miss, confusion, element) =>
+            {
+                bool killed = target.Health.IsDead;
+                ItemEffects.OnAttackResolved(who, miss, killed ? target : null);
+                if (killed) HandleEnemyDeath(target);
+                done = true;
+            });
+            yield return new WaitUntil(() => done);
+            yield return new WaitForSeconds(DelayBetweenEnemyAttacks);
+            if (TryFinishWithVictory()) yield break;
+        }
     }
 
     private void OnPlayerAttackResolved(bool wasMiss, bool wasConfusion, ElementType element)
@@ -209,7 +263,7 @@ public class CombatStateMachine : MonoBehaviour
 
         if (TryFinishWithVictory()) return;
 
-        if (TryBonusSpin(attacker, wasMiss, killed != null)) return;
+        if (TryBonusSpin(attacker, wasMiss, killed != null, element)) return;
 
         AdvancePartyTurn();
     }
@@ -280,6 +334,9 @@ public class CombatStateMachine : MonoBehaviour
 
             yield return new WaitForSeconds(DelayBetweenEnemyAttacks);
 
+            yield return RunReactions();
+            if (TryFinishWithVictory()) yield break;
+
             if (!PartyManager.Instance.IsPartyAlive())
             {
                 CurrentState = CombatState.Defeat;
@@ -298,6 +355,7 @@ public class CombatStateMachine : MonoBehaviour
                 && !BuffDebuff.IsActionPrevented(member.Health))
                 BuffDebuff.TickEffects(member.Health);
             PassiveHandler.Fire(PassiveTriggerType.OnTurnEnd, member);
+            ItemEffects.OnRoundEnd(member);
         }
         foreach (var member in PartyManager.Instance.ActiveMembers)
             if (member != null) member.TickBonePile();
@@ -383,6 +441,7 @@ public class CombatStateMachine : MonoBehaviour
         foreach (var m in PartyManager.Instance.ActiveMembers)
             if (m != null) { m.ReviveFromBonePile(true); m.EndBeastForm(null); }
         Debug.Log("[Combat] Victory!");
+        BuffDebuff.ClearBattleEffects();
         RoomSystem.OnCombatVictory();
         return true;
     }

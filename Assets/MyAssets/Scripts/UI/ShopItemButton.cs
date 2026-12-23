@@ -18,11 +18,12 @@ public class ShopItemButton : MonoBehaviour
         CurrentItem = item;
         onClick = callback;
         NameText.text = item.Reward.DisplayName;
-        PriceText.text = $"{item.Price}g";
+        int price = ItemEffects.ShopPrice(item.Price);
+        PriceText.text = $"{price}g";
         TooltipTarget.Attach(gameObject, () =>
         {
             var tip = RewardChoiceButton.RewardTip(item.Reward);
-            tip.Values = string.IsNullOrEmpty(tip.Values) ? $"Price: {item.Price}g" : $"{tip.Values}\nPrice: {item.Price}g";
+            tip.Values = string.IsNullOrEmpty(tip.Values) ? $"Price: {price}g" : $"{tip.Values}\nPrice: {price}g";
             return tip;
         });
 
