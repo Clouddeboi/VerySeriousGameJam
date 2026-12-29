@@ -1,6 +1,21 @@
 using TMPro;
 using UnityEngine;
 
+// Look of one code-built menu button. Empty sprite/font fall back to the theme's ButtonSprite / Font.
+[System.Serializable]
+public class MenuButtonStyle
+{
+    public string Label;
+    public Vector2 Size = new Vector2(500f, 110f);
+    public Color Color = Color.white;
+    [Tooltip("Empty = the theme's ButtonSprite")]
+    public Sprite Sprite;
+    [Tooltip("Empty = the global Font")]
+    public TMP_FontAsset Font;
+    public float FontSize = 48f;
+    public Color TextColor = Color.white;
+}
+
 // One place to skin everything that is built in code (character select, recruitment, HP text,
 // target border, turn flash). Edit Assets/MyAssets/Resources/UITheme.asset in the Inspector.
 // Leave any sprite empty to fall back to a flat colour.
@@ -163,6 +178,29 @@ public class UITheme : ScriptableObject
     public Vector2 JournalCardSize = new Vector2(320f, 270f);
     public Vector2 JournalCharacterCardSize = new Vector2(210f, 330f);
     public string JournalUnknownText = "???";
+
+    [Header("Main menu title (built in code)")]
+    public string MainMenuTitle = "DUNJO";
+    [Tooltip("Empty = the global Font")]
+    public TMP_FontAsset MainMenuTitleFont;
+    public float MainMenuTitleSize = 200f;
+    public Color MainMenuTitleColor = Color.white;
+    public float MainMenuTitleTopOffset = 60f;
+
+    [Header("Main menu buttons (top to bottom)")]
+    public MenuButtonStyle StartButton = new MenuButtonStyle { Label = "Start Adventure", Color = new Color(0.2f, 0.6f, 0.3f, 1f) };
+    public MenuButtonStyle ItemsButton = new MenuButtonStyle { Label = "Items", Color = new Color(0.2f, 0.3f, 0.45f, 1f) };
+    public MenuButtonStyle QuitButton = new MenuButtonStyle { Label = "Close Game", Color = new Color(0.5f, 0.25f, 0.25f, 1f) };
+    public float MainMenuButtonSpacing = 25f;
+    [Tooltip("Distance of the button column's top from the screen centre (negative = below)")]
+    public float MainMenuButtonsTopOffset = 0f;
+
+    [Header("Items menu (main menu, toggles which items can appear in a run)")]    public Vector2 ItemsCellSize = new Vector2(110f, 110f);
+    public float ItemsBorderThickness = 6f;
+    public float ItemsCheckboxSize = 30f;
+    public Color ItemsCellBackground = new Color(0.1f, 0.1f, 0.12f, 1f);
+    public Color ItemsOffTint = new Color(0.3f, 0.3f, 0.3f, 1f);
+    public Color ItemsCheckboxColor = Color.white;
 
     [Header("Party panel (top-left button and character cards)")]
     public KeyCode PartyPanelKey = KeyCode.Tab;

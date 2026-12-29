@@ -17,7 +17,7 @@ MonoBehaviour:
     has ventured into the dungeon to prove that he's the greatest caveman of all
     time.
   Portrait: {fileID: 6200211510334129478, guid: f8adecbb5db6d2d41aa713e042d49a44, type: 3}
-  RewardCardPortrait: {fileID: 0}
+  RewardCardPortrait: {fileID: -249129179, guid: 2a4794a000ca95c4ba8bee54a77af4ff, type: 3}
   Role: {fileID: 11400000, guid: b2f25813df80f4c49b122738e68996e7, type: 2}
   RecruitCost: 75
   MaxHP: 150
@@ -38,6 +38,8 @@ MonoBehaviour:
   ModifierReelConfig: {fileID: 11400000, guid: 10a5d5d19ef2f384c9a7122fa7ae8ee0, type: 2}
   Passives:
   - {fileID: 11400000, guid: 66bbc2e320c74514cb40e51cd6a130a4, type: 2}
+  BonePileSprite: {fileID: 0}
+  BeastFormSprite: {fileID: 0}
   Animations:
     Idle: {fileID: 0}
     Attack: {fileID: 0}

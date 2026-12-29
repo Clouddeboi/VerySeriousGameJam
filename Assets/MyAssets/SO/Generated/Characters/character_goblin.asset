@@ -17,7 +17,7 @@ MonoBehaviour:
     with the corruption and political nonsense, he's taken matters into his own hands
     and embarked on a rather violent expedition.
   Portrait: {fileID: 5310918253584652900, guid: f8adecbb5db6d2d41aa713e042d49a44, type: 3}
-  RewardCardPortrait: {fileID: 0}
+  RewardCardPortrait: {fileID: 771809619, guid: 2a4794a000ca95c4ba8bee54a77af4ff, type: 3}
   Role: {fileID: 11400000, guid: 01279030102757f42a236dc5ca26dfab, type: 2}
   RecruitCost: 75
   MaxHP: 105
@@ -36,6 +36,8 @@ MonoBehaviour:
   ModifierReelConfig: {fileID: 11400000, guid: 70717977cf0416046a24e427b2797c4f, type: 2}
   Passives:
   - {fileID: 11400000, guid: 68719351ee7b89f4081b86618b4078af, type: 2}
+  BonePileSprite: {fileID: 0}
+  BeastFormSprite: {fileID: 0}
   Animations:
     Idle: {fileID: 0}
     Attack: {fileID: 0}

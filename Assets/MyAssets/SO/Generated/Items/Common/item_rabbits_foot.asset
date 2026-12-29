@@ -21,6 +21,7 @@ MonoBehaviour:
   Icon: {fileID: -1142218920, guid: 1b182e2603a5d1e4bb2c5b3eabeff094, type: 3}
   Rarity: 0
   MaxStack: 0
+  Togglable: 0
   Effects:
   - Type: 80
     Value: 10

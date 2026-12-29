@@ -17,7 +17,7 @@ MonoBehaviour:
     into the depths of the dungeon on a mission to rescue the maiden that came to
     him in a dream.
   Portrait: {fileID: -833229576521281786, guid: f8adecbb5db6d2d41aa713e042d49a44, type: 3}
-  RewardCardPortrait: {fileID: 0}
+  RewardCardPortrait: {fileID: -289894152, guid: 2a4794a000ca95c4ba8bee54a77af4ff, type: 3}
   Role: {fileID: 11400000, guid: b2f25813df80f4c49b122738e68996e7, type: 2}
   RecruitCost: 150
   MaxHP: 125
@@ -40,6 +40,8 @@ MonoBehaviour:
   ModifierReelConfig: {fileID: 11400000, guid: f8e902c831c5fa34ea886d21ee0ef608, type: 2}
   Passives:
   - {fileID: 11400000, guid: a0723a070c31e3248865f0fa32799d72, type: 2}
+  BonePileSprite: {fileID: 0}
+  BeastFormSprite: {fileID: 0}
   Animations:
     Idle: {fileID: 0}
     Attack: {fileID: 0}
@@ -47,3 +49,4 @@ MonoBehaviour:
     Support: {fileID: 0}
     TakeDamage: {fileID: 0}
     Death: {fileID: 0}
+  AttackSFX: []

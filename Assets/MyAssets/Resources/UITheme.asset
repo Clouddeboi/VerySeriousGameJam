@@ -35,7 +35,7 @@ MonoBehaviour:
   RareColor: {r: 0.25, g: 0.5, b: 0.95, a: 1}
   EpicColor: {r: 0.65, g: 0.3, b: 0.85, a: 1}
   LegendaryColor: {r: 1, g: 0.8, b: 0.15, a: 1}
-  MythicalColor: {r: 0.9, g: 0.2, b: 0.2, a: 1}
+  MythicColor: {r: 0.9, g: 0.2, b: 0.2, a: 1}
   ItemBorderSprite: {fileID: 0}
   ItemBorderThickness: 1
   ItemEffectTextPercent: 55
@@ -86,7 +86,21 @@ MonoBehaviour:
   AmbushButtonFontSize: 40
   AmbushButtonColor: {r: 0.2, g: 0.6, b: 0.3, a: 1}
   CoinOffset: {x: 0, y: 0}
-  ExtraReelSpacing: 10
+  AttackIconSize: {x: 64, y: 64}
+  AttackIconSpacing: 8
+  AttackPlusFontSize: 48
+  AttackPlusColor: {r: 1, g: 1, b: 1, a: 1}
+  AttackPlusText: +
+  AttackIconFlyTime: 0.35
+  AttackIconStagger: 0.15
+  JackpotText: Jackpot!
+  JackpotColor: {r: 1, g: 0.84, b: 0, a: 1}
+  JackpotFontSize: 56
+  JackpotOffset: 30
+  JackpotPopTime: 0.3
+  JackpotPopScale: 1.6
+  JackpotShakeTime: 0.4
+  JackpotShakeMagnitude: 8
   PickerBackgroundSprite: {fileID: 0}
   PickerBackgroundColor: {r: 0, g: 0, b: 0, a: 0.8}
   PickerTitleSize: 50
@@ -100,6 +114,51 @@ MonoBehaviour:
   PickerLabelStripHeight: 100
   PickerNameSize: 34
   PickerNameColor: {r: 1, g: 1, b: 1, a: 1}
+  JournalKey: 106
+  JournalPanelSize: {x: 1600, y: 900}
+  JournalTabHeight: 70
+  JournalTabColor: {r: 0.2, g: 0.3, b: 0.45, a: 1}
+  JournalTabActiveColor: {r: 0.85, g: 0.65, b: 0.15, a: 1}
+  JournalCardSize: {x: 320, y: 270}
+  JournalCharacterCardSize: {x: 210, y: 330}
+  JournalUnknownText: ???
+  MainMenuTitle: DUNJO
+  MainMenuTitleFont: {fileID: 0}
+  MainMenuTitleSize: 200
+  MainMenuTitleColor: {r: 1, g: 1, b: 1, a: 1}
+  MainMenuTitleTopOffset: 80
+  StartButton:
+    Label: Start Adventure
+    Size: {x: 500, y: 500}
+    Color: {r: 0, g: 0, b: 0, a: 1}
+    Sprite: {fileID: 0}
+    Font: {fileID: 0}
+    FontSize: 48
+    TextColor: {r: 1, g: 1, b: 1, a: 1}
+  ItemsButton:
+    Label: Items
+    Size: {x: 500, y: 500}
+    Color: {r: 0, g: 0, b: 0, a: 1}
+    Sprite: {fileID: 0}
+    Font: {fileID: 0}
+    FontSize: 48
+    TextColor: {r: 1, g: 1, b: 1, a: 1}
+  QuitButton:
+    Label: Close Game
+    Size: {x: 500, y: 500}
+    Color: {r: 0, g: 0, b: 0, a: 1}
+    Sprite: {fileID: 0}
+    Font: {fileID: 0}
+    FontSize: 48
+    TextColor: {r: 1, g: 1, b: 1, a: 1}
+  MainMenuButtonSpacing: 50
+  MainMenuButtonsTopOffset: 100
+  ItemsCellSize: {x: 110, y: 110}
+  ItemsBorderThickness: 6
+  ItemsCheckboxSize: 30
+  ItemsCellBackground: {r: 0.1, g: 0.1, b: 0.12, a: 1}
+  ItemsOffTint: {r: 0.3, g: 0.3, b: 0.3, a: 1}
+  ItemsCheckboxColor: {r: 1, g: 1, b: 1, a: 1}
   PartyPanelKey: 9
   PartyButtonLabel: Party
   PartyButtonSprite: {fileID: 0}

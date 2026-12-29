@@ -17,7 +17,7 @@ MonoBehaviour:
     expedition is no different. Whether he's chasing fortune, fame, or simply the
     thrill of it all is anyone's guess.
   Portrait: {fileID: 1823825429013385305, guid: f8adecbb5db6d2d41aa713e042d49a44, type: 3}
-  RewardCardPortrait: {fileID: 0}
+  RewardCardPortrait: {fileID: -985689689, guid: 2a4794a000ca95c4ba8bee54a77af4ff, type: 3}
   Role: {fileID: 11400000, guid: 7e4ed024855e2c24f9c0404372e3e942, type: 2}
   RecruitCost: 125
   MaxHP: 100
@@ -32,6 +32,8 @@ MonoBehaviour:
   ModifierReelConfig: {fileID: 11400000, guid: b1b1ae1817254fd47a9998b7ca85c96c, type: 2}
   Passives:
   - {fileID: 11400000, guid: 34baa1063cdad7548b330634995432a3, type: 2}
+  BonePileSprite: {fileID: 0}
+  BeastFormSprite: {fileID: 0}
   Animations:
     Idle: {fileID: 0}
     Attack: {fileID: 0}

@@ -17,8 +17,9 @@ MonoBehaviour:
     has grown restless. Now he ventures into the dungeon in search of rare materials
     and something extraordinary to forge.
   Portrait: {fileID: -3684752594046416139, guid: f8adecbb5db6d2d41aa713e042d49a44, type: 3}
-  RewardCardPortrait: {fileID: 0}
+  RewardCardPortrait: {fileID: -1246419610, guid: 2a4794a000ca95c4ba8bee54a77af4ff, type: 3}
   Role: {fileID: 11400000, guid: b2f25813df80f4c49b122738e68996e7, type: 2}
+  RecruitCost: 100
   MaxHP: 115
   DamageMultiplier: 1.25
   HealMultiplier: 1.1
@@ -33,6 +34,8 @@ MonoBehaviour:
   ModifierReelConfig: {fileID: 11400000, guid: f29a7a738cb954f4c9b35530fbe72461, type: 2}
   Passives:
   - {fileID: 11400000, guid: 9b653ac3ee7e00f4a999ab0fb329af47, type: 2}
+  BonePileSprite: {fileID: 0}
+  BeastFormSprite: {fileID: 0}
   Animations:
     Idle: {fileID: 0}
     Attack: {fileID: 0}
@@ -40,3 +43,4 @@ MonoBehaviour:
     Support: {fileID: 0}
     TakeDamage: {fileID: 0}
     Death: {fileID: 0}
+  AttackSFX: []

@@ -15,7 +15,7 @@ MonoBehaviour:
   CharacterName: Skeleton Knight
   Description: Calcumer
   Portrait: {fileID: -6417772186965252266, guid: a6a6017e2b076a34bb2ef93c66ebd9e2, type: 3}
-  RewardCardPortrait: {fileID: 0}
+  RewardCardPortrait: {fileID: -944607277, guid: 2a4794a000ca95c4ba8bee54a77af4ff, type: 3}
   Role: {fileID: 11400000, guid: b2f25813df80f4c49b122738e68996e7, type: 2}
   RecruitCost: 130
   MaxHP: 120

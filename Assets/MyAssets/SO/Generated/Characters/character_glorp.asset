@@ -16,7 +16,7 @@ MonoBehaviour:
   Description: A barely sentient pile of goo, driven by instincts it can scarcely
     understand. Nobody knows where it came from or why it has entered the dungeon.
   Portrait: {fileID: -6147067235338936616, guid: a6a6017e2b076a34bb2ef93c66ebd9e2, type: 3}
-  RewardCardPortrait: {fileID: 0}
+  RewardCardPortrait: {fileID: 50451066, guid: 2a4794a000ca95c4ba8bee54a77af4ff, type: 3}
   Role: {fileID: 11400000, guid: 7e4ed024855e2c24f9c0404372e3e942, type: 2}
   RecruitCost: 90
   MaxHP: 85
