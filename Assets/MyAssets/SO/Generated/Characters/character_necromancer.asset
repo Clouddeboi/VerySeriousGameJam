@@ -17,7 +17,7 @@ MonoBehaviour:
     herself worthy in the eyes of her covenant. Whether the dead will help her earn
     their approval remains to be seen.'
   Portrait: {fileID: 526724250294892486, guid: 838205cdf1f851848a956695ca4cdba9, type: 3}
-  RewardCardPortrait: {fileID: 0}
+  RewardCardPortrait: {fileID: -1943332789, guid: 2a4794a000ca95c4ba8bee54a77af4ff, type: 3}
   Role: {fileID: 11400000, guid: 7e4ed024855e2c24f9c0404372e3e942, type: 2}
   RecruitCost: 100
   MaxHP: 115
@@ -38,6 +38,8 @@ MonoBehaviour:
   ModifierReelConfig: {fileID: 11400000, guid: dffe11cc9438e674f9f2570316b0fa50, type: 2}
   Passives:
   - {fileID: 11400000, guid: 44e38963b15964940a9d2900581a8417, type: 2}
+  BonePileSprite: {fileID: 0}
+  BeastFormSprite: {fileID: 0}
   Animations:
     Idle: {fileID: 0}
     Attack: {fileID: 0}

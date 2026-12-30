@@ -214,6 +214,13 @@ namespace CasinoDungeon.ContentFactory
                 SetEnum(so, d.id, "ChanceBoostElement", d.chanceBoostElement);
                 Set(so, d.id, "ChanceBoostAmount", d.chanceBoostAmount);
                 Set(so, d.id, "SpreadsBonusDamageToSameEffect", d.spreadsBonusDamageToSameEffect);
+                Set(so, d.id, "AttackPercentPerStack", d.attackPercentPerStack);
+                Set(so, d.id, "DefensePercentPerStack", d.defensePercentPerStack);
+                Set(so, d.id, "DefenseReductionPercent", d.defenseReductionPercent);
+                Set(so, d.id, "Untargetable", d.untargetable);
+                Set(so, d.id, "LifestealPercent", d.lifestealPercent);
+                Set(so, d.id, "MaxHPBonusPercent", d.maxHPBonusPercent);
+                Set(so, d.id, "ExpiresAfterBattle", d.expiresAfterBattle);
 
                 var blocked = d.blockedByEffectIds ?? new string[0];
                 var blockedProp = Prop(so, d.id, "BlockedByEffects");
@@ -522,6 +529,7 @@ namespace CasinoDungeon.ContentFactory
                 Set(so, d.id, "ConditionText", d.conditionText);
                 SetEnum(so, d.id, "Rarity", d.rarity);
                 Set(so, d.id, "MaxStack", d.maxStack);
+                Set(so, d.id, "Togglable", d.togglable);
                 var fx = d.effects ?? new ItemEffectDef[0];
                 var list = Prop(so, d.id, "Effects");
                 if (list != null)

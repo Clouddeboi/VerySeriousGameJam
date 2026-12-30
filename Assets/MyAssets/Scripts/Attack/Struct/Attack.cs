@@ -17,6 +17,7 @@ public struct Attack
     public EffectDataSO ElementEffectOverride;
     public int ElementEffectStacks;
     public ElementSymbol[] ExtraElements;
+    public bool IsRapid;
     public float ElementChanceBonus;
 
     public override string ToString() =>

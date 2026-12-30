@@ -1,6 +1,21 @@
 using TMPro;
 using UnityEngine;
 
+// Look of one code-built menu button. Empty sprite/font fall back to the theme's ButtonSprite / Font.
+[System.Serializable]
+public class MenuButtonStyle
+{
+    public string Label;
+    public Vector2 Size = new Vector2(500f, 110f);
+    public Color Color = Color.white;
+    [Tooltip("Empty = the theme's ButtonSprite")]
+    public Sprite Sprite;
+    [Tooltip("Empty = the global Font")]
+    public TMP_FontAsset Font;
+    public float FontSize = 48f;
+    public Color TextColor = Color.white;
+}
+
 // One place to skin everything that is built in code (character select, recruitment, HP text,
 // target border, turn flash). Edit Assets/MyAssets/Resources/UITheme.asset in the Inspector.
 // Leave any sprite empty to fall back to a flat colour.
@@ -45,7 +60,8 @@ public class UITheme : ScriptableObject
     public Color RareColor = new Color(0.25f, 0.5f, 0.95f, 1f);
     public Color EpicColor = new Color(0.65f, 0.3f, 0.85f, 1f);
     public Color LegendaryColor = new Color(1f, 0.8f, 0.15f, 1f);
-    public Color MythicalColor = new Color(0.9f, 0.2f, 0.2f, 1f);
+    [UnityEngine.Serialization.FormerlySerializedAs("MythicalColor")]
+    public Color MythicColor = new Color(0.9f, 0.2f, 0.2f, 1f);
 
     [Tooltip("Frame sprite with a transparent centre, tinted by rarity. Empty = a plain coloured outline.")]
     public Sprite ItemBorderSprite;
@@ -59,7 +75,7 @@ public class UITheme : ScriptableObject
             case Rarity.Rare: return RareColor;
             case Rarity.Epic: return EpicColor;
             case Rarity.Legendary: return LegendaryColor;
-            case Rarity.Mythical: return MythicalColor;
+            case Rarity.Mythic: return MythicColor;
             default: return CommonColor;
         }
     }
@@ -115,9 +131,27 @@ public class UITheme : ScriptableObject
     public Color AmbushButtonColor = new Color(0.2f, 0.6f, 0.3f, 1f);
     public Vector2 CoinOffset = Vector2.zero;
 
-    [Header("Extra slot reels (Weather Changing Orb, Weighted Dice)")]
-    [Tooltip("Gap in pixels between a reel and its extra copies")]
-    public float ExtraReelSpacing = 10f;
+    [Header("Attack icon row (above the slot machine)")]
+    public Vector2 AttackIconSize = new Vector2(64f, 64f);
+    public float AttackIconSpacing = 8f;
+    public int AttackPlusFontSize = 48;
+    public Color AttackPlusColor = Color.white;
+    public string AttackPlusText = "+";
+    [Tooltip("Seconds a copy of the icon takes to float from the reel into the row")]
+    public float AttackIconFlyTime = 0.35f;
+    [Tooltip("Seconds between one reel landing and the next extra roll")]
+    public float AttackIconStagger = 0.15f;
+    public string JackpotText = "Jackpot!";
+    [Tooltip("Used when jackpots hit in a row; {0} = the streak count")]
+    public string JackpotStreakText = "Jackpot x{0}!";
+    public Color JackpotColor = new Color(1f, 0.84f, 0f, 1f);
+    public int JackpotFontSize = 56;
+    [Tooltip("Pixels between the top of the icons and the text")]
+    public float JackpotOffset = 30f;
+    public float JackpotPopTime = 0.3f;
+    public float JackpotPopScale = 1.6f;
+    public float JackpotShakeTime = 0.4f;
+    public float JackpotShakeMagnitude = 8f;
 
     [Header("Reward character picker (room rewards and shop)")]
     [Tooltip("Optional full-screen background. Empty = flat colour.")]
@@ -146,6 +180,29 @@ public class UITheme : ScriptableObject
     public Vector2 JournalCardSize = new Vector2(320f, 270f);
     public Vector2 JournalCharacterCardSize = new Vector2(210f, 330f);
     public string JournalUnknownText = "???";
+
+    [Header("Main menu title (built in code)")]
+    public string MainMenuTitle = "DUNJO";
+    [Tooltip("Empty = the global Font")]
+    public TMP_FontAsset MainMenuTitleFont;
+    public float MainMenuTitleSize = 200f;
+    public Color MainMenuTitleColor = Color.white;
+    public float MainMenuTitleTopOffset = 60f;
+
+    [Header("Main menu buttons (top to bottom)")]
+    public MenuButtonStyle StartButton = new MenuButtonStyle { Label = "Start Adventure", Color = new Color(0.2f, 0.6f, 0.3f, 1f) };
+    public MenuButtonStyle ItemsButton = new MenuButtonStyle { Label = "Items", Color = new Color(0.2f, 0.3f, 0.45f, 1f) };
+    public MenuButtonStyle QuitButton = new MenuButtonStyle { Label = "Close Game", Color = new Color(0.5f, 0.25f, 0.25f, 1f) };
+    public float MainMenuButtonSpacing = 25f;
+    [Tooltip("Distance of the button column's top from the screen centre (negative = below)")]
+    public float MainMenuButtonsTopOffset = 0f;
+
+    [Header("Items menu (main menu, toggles which items can appear in a run)")]    public Vector2 ItemsCellSize = new Vector2(110f, 110f);
+    public float ItemsBorderThickness = 6f;
+    public float ItemsCheckboxSize = 30f;
+    public Color ItemsCellBackground = new Color(0.1f, 0.1f, 0.12f, 1f);
+    public Color ItemsOffTint = new Color(0.3f, 0.3f, 0.3f, 1f);
+    public Color ItemsCheckboxColor = Color.white;
 
     [Header("Party panel (top-left button and character cards)")]
     public KeyCode PartyPanelKey = KeyCode.Tab;

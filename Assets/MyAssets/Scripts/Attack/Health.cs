@@ -10,6 +10,11 @@ public class Health : MonoBehaviour
     public System.Action OnDeath;
     // Return true after reviving to cancel the death (Phoenix Egg)
     public System.Func<bool> TryPreventDeath;
+    // Scales every incoming heal (Bitter Tonic, Crown of Battle); null = unchanged
+    public System.Func<float> HealReceivedMultiplier;
+    // Angel's Halo: when true, healing past max HP is kept as overheal that absorbs damage first
+    public System.Func<bool> OverhealEnabled;
+    public int Overheal { get; private set; }
     public System.Action OnDamaged;
     public System.Action OnHealed;
     public System.Action OnMaxHPChanged;
@@ -68,6 +73,17 @@ public class Health : MonoBehaviour
     {
         if (IsDead || ImmuneRounds > 0) return;
 
+        int dealt = amount; // shown in the floating number, even when it exceeds the HP that was left
+
+        if (Overheal > 0)
+        {
+            int absorbed = Mathf.Min(Overheal, amount);
+            Overheal -= absorbed;
+            amount -= absorbed;
+            OnDamaged?.Invoke();
+            if (amount <= 0) return;
+        }
+
         int actualDamage = Mathf.Min(amount, CurrentHP);
         CurrentHP -= actualDamage;
 
@@ -75,8 +91,8 @@ public class Health : MonoBehaviour
 
         OnDamaged?.Invoke();
 
-        if (actualDamage > 0 && TextSpawner != null)
-            TextSpawner.SpawnDamageNumber(actualDamage, transform.position + DamageNumberOffset);
+        if (dealt > 0 && TextSpawner != null)
+            TextSpawner.SpawnDamageNumber(dealt, transform.position + DamageNumberOffset);
 
         if (IsDead && TryPreventDeath != null && TryPreventDeath()) return;
 
@@ -87,12 +103,22 @@ public class Health : MonoBehaviour
         }
     }
 
-    public void Heal(int amount)
+    public void Heal(int amount, bool forceOverheal = false)
     {
         if (IsDead) return;
 
+        if (HealReceivedMultiplier != null)
+            amount = Mathf.Max(0, Mathf.RoundToInt(amount * HealReceivedMultiplier()));
+
         int actualHeal = Mathf.Min(amount, MaxHP - CurrentHP);
         CurrentHP += actualHeal;
+
+        int excess = amount - actualHeal;
+        if (excess > 0 && (forceOverheal || (OverhealEnabled != null && OverhealEnabled())))
+        {
+            Overheal += excess;
+            actualHeal += excess;
+        }
 
         Debug.Log($"[Health] {EntityName} healed {actualHeal} -> {CurrentHP}/{MaxHP} HP");
 

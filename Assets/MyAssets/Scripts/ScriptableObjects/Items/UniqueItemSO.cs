@@ -16,6 +16,9 @@ public class UniqueItemSO : ScriptableObject
     [Tooltip("Most copies one character can hold. 0 = unlimited.")]
     public int MaxStack;
 
+    [Tooltip("If false, the item is always in the run pool and can't be switched off in the Items menu.")]
+    public bool Togglable = true;
+
     public ItemEffect[] Effects;
 
     [Header("Audio (optional)")]

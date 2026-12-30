@@ -16,6 +16,7 @@ MonoBehaviour:
   DisplayName: Fear
   Icon: {fileID: 21300000, guid: 4577b00f8c2e25f4380ebaffb28334a7, type: 2}
   Category: 1
+  ApplySFX: {fileID: 0}
   Stacking: 0
   MaxStacks: 0
   DurationTurns: 1
@@ -36,9 +37,17 @@ MonoBehaviour:
   HealPerTurn: 0
   HealPercentMaxHP: 0
   PreventsAction: 0
+  Taunts: 0
   BlocksIncomingDamage: 0
   OnlyBlocksEnemyAttacks: 1
-  OutgoingDamageMultiplier: 0.5
-  IncomingDamageMultiplier: 1.5
+  OutgoingDamageMultiplier: 0.9
+  IncomingDamageMultiplier: 1.1
   ReflectPercent: 0
   Interactions: []
+  AttackPercentPerStack: 0
+  DefensePercentPerStack: 0
+  DefenseReductionPercent: 0
+  Untargetable: 0
+  LifestealPercent: 0
+  MaxHPBonusPercent: 0
+  ExpiresAfterBattle: 0

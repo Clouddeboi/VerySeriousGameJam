@@ -16,11 +16,12 @@ MonoBehaviour:
   DisplayName: Inferno
   Icon: {fileID: 21300000, guid: 831c25d74098de545afd9cf2a9befd41, type: 2}
   Category: 1
+  ApplySFX: {fileID: 0}
   Stacking: 0
   MaxStacks: 0
   DurationTurns: 1
   TicksDamage: 1
-  TickDamageAmount: 5
+  TickDamageAmount: 0
   TickPercentMaxHP: 0.1
   EscalatingTick: 0
   TickEscalationFactor: 2
@@ -37,6 +38,7 @@ MonoBehaviour:
   HealPerTurn: 0
   HealPercentMaxHP: 0
   PreventsAction: 0
+  Taunts: 0
   BlocksIncomingDamage: 0
   OnlyBlocksEnemyAttacks: 1
   OutgoingDamageMultiplier: 1
@@ -45,3 +47,10 @@ MonoBehaviour:
   Interactions:
   - TargetEffect: {fileID: 11400000, guid: bb8d4705cd52d8149a8e1b2d6c18f7fa, type: 2}
     InteractionType: 0
+  AttackPercentPerStack: 0
+  DefensePercentPerStack: 0
+  DefenseReductionPercent: 0
+  Untargetable: 0
+  LifestealPercent: 0
+  MaxHPBonusPercent: 0
+  ExpiresAfterBattle: 0

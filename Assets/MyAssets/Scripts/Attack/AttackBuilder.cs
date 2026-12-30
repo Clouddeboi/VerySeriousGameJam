@@ -9,6 +9,7 @@ public static class AttackBuilder
         int baseDamage = result.Weapon ? result.Weapon.BaseDamage : 1;
         int hitCount = result.Weapon ? result.Weapon.BaseHitCount : 1;
         bool isCrit = false;
+        bool isRapid = false;
         EffectDataSO selfAppliedEffect = null;
         int selfDamage = 0;
 
@@ -51,7 +52,7 @@ public static class AttackBuilder
                 }
             }
 
-            if (mod.HitCountOverride > 0) hitCount = mod.HitCountOverride;
+            if (mod.HitCountOverride > 0) { hitCount = mod.HitCountOverride; isRapid = true; }
             if (mod.HitDamageMultiplier != 1f)
                 baseDamage = Mathf.RoundToInt(baseDamage * Strengthen(mod.HitDamageMultiplier, strength));
             if (mod.SelfDamagePercent > 0f)
@@ -114,7 +115,8 @@ public static class AttackBuilder
             ElementEffectOverride = synergies.ElementEffectOverride,
             ElementEffectStacks = synergies.ElementEffectStacks,
             ElementChanceBonus = synergies.ElementChanceBonus,
-            ExtraElements = result.ExtraElements
+            ExtraElements = result.ExtraElements,
+            IsRapid = isRapid
         };
     }
 

@@ -41,7 +41,7 @@ public class AttackExecutionSystem : MonoBehaviour
             int hpBefore = target.CurrentHP;
 
             if (attack.OneShot)
-                ResolveOneShot(target, targetData);
+                ResolveOneShot(attack, target, targetData);
             else
                 DamageSystem.ResolveSingleHit(attack, target, targetData);
 
@@ -57,11 +57,16 @@ public class AttackExecutionSystem : MonoBehaviour
 
             // Self-damage (Confusion) is paid on every hit
             if (attack.SelfDamageAmount > 0)
-                attack.Source?.ApplyDamage(attack.SelfDamageAmount);
+            {
+                var redirect = ItemEffects.ConfusionTarget(attack.Owner);
+                if (redirect != null) redirect.ApplyDamage(attack.SelfDamageAmount);
+                else attack.Source?.ApplyDamage(attack.SelfDamageAmount);
+            }
 
             // Applied on every hit so multi-hit attacks stack their effect (e.g. 3 hits of poison = 3 stacks)
             ApplyElementEffect(attack, target);
             ItemEffects.RollOnHitEffects(attack, target, BuffDebuff);
+            ItemEffects.RollOnHitExtras(attack, target, BuffDebuff);
 
             if (target.IsDead) break;
 
@@ -119,11 +124,24 @@ public class AttackExecutionSystem : MonoBehaviour
 
         int stacks = isPrimary ? Mathf.Max(1, attack.ElementEffectStacks) : 1;
         for (int s = 0; s < stacks; s++)
-            BuffDebuff.ApplyEffect(recipient, effect);
+            BuffDebuff.ApplyEffect(recipient, effect, -1, recipient == target && ItemEffects.IgnoresResistances(attack.Owner));
     }
 
-    private void ResolveOneShot(Health target, EnemyData targetData)
+    private void ResolveOneShot(Attack attack, Health target, EnemyData targetData)
     {
+        float bossFraction = ItemEffects.OneShotBossFraction(attack.Owner);
+        if (bossFraction > 0f)
+        {
+            var enemy = target.GetComponent<EnemyAI>();
+            if (enemy != null && enemy.Tier == EnemyTier.Boss)
+            {
+                target.ApplyDamage(Mathf.Max(1, Mathf.RoundToInt(target.MaxHP * bossFraction)));
+                return;
+            }
+            target.ApplyDamage(target.CurrentHP);
+            return;
+        }
+
         if (targetData != null && targetData.ImmuneToOneShot)
         {
             target.TextSpawner?.SpawnDamageNumber(0, target.transform.position + target.DamageNumberOffset);

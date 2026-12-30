@@ -16,7 +16,7 @@ MonoBehaviour:
   Description: Nobody quite knows why Steve is here, or what he's hoping to find.
     But if there's water somewhere in this dungeon, he might as well cast a line.
   Portrait: {fileID: 2909642678245802715, guid: f8adecbb5db6d2d41aa713e042d49a44, type: 3}
-  RewardCardPortrait: {fileID: 0}
+  RewardCardPortrait: {fileID: 1096122900, guid: 2a4794a000ca95c4ba8bee54a77af4ff, type: 3}
   Role: {fileID: 11400000, guid: 7e4ed024855e2c24f9c0404372e3e942, type: 2}
   RecruitCost: 75
   MaxHP: 95
@@ -39,6 +39,8 @@ MonoBehaviour:
   ModifierReelConfig: {fileID: 11400000, guid: 15308900fee0e7e4bb2da1d9a12ded8e, type: 2}
   Passives:
   - {fileID: 11400000, guid: 9040aa80cefdd654b9ab033b45dba6ce, type: 2}
+  BonePileSprite: {fileID: 0}
+  BeastFormSprite: {fileID: 0}
   Animations:
     Idle: {fileID: 0}
     Attack: {fileID: 0}

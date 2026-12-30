@@ -38,7 +38,18 @@ public class DamageSystem : MonoBehaviour
 
         // Base Defense multiplies with buffs/debuffs; clamped so extreme values never heal
         if (targetCharacter != null)
-            damageF *= Mathf.Max(0f, 1f - ItemEffects.Defense(targetCharacter));
+        {
+            float defense = ItemEffects.Defense(targetCharacter) + BuffDebuff.GetDefenseBonus(target);
+            defense *= 1f - BuffDebuff.GetDefenseReduction(target);
+            damageF *= Mathf.Max(0f, 1f - defense);
+            damageF *= ItemEffects.DamageTakenMultiplier(targetCharacter, element);
+        }
+        else
+        {
+            // Enemies have no Defense stat, so Defense Down simply makes them take more damage
+            float reduction = BuffDebuff.GetDefenseReduction(target);
+            if (reduction > 0f) damageF /= 1f - Mathf.Min(reduction, 0.95f);
+        }
         int damage = Mathf.RoundToInt(damageF);
         // Rounding must never turn a real hit into 0 (e.g. 1 damage x 0.5 resistance)
         if (damage < 1 && baseAmount > 0 && damageF > 0f) damage = 1;
@@ -75,9 +86,26 @@ public class DamageSystem : MonoBehaviour
         }
 
         if (targetCharacter != null && isEnemyAttack && source != null && damage > 0)
-            ItemEffects.OnHitTaken(targetCharacter, source, BuffDebuff);
+            ItemEffects.OnHitTaken(targetCharacter, source, BuffDebuff, element);
+
+        // Black Flame: part of the hit goes back to the attacker instead
+        if (targetCharacter != null && isEnemyAttack && source != null && damage > 0)
+        {
+            float split = ItemEffects.SplitDamageFraction(targetCharacter);
+            int redirected = Mathf.Min(damage, Mathf.RoundToInt(damage * split));
+            if (redirected > 0)
+            {
+                damage -= redirected;
+                source.ApplyDamage(redirected);
+            }
+        }
 
         target.ApplyDamage(damage);
+
+        // Lifesteal buff: heals the attacker for a share of the damage that landed
+        float lifesteal = BuffDebuff.GetLifestealPercent(source);
+        if (lifesteal > 0f && damage > 0 && source != null && source != target)
+            source.Heal(Mathf.Max(1, Mathf.RoundToInt(damage * lifesteal)));
     }
 
     private void ShowImmune(Health target)

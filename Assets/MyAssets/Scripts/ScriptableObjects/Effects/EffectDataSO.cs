@@ -80,4 +80,20 @@ public class EffectDataSO : ScriptableObject
 
     [Header("Interactions: resolved immediately on application")]
     public EffectInteractionRule[] Interactions;
+
+    [Header("Stat effects (Greed, Knowledge, Soul Stack, Fire of the Forge, Defense Down, Beast Mode...)")]
+    [Tooltip("Attack bonus per stack (0.06 = +6%), added together then multiplied into outgoing damage")]
+    public float AttackPercentPerStack = 0f;
+    [Tooltip("Defense stat bonus per stack (0.05 = +5%, negative = Defense loss)")]
+    public float DefensePercentPerStack = 0f;
+    [Tooltip("Reduces the target's Defense by this fraction (0.5 = -50%). Enemies take 1/(1-x) damage instead")]
+    [Range(0f, 0.95f)] public float DefenseReductionPercent = 0f;
+    [Tooltip("Enemies cannot target the holder unless it is the only party member (Stealth)")]
+    public bool Untargetable = false;
+    [Tooltip("Heals the holder for this fraction of damage dealt")]
+    [Range(0f, 1f)] public float LifestealPercent = 0f;
+    [Tooltip("Max HP bonus while active (1 = +100%); removed when the effect ends (Beast Mode)")]
+    public float MaxHPBonusPercent = 0f;
+    [Tooltip("Removed when the battle ends (stack buffs like Greed)")]
+    public bool ExpiresAfterBattle = false;
 }

@@ -17,7 +17,7 @@ MonoBehaviour:
     to disappear. Rather than face the gallows, she's decided that the dangers lurking
     within the dungeon are a far better alternative.
   Portrait: {fileID: -3600545124621281606, guid: f8adecbb5db6d2d41aa713e042d49a44, type: 3}
-  RewardCardPortrait: {fileID: 0}
+  RewardCardPortrait: {fileID: 165279263, guid: 2a4794a000ca95c4ba8bee54a77af4ff, type: 3}
   Role: {fileID: 11400000, guid: 01279030102757f42a236dc5ca26dfab, type: 2}
   RecruitCost: 125
   MaxHP: 75
@@ -36,6 +36,8 @@ MonoBehaviour:
   ModifierReelConfig: {fileID: 11400000, guid: 942bc03f44087c34186eccbcd8a19ec7, type: 2}
   Passives:
   - {fileID: 11400000, guid: 3cdd610caa460174788d3b2dcbb98913, type: 2}
+  BonePileSprite: {fileID: 0}
+  BeastFormSprite: {fileID: 0}
   Animations:
     Idle: {fileID: 0}
     Attack: {fileID: 0}

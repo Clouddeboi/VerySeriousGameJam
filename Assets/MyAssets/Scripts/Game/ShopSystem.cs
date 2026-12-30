@@ -21,7 +21,7 @@ public class ShopSystem : MonoBehaviour
 
     [Header("Black Market (unique items of Epic rarity or above)")]
     public int BlackMarketItemCount = 3;
-    [Tooltip("Base price per rarity: Common, Rare, Epic, Legendary, Mythical.")]
+    [Tooltip("Base price per rarity: Common, Rare, Epic, Legendary, Mythic.")]
     public int[] BlackMarketBasePrices = { 40, 60, 90, 150, 250 };
     public int PhoenixTearBasePrice = 150;
     public float BlackMarketPriceMultiplier = 2f;
@@ -81,7 +81,7 @@ public class ShopSystem : MonoBehaviour
         var pool = new List<UniqueItemSO>();
         if (RewardSystem.ItemPool != null)
             foreach (var item in RewardSystem.ItemPool)
-                if (item != null && item.Rarity >= Rarity.Epic && RewardSystem.AnyLivingMemberCanTake(item)) pool.Add(item);
+                if (item != null && item.Rarity >= Rarity.Epic && ItemToggles.IsEnabled(item) && RewardSystem.AnyLivingMemberCanTake(item)) pool.Add(item);
 
         while (stock.Count < BlackMarketItemCount && pool.Count > 0)
         {
@@ -109,27 +109,30 @@ public class ShopSystem : MonoBehaviour
 
         int cost = RerollCost;
         if (!Currency.SpendGold(cost)) return null;
+        RunState.Current.ShopGoldSpent += cost;
 
         rerollCount++;
         Debug.Log($"[Shop] Rerolled for {cost} gold. Next reroll costs {RerollCost}.");
         return GenerateStock();
     }
 
-    public bool CanAfford(ShopItemSO item) => Currency.Gold >= item.Price;
+    public bool CanAfford(ShopItemSO item) => Currency.Gold >= ItemEffects.ShopPrice(item.Price);
 
     // target is the chosen recipient for character-scoped rewards (null for party-wide ones)
     public bool TryPurchase(ShopItemSO item, PartyMember target = null)
     {
-        if (!Currency.SpendGold(item.Price))
+        int price = ItemEffects.ShopPrice(item.Price);
+        if (!Currency.SpendGold(price))
         {
-            Debug.Log($"[Shop] Not enough gold for {item.Reward.DisplayName} (costs {item.Price}, have {Currency.Gold})");
+            Debug.Log($"[Shop] Not enough gold for {item.Reward.DisplayName} (costs {price}, have {Currency.Gold})");
             return false;
         }
+        RunState.Current.ShopGoldSpent += price;
 
         RewardSystem.ApplyReward(item.Reward, target);
         boughtFromCurrentStock = true;
         AudioManager.Instance.PlayBuyItem();
-        Debug.Log($"[Shop] Purchased {item.Reward.DisplayName} for {item.Price} gold.");
+        Debug.Log($"[Shop] Purchased {item.Reward.DisplayName} for {price} gold.");
         return true;
     }
 }

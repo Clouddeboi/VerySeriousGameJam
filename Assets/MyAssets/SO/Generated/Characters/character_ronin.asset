@@ -17,7 +17,7 @@ MonoBehaviour:
     years searching for meaning beyond the blade. His journey has led him to the
     dungeon, though even he may not know what awaits him there.
   Portrait: {fileID: -8602620856765892560, guid: 838205cdf1f851848a956695ca4cdba9, type: 3}
-  RewardCardPortrait: {fileID: 0}
+  RewardCardPortrait: {fileID: -1378853053, guid: 2a4794a000ca95c4ba8bee54a77af4ff, type: 3}
   Role: {fileID: 11400000, guid: 01279030102757f42a236dc5ca26dfab, type: 2}
   RecruitCost: 150
   MaxHP: 100
@@ -38,6 +38,8 @@ MonoBehaviour:
   ModifierReelConfig: {fileID: 11400000, guid: 89d177bde4d07c640a68b80ea406f0de, type: 2}
   Passives:
   - {fileID: 11400000, guid: 40ed8ddc2cf644345a4ecc4f2c65b703, type: 2}
+  BonePileSprite: {fileID: 0}
+  BeastFormSprite: {fileID: 0}
   Animations:
     Idle: {fileID: 0}
     Attack: {fileID: 0}
