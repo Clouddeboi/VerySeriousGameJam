@@ -73,6 +73,8 @@ public class Health : MonoBehaviour
     {
         if (IsDead || ImmuneRounds > 0) return;
 
+        int dealt = amount; // shown in the floating number, even when it exceeds the HP that was left
+
         if (Overheal > 0)
         {
             int absorbed = Mathf.Min(Overheal, amount);
@@ -89,8 +91,8 @@ public class Health : MonoBehaviour
 
         OnDamaged?.Invoke();
 
-        if (actualDamage > 0 && TextSpawner != null)
-            TextSpawner.SpawnDamageNumber(actualDamage, transform.position + DamageNumberOffset);
+        if (dealt > 0 && TextSpawner != null)
+            TextSpawner.SpawnDamageNumber(dealt, transform.position + DamageNumberOffset);
 
         if (IsDead && TryPreventDeath != null && TryPreventDeath()) return;
 

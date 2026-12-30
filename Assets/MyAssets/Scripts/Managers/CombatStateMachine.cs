@@ -38,6 +38,7 @@ public class CombatStateMachine : MonoBehaviour
     [Header("Turn Pacing")]
     public float DelayBeforeEnemyTurn = 0.6f;
     public float DelayBetweenEnemyAttacks = 0.4f;
+    public float DelayBeforeVictory = 1f;
 
     public CombatState CurrentState { get; private set; }
 
@@ -115,6 +116,8 @@ public class CombatStateMachine : MonoBehaviour
     private bool ouroborosUsed;
     // Extra spins from items can't trigger further item spins (Cricket and Ouroboros excepted)
     private bool inBonusSpin;
+    // Consecutive spins that hit a jackpot or synergy; resets on the first spin that doesn't
+    private int jackpotStreak;
 
     private bool TryBonusSpin(PartyMember attacker, bool wasMiss, bool wasKill, ElementType element)
     {
@@ -179,7 +182,8 @@ public class CombatStateMachine : MonoBehaviour
             JackpotType jackpot = JackpotSystem.Detect(result);
             JackpotSystem.TriggerVisuals(jackpot);
             bool isJackpot = jackpot != JackpotType.None || synergies.MatchedSynergies.Count > 0;
-            if (isJackpot) SlotUI.ShowJackpotText();
+            if (isJackpot) { jackpotStreak++; SlotUI.ShowJackpotText(jackpotStreak); }
+            else jackpotStreak = 0;
             ItemEffects.OnSpinResolved(attacker, isJackpot);
 
             if (synergies.MatchedSynergies.Count > 0)
@@ -436,13 +440,22 @@ public class CombatStateMachine : MonoBehaviour
         if (CurrentTarget == null || CurrentTarget.Health.IsDead) CurrentTarget = null;
 
         if (Enemies.Count > 0) return false;
+        if (CurrentState == CombatState.Victory) return true; // already waiting on the victory delay
 
         CurrentState = CombatState.Victory;
+        StartCoroutine(FinishVictory());
+        return true;
+    }
+
+    // Short pause so the killing blow and its icons can be seen before rewards appear
+    private IEnumerator FinishVictory()
+    {
+        yield return new WaitForSeconds(DelayBeforeVictory);
         foreach (var m in PartyManager.Instance.ActiveMembers)
             if (m != null) { m.ReviveFromBonePile(true); m.EndBeastForm(null); }
         Debug.Log("[Combat] Victory!");
         BuffDebuff.ClearBattleEffects();
+        jackpotStreak = 0;
         RoomSystem.OnCombatVictory();
-        return true;
     }
 }

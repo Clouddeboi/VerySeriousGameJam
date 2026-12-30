@@ -142,6 +142,8 @@ public class UITheme : ScriptableObject
     [Tooltip("Seconds between one reel landing and the next extra roll")]
     public float AttackIconStagger = 0.15f;
     public string JackpotText = "Jackpot!";
+    [Tooltip("Used when jackpots hit in a row; {0} = the streak count")]
+    public string JackpotStreakText = "Jackpot x{0}!";
     public Color JackpotColor = new Color(1f, 0.84f, 0f, 1f);
     public int JackpotFontSize = 56;
     [Tooltip("Pixels between the top of the icons and the text")]

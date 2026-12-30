@@ -142,7 +142,7 @@ public class AttackIconRow : MonoBehaviour
         onDone?.Invoke();
     }
 
-    public void ShowJackpot()
+    public void ShowJackpot(int streak = 1)
     {
         var theme = Theme;
         var go = new GameObject("JackpotText", typeof(RectTransform), typeof(TextMeshProUGUI));
@@ -150,7 +150,7 @@ public class AttackIconRow : MonoBehaviour
         go.AddComponent<LayoutElement>().ignoreLayout = true;
         var text = go.GetComponent<TextMeshProUGUI>();
         if (theme.Font != null) text.font = theme.Font;
-        text.text = theme.JackpotText;
+        text.text = streak > 1 ? string.Format(theme.JackpotStreakText, streak) : theme.JackpotText;
         text.fontSize = theme.JackpotFontSize;
         text.color = theme.JackpotColor;
         text.fontStyle = FontStyles.Bold;

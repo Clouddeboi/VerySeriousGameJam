@@ -76,11 +76,13 @@ public class SlotMachineUI : MonoBehaviour
         if (index >= steps.Count) { onComplete?.Invoke(); return; }
 
         var step = steps[index];
+        bool last = index == steps.Count - 1;
         step.reel.PlaySpin(step.sprite, () =>
         {
             CameraShake.Shake(CameraShakeDuration, CameraShakeMagnitude);
-            AddToRow(step.sprite, step.group, step.reel);
-            StartCoroutine(NextStep(steps, index + 1, onComplete));
+            // The attack only starts once the final icon has landed in the row
+            AddToRow(step.sprite, step.group, step.reel, last ? onComplete : null);
+            if (!last) StartCoroutine(NextStep(steps, index + 1, onComplete));
         });
     }
 
@@ -92,14 +94,15 @@ public class SlotMachineUI : MonoBehaviour
         RunSteps(steps, index, onComplete);
     }
 
-    public void ShowJackpotText()
+    public void ShowJackpotText(int streak = 1)
     {
-        if (IconRow != null) IconRow.ShowJackpot();
+        if (IconRow != null) IconRow.ShowJackpot(streak);
     }
 
-    private void AddToRow(Sprite sprite, int group, SlotReelVisual reel)
+    private void AddToRow(Sprite sprite, int group, SlotReelVisual reel, System.Action onDone = null)
     {
-        if (IconRow != null) IconRow.Add(sprite, group, reel.IconImage.transform.position);
+        if (IconRow != null) IconRow.Add(sprite, group, reel.IconImage.transform.position, onDone);
+        else onDone?.Invoke();
     }
 
     public void ResetReelsToIdle()
