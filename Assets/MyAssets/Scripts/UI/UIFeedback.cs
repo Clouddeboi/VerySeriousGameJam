@@ -37,11 +37,11 @@ public class UIButtonFeedback : MonoBehaviour, IPointerEnterHandler, IPointerExi
     public UISound ClickSound = UISound.Click;
     public UISound LockedSound = UISound.Locked;
 
-    private Button button;
+    [SerializeField] private Button button;
     private Vector3 baseScale;
     private Vector3 targetScale;
-    private float scaleSpeed;
-    private float hoverScale;
+    [SerializeField] private float scaleSpeed = 14f;
+    [SerializeField] private float hoverScale = 1.08f;
 
     public static void Attach(Button button, UISound clickSound, UISound lockedSound = UISound.Locked)
     {
@@ -83,7 +83,6 @@ public class UIButtonFeedback : MonoBehaviour, IPointerEnterHandler, IPointerExi
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        Debug.Log($"[UIFeedback] Hover enter on {name}, interactable={button.IsInteractable()}");
         if (!button.IsInteractable()) return;
         targetScale = baseScale * hoverScale;
         UISfx.Play(UITheme.Instance.FindButtonSfx(name)?.Hover ?? UITheme.Instance.HoverSfx);

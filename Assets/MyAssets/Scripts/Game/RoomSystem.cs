@@ -37,7 +37,7 @@ public class RoomSystem : MonoBehaviour
     private void Awake()
     {
         if (Recruitment == null)
-            Recruitment = new GameObject("RecruitmentUI").AddComponent<RecruitmentUI>();
+            Recruitment = FindFirstObjectByType<RecruitmentUI>(FindObjectsInactive.Include);
         if (Sacrifice == null)
             Sacrifice = new GameObject("SacrificeUI").AddComponent<SacrificeUI>();
         if (Blessing == null)
@@ -145,7 +145,8 @@ public class RoomSystem : MonoBehaviour
             }
             else if (room.Type == RoomType.Recruitment)
             {
-                Recruitment.Open(Rewards.Currency, () => onComplete?.Invoke());
+                if (Recruitment != null) Recruitment.Open(Rewards.Currency, () => onComplete?.Invoke());
+                else { Debug.LogError("[Recruitment] UI not built. Run Tools > UI > Recruitment > Build in the Game scene."); onComplete?.Invoke(); }
             }
             else if (room.Type == RoomType.Sacrifice)
             {
