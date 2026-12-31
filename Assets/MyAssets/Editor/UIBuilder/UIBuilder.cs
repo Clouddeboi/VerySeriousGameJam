@@ -452,6 +452,323 @@ public static class UIBuilder
         return button;
     }
 
+    // ---------- Party panel (persistent prefab in Resources) ----------
+
+    private const string ResourcesUIDir = "Assets/MyAssets/Resources/UI";
+
+    [MenuItem("Tools/UI/Party Panel/Build")]
+    private static void BuildPartyPanel() => PartyPanelPrefab(false);
+
+    [MenuItem("Tools/UI/Party Panel/Rebuild (overwrite)")]
+    private static void RebuildPartyPanel() => PartyPanelPrefab(true);
+
+    private static void PartyPanelPrefab(bool overwrite)
+    {
+        string path = ResourcesUIDir + "/PartyPanel.prefab";
+        var existing = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+        if (existing != null)
+        {
+            if (!overwrite)
+            {
+                EditorUtility.DisplayDialog("UI Builder", "The Party panel prefab already exists, so it was left untouched.\nUse Rebuild (overwrite) to replace it.", "OK");
+                Selection.activeObject = existing;
+                return;
+            }
+            if (!EditorUtility.DisplayDialog("Rebuild Party Panel", "This overwrites the Party panel, card and item prefabs and any edits you made to them. Continue?", "Rebuild", "Cancel"))
+                return;
+        }
+
+        var card = EnsurePrefab<PartyCardView>("PartyCard", overwrite, BuildPartyCard);
+        var item = EnsurePrefab<PartyItemCellView>("PartyItemCell", overwrite, BuildPartyItemCell);
+        var saved = EnsurePrefab<PartyPanel>("PartyPanel", true, () => BuildPartyPanelRoot(card, item), ResourcesUIDir);
+        AssetDatabase.SaveAssets();
+        Selection.activeObject = saved.gameObject;
+    }
+
+    private static GameObject BuildPartyPanelRoot(PartyCardView card, PartyItemCellView item)
+    {
+        var root = new GameObject("PartyPanel");
+        var view = root.AddComponent<PartyPanel>();
+        view.CardPrefab = card;
+        view.ItemCellPrefab = item;
+        view.Key = Theme.PartyPanelKey;
+        view.ButtonGap = Theme.PartyButtonGap;
+        view.CardPadding = Theme.PartyCardPadding;
+        view.CardSpacing = Theme.PartyCardSpacing;
+        view.PanelMargin = Theme.PartyPanelMargin;
+        view.NameSize = Theme.PartyNameSize;
+        view.StatSize = Theme.PartyStatSize;
+        view.TextColor = Theme.TextColor;
+        view.DeadTextColor = Theme.PartyDeadTextColor;
+        view.CardColor = Theme.PartyCardColor;
+        view.DeadCardColor = Theme.PartyDeadCardColor;
+        view.FallenPortraitColor = Theme.PickerFallenColor;
+        view.GainColor = Theme.PartyGainColor;
+        view.LossColor = Theme.PartyLossColor;
+
+        // Button canvas
+        var buttonCanvas = RuntimeUI.CreateCanvas("PartyButtonCanvas", 46);
+        buttonCanvas.transform.SetParent(root.transform, false);
+        view.ButtonRoot = buttonCanvas.gameObject;
+        view.OpenButton = RuntimeUI.CreateButton(buttonCanvas.transform, Theme.PartyButtonLabel, Theme.PartyButtonSize,
+            Theme.PartyButtonColor, Theme.PartyButtonFontSize, Theme.PartyButtonSprite, UISound.Click);
+        view.ButtonRect = (RectTransform)view.OpenButton.transform;
+        RuntimeUI.Anchor(view.ButtonRect, new Vector2(0f, 1f), Theme.PartyButtonOffset, Theme.PartyButtonSize);
+
+        // Panel canvas
+        var panelCanvas = RuntimeUI.CreateCanvas("PartyPanelCanvas", 47);
+        panelCanvas.transform.SetParent(root.transform, false);
+        view.PanelRoot = panelCanvas.gameObject;
+
+        // Full-screen catcher behind the panel: clicking it closes the panel
+        var outside = RuntimeUI.CreatePanel(panelCanvas.transform, "Outside", Theme.PartyOutsideColor);
+        RuntimeUI.Stretch(outside);
+        view.OutsideButton = outside.gameObject.AddComponent<Button>();
+        view.OutsideButton.transition = Selectable.Transition.None;
+
+        float margin = Theme.PartyPanelMargin;
+        var panel = RuntimeUI.CreatePanel(outside, "Panel", Theme.PartyPanelColor, Theme.PartyPanelSprite);
+        panel.anchorMin = new Vector2(0f, 0f);
+        panel.anchorMax = new Vector2(0f, 1f);
+        panel.pivot = new Vector2(0f, 0.5f);
+        panel.sizeDelta = new Vector2(Theme.PartyPanelWidth, -margin * 2f);
+        panel.anchoredPosition = new Vector2(margin, 0f);
+        // Swallow clicks on the panel itself so they don't count as "outside"
+        panel.gameObject.AddComponent<Button>().transition = Selectable.Transition.None;
+        view.Panel = panel;
+
+        var cards = RuntimeUI.CreatePanel(panel, "Cards", Color.clear);
+        RuntimeUI.Stretch(cards);
+        cards.GetComponent<Image>().raycastTarget = false;
+        var layout = cards.gameObject.AddComponent<VerticalLayoutGroup>();
+        int pad = (int)Theme.PartyCardPadding;
+        layout.padding = new RectOffset(pad, pad, pad, pad);
+        layout.spacing = Theme.PartyCardSpacing;
+        layout.childAlignment = TextAnchor.UpperCenter;
+        layout.childControlWidth = true;
+        layout.childControlHeight = true;
+        layout.childForceExpandWidth = true;
+        layout.childForceExpandHeight = false;
+        view.CardList = cards;
+        return root;
+    }
+
+    private static TMP_Text PartyText(RectTransform parent, string name, float size, Vector2 aMin, Vector2 aMax, Vector2 oMin, Vector2 oMax, bool autoSize, bool raycast)
+    {
+        var text = RuntimeUI.CreateText(parent, name, size, TextAlignmentOptions.TopLeft);
+        text.name = name;
+        text.raycastTarget = raycast; // reel texts need it for their hover tooltips
+        text.richText = true;
+        text.overflowMode = TextOverflowModes.Overflow;
+        if (Theme.PartyFont != null) text.font = Theme.PartyFont;
+        if (autoSize)
+        {
+            text.enableAutoSizing = true;
+            text.fontSizeMax = size;
+            text.fontSizeMin = Theme.PartyReelMinSize;
+        }
+        var rt = text.rectTransform;
+        rt.anchorMin = aMin;
+        rt.anchorMax = aMax;
+        rt.offsetMin = oMin;
+        rt.offsetMax = oMax;
+        return text;
+    }
+
+    private static GameObject BuildPartyCard()
+    {
+        float pad = Theme.PartyCardPadding;
+        var frame = Theme.PartyCardSprite != null ? Theme.PartyCardSprite : Theme.CardSprite;
+        var card = RuntimeUI.CreatePanel(null, "PartyCard", Theme.PartyCardColor, frame);
+        var view = card.gameObject.AddComponent<PartyCardView>();
+        view.Layout = card.gameObject.AddComponent<LayoutElement>();
+        view.Background = card.GetComponent<Image>();
+
+        var portraitRt = RuntimeUI.CreatePanel(card, "Portrait", Color.white);
+        portraitRt.anchorMin = new Vector2(0f, 0f);
+        portraitRt.anchorMax = new Vector2(0f, 1f);
+        portraitRt.pivot = new Vector2(0f, 0.5f);
+        portraitRt.anchoredPosition = new Vector2(pad, 0f);
+        portraitRt.sizeDelta = new Vector2(Theme.PartyPortraitWidth, -pad * 2f);
+        view.Portrait = portraitRt.GetComponent<Image>();
+        view.Portrait.type = Image.Type.Simple;
+        view.Portrait.preserveAspect = Theme.PickerPortraitPreserveAspect;
+        view.Portrait.raycastTarget = false;
+
+        float left = pad * 2f + Theme.PartyPortraitWidth;
+
+        // HP and weapon on a strip across the bottom of the portrait
+        var strip = RuntimeUI.CreatePanel(portraitRt, "InfoStrip", Theme.PickerLabelStripColor);
+        strip.anchorMin = Vector2.zero;
+        strip.anchorMax = new Vector2(1f, 0f);
+        strip.pivot = new Vector2(0.5f, 0f);
+        strip.offsetMin = Vector2.zero;
+        strip.offsetMax = new Vector2(0f, Theme.PartyPortraitStripHeight);
+        strip.GetComponent<Image>().raycastTarget = false;
+        var stripText = RuntimeUI.CreateText(strip, "HP", Theme.PartyStatSize, TextAlignmentOptions.Center, Theme.TextColor);
+        stripText.name = "StripText";
+        stripText.richText = true;
+        if (Theme.PartyFont != null) stripText.font = Theme.PartyFont;
+        // Shrinks to fit rather than truncating, so HP and weapon are always fully visible
+        stripText.enableAutoSizing = true;
+        stripText.fontSizeMax = Theme.PartyStatSize;
+        stripText.fontSizeMin = 8f;
+        stripText.overflowMode = TextOverflowModes.Overflow;
+        RuntimeUI.Stretch(stripText.rectTransform);
+        stripText.rectTransform.offsetMin = new Vector2(4f, 2f);
+        stripText.rectTransform.offsetMax = new Vector2(-4f, -2f);
+        view.StripText = stripText;
+
+        float headerHeight = Theme.PartyNameSize + Theme.PartyStatSize + 16f;
+        float cardWidth = Theme.PartyPanelWidth - pad * 2f;
+        float rightWidth = cardWidth - left - pad;
+        const float gap = 6f;
+        float icon = Theme.PartyItemIconSize;
+        float itemsWidth = icon * 3f + gap * 2f;
+        float reelWidth = (rightWidth - itemsWidth - pad) / 2f;
+        float top = -pad - headerHeight;
+
+        view.Header = PartyText(card, "Header", Theme.PartyStatSize, new Vector2(0f, 1f), new Vector2(1f, 1f),
+            new Vector2(left, top), new Vector2(-pad, -pad), false, false);
+        // Elements, modifiers and items: three columns under the header
+        view.Elements = PartyText(card, "Elements", Theme.PartyReelSize, new Vector2(0f, 0f), new Vector2(0f, 1f),
+            new Vector2(left, pad), new Vector2(left + reelWidth, top), true, true);
+        view.Modifiers = PartyText(card, "Modifiers", Theme.PartyReelSize, new Vector2(0f, 0f), new Vector2(0f, 1f),
+            new Vector2(left + reelWidth, pad), new Vector2(left + reelWidth * 2f, top), true, true);
+
+        // Items: icon-only 3x3 grid (names and details come from tooltips)
+        var list = RuntimeUI.CreatePanel(card, "Items", Color.clear);
+        list.anchorMin = new Vector2(0f, 0f);
+        list.anchorMax = new Vector2(0f, 1f);
+        list.pivot = new Vector2(0f, 1f);
+        list.offsetMin = new Vector2(left + rightWidth - itemsWidth, pad);
+        list.offsetMax = new Vector2(left + rightWidth, top);
+        list.GetComponent<Image>().raycastTarget = false;
+        var grid = list.gameObject.AddComponent<GridLayoutGroup>();
+        grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+        grid.constraintCount = 3;
+        grid.spacing = new Vector2(gap, gap);
+        grid.cellSize = new Vector2(icon, icon);
+        grid.startCorner = GridLayoutGroup.Corner.UpperLeft;
+        grid.childAlignment = TextAnchor.UpperLeft;
+        view.ItemsGrid = list;
+        return card.gameObject;
+    }
+
+    private static GameObject BuildPartyItemCell()
+    {
+        float size = Theme.PartyItemIconSize;
+        var holder = RuntimeUI.CreatePanel(null, "PartyItemCell", Color.white);
+        holder.sizeDelta = new Vector2(size, size);
+        var view = holder.gameObject.AddComponent<PartyItemCellView>();
+        view.Frame = holder.GetComponent<Image>();
+
+        var icon = RuntimeUI.CreatePanel(holder, "Icon", Color.white);
+        RuntimeUI.Stretch(icon);
+        icon.offsetMin = new Vector2(3f, 3f);
+        icon.offsetMax = new Vector2(-3f, -3f);
+        view.Icon = icon.GetComponent<Image>();
+        view.Icon.preserveAspect = true;
+        view.Icon.raycastTarget = false;
+
+        view.Letter = RuntimeUI.CreateText(icon, "A", size * 0.5f, TextAlignmentOptions.Center);
+        view.Letter.name = "Letter";
+        RuntimeUI.Stretch(view.Letter.rectTransform);
+
+        view.Count = RuntimeUI.CreateText(holder, "x2", size * 0.4f, TextAlignmentOptions.BottomRight);
+        view.Count.name = "Count";
+        RuntimeUI.Stretch(view.Count.rectTransform);
+        view.Count.rectTransform.offsetMax = new Vector2(-2f, 0f);
+        view.Count.fontStyle = FontStyles.Bold;
+        return holder.gameObject;
+    }
+
+    // ---------- Reward target picker (Game scene) ----------
+
+    [MenuItem("Tools/UI/Reward Target Picker/Build")]
+    private static void BuildPicker() => Picker(false);
+
+    [MenuItem("Tools/UI/Reward Target Picker/Rebuild (overwrite)")]
+    private static void RebuildPicker() => Picker(true);
+
+    private static void Picker(bool overwrite)
+    {
+        var host = Object.FindFirstObjectByType<RewardTargetPicker>(FindObjectsInactive.Include);
+        var old = host != null ? host.transform.Find("RewardTargetCanvas") : null;
+        if (!PrepareRebuild(old != null ? old.gameObject : null, "Reward Target Picker", overwrite)) return;
+
+        if (host == null)
+        {
+            host = new GameObject("RewardTargetPicker").AddComponent<RewardTargetPicker>();
+            Undo.RegisterCreatedObjectUndo(host.gameObject, "Build Reward Target Picker");
+        }
+        EnsureEventSystem();
+
+        host.CardPrefab = EnsurePrefab<PickerCardView>("PickerCard", overwrite, BuildPickerCard);
+        host.FallenColor = Theme.PickerFallenColor;
+        host.EmptyPortraitColor = Theme.CardColor;
+
+        var canvas = RuntimeUI.CreateCanvas("RewardTargetCanvas", 60);
+        canvas.transform.SetParent(host.transform, false);
+        Undo.RegisterCreatedObjectUndo(canvas.gameObject, "Build Reward Target Picker");
+        host.Panel = canvas.gameObject;
+
+        var dim = RuntimeUI.CreatePanel(canvas.transform, "Dim", Theme.PickerBackgroundColor, Theme.PickerBackgroundSprite);
+        RuntimeUI.Stretch(dim);
+
+        host.Title = RuntimeUI.CreateText(dim, "", Theme.PickerTitleSize, TextAlignmentOptions.Center);
+        host.Title.name = "Title";
+        RuntimeUI.Anchor(host.Title.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -60f), new Vector2(1300f, 140f));
+
+        var list = RuntimeUI.CreatePanel(dim, "PartyList", Color.clear);
+        list.GetComponent<Image>().raycastTarget = false;
+        RuntimeUI.Anchor(list, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1700f, Theme.PickerCardSize.y + 40f));
+        list.pivot = new Vector2(0.5f, 0.5f);
+        var layout = list.gameObject.AddComponent<HorizontalLayoutGroup>();
+        layout.spacing = Theme.PickerCardSpacing;
+        layout.childAlignment = TextAnchor.MiddleCenter;
+        layout.childControlWidth = false;
+        layout.childControlHeight = false;
+        host.List = list;
+
+        host.BackButton = BottomButton(dim, "Back", new Vector2(320f, 80f), 0f, Theme.CancelButtonColor, 36f, UISound.Back);
+        ((RectTransform)host.BackButton.transform).anchoredPosition = new Vector2(0f, 60f);
+
+        canvas.gameObject.SetActive(false);
+        EditorUtility.SetDirty(host);
+        Finish(host.gameObject);
+    }
+
+    private static GameObject BuildPickerCard()
+    {
+        var frameSprite = Theme.PickerCardFrameSprite != null ? Theme.PickerCardFrameSprite : Theme.CardSprite;
+        var button = RuntimeUI.CreateButton(null, "Picker", Theme.PickerCardSize, Theme.PickerCardColor, 34f, frameSprite, UISound.Select);
+        button.name = "PickerCard";
+        var view = button.gameObject.AddComponent<PickerCardView>();
+        view.Button = button;
+        Object.DestroyImmediate(button.GetComponentInChildren<TMP_Text>().gameObject); // default label, replaced below
+
+        var portraitRt = RuntimeUI.CreatePanel(button.transform, "Portrait", Color.white);
+        RuntimeUI.Stretch(portraitRt);
+        view.Portrait = portraitRt.GetComponent<Image>();
+        view.Portrait.type = Image.Type.Simple;
+        view.Portrait.preserveAspect = Theme.PickerPortraitPreserveAspect;
+        button.targetGraphic = view.Portrait;
+
+        var strip = RuntimeUI.CreatePanel(button.transform, "LabelStrip", Theme.PickerLabelStripColor);
+        strip.anchorMin = Vector2.zero;
+        strip.anchorMax = new Vector2(1f, 0f);
+        strip.pivot = new Vector2(0.5f, 0f);
+        strip.offsetMin = Vector2.zero;
+        strip.offsetMax = new Vector2(0f, Theme.PickerLabelStripHeight);
+        strip.GetComponent<Image>().raycastTarget = false;
+
+        view.Label = RuntimeUI.CreateText(strip, "Name", Theme.PickerNameSize, TextAlignmentOptions.Center, Theme.PickerNameColor);
+        view.Label.name = "Label";
+        RuntimeUI.Stretch(view.Label.rectTransform);
+        return button.gameObject;
+    }
+
     // ---------- Helpers ----------
 
     // Returns false if the build should stop. Create-only unless overwrite is confirmed.
@@ -470,13 +787,13 @@ public static class UIBuilder
         return true;
     }
 
-    private static T EnsurePrefab<T>(string name, bool overwrite, System.Func<GameObject> build) where T : Component
+    private static T EnsurePrefab<T>(string name, bool overwrite, System.Func<GameObject> build, string dir = PrefabDir) where T : Component
     {
-        string path = $"{PrefabDir}/{name}.prefab";
+        string path = $"{dir}/{name}.prefab";
         var existing = AssetDatabase.LoadAssetAtPath<GameObject>(path);
         if (existing != null && !overwrite) return existing.GetComponent<T>();
 
-        Directory.CreateDirectory(PrefabDir);
+        Directory.CreateDirectory(dir);
         var temp = build();
         var saved = PrefabUtility.SaveAsPrefabAsset(temp, path);
         Object.DestroyImmediate(temp);

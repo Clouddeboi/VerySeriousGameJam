@@ -15,7 +15,7 @@ public abstract class OptionRoomUI : MonoBehaviour
     private RectTransform list;
     private System.Action onClosed;
 
-    protected RewardTargetPicker Picker { get; } = new RewardTargetPicker();
+    protected RewardTargetPicker Picker => RewardTargetPicker.Instance;
 
     protected void Show(string title, string subtitle, System.Action onDone)
     {

@@ -10,13 +10,11 @@ public class RewardSystem : MonoBehaviour
     public SlotMachineSystem SlotMachine;
     public RewardChoiceUI ChoiceUI;
 
-    private readonly RewardTargetPicker targetPicker = new RewardTargetPicker();
-
     public void ChooseTarget(RewardData reward, Action<PartyMember> picked, Action cancelled = null)
-        => targetPicker.Open(reward, picked, cancelled);
+        => RewardTargetPicker.Instance.Open(reward, picked, cancelled);
 
     public void ChooseTarget(string rewardName, Action<PartyMember> picked, Action cancelled, Func<PartyMember, bool> canReceive, bool deadOnly = false)
-        => targetPicker.Open(rewardName, picked, cancelled, canReceive, deadOnly);
+        => RewardTargetPicker.Instance.Open(rewardName, picked, cancelled, canReceive, deadOnly);
 
     public List<RewardData> GenerateChoices(int count = 3)
     {

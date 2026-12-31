@@ -5,22 +5,47 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Top-left "Party" button and the panel of party member cards.
-// Created automatically at startup, so no scene setup is needed. It only needs to be a
-// MonoBehaviour for the hotkeys and the cheap refresh while the panel is open.
+// Top-left "Party" button and the panel of party member cards. Persistent across scenes: a bootstrap
+// instantiates the Resources/UI/PartyPanel prefab (built with Tools > UI > Party Panel > Build).
+// Layout is all in the prefab; this fills the cards and handles the hotkeys and cheap refresh.
 public class PartyPanel : MonoBehaviour
 {
     private const float RefreshInterval = 0.2f;
 
-    private static UITheme Theme => UITheme.Instance;
+    [Header("Scene references")]
+    public GameObject ButtonRoot;
+    public Button OpenButton;
+    public RectTransform ButtonRect;
+    public GameObject PanelRoot;
+    public Button OutsideButton;
+    public RectTransform Panel;
+    public RectTransform CardList;
+    public PartyCardView CardPrefab;
+    public PartyItemCellView ItemCellPrefab;
 
-    private GameObject buttonRoot;
-    private GameObject panelRoot;
-    private RectTransform panel;
-    private RectTransform cardList;
+    [Header("Behaviour")]
+    public KeyCode Key = KeyCode.Tab;
+    [Tooltip("Off: the button stays where you placed it in the prefab. On: it follows the gold counter")]
+    public bool FollowGoldCounter = false;
+    [Tooltip("Gap between the gold counter and the Party button (only used when Follow Gold Counter is on)")]
+    public float ButtonGap = 10f;
+    public float CardPadding = 10f;
+    public float CardSpacing = 12f;
+    public float PanelMargin = 20f;
+
+    [Header("Card text and colours")]
+    public float NameSize = 30f;
+    public float StatSize = 22f;
+    public Color TextColor = Color.white;
+    public Color DeadTextColor = new Color(0.6f, 0.6f, 0.6f, 1f);
+    public Color CardColor = new Color(0.16f, 0.16f, 0.2f, 1f);
+    public Color DeadCardColor = new Color(0.25f, 0.1f, 0.1f, 1f);
+    public Color FallenPortraitColor = new Color(0.3f, 0.3f, 0.3f, 1f);
+    public Color GainColor = new Color(0.35f, 0.85f, 0.4f, 1f);
+    public Color LossColor = new Color(0.9f, 0.3f, 0.3f, 1f);
+
     private SlotMachineSystem slots;
     private GoldDisplayUI gold;
-    private RectTransform buttonRect;
     private Canvas buttonCanvas;
     private string lastSignature;
     private float nextRefresh;
@@ -30,22 +55,36 @@ public class PartyPanel : MonoBehaviour
     private static void Bootstrap()
     {
         if (FindFirstObjectByType<PartyPanel>() != null) return;
-        var go = new GameObject("PartyPanel");
-        DontDestroyOnLoad(go);
-        go.AddComponent<PartyPanel>();
+        var prefab = Resources.Load<PartyPanel>("UI/PartyPanel");
+        if (prefab == null)
+        {
+            Debug.LogWarning("[PartyPanel] Prefab missing. Run Tools > UI > Party Panel > Build.");
+            return;
+        }
+        var instance = Instantiate(prefab);
+        instance.name = "PartyPanel";
+        DontDestroyOnLoad(instance.gameObject);
     }
 
     private static bool PartyExists =>
         PartyManager.Instance != null && PartyManager.Instance.ActiveMembers.Count > 0;
 
-    private bool IsOpen => panelRoot != null && panelRoot.activeSelf;
+    private bool IsOpen => PanelRoot.activeSelf;
+
+    private void Awake()
+    {
+        buttonCanvas = ButtonRoot.GetComponent<Canvas>();
+        ButtonRoot.SetActive(false);
+        PanelRoot.SetActive(false);
+        OpenButton.onClick.AddListener(Toggle);
+        OutsideButton.onClick.AddListener(Close);
+    }
 
     private void Update()
     {
         bool exists = PartyExists;
-        if (exists && buttonRoot == null) BuildButton();
-        if (buttonRoot != null && buttonRoot.activeSelf != exists) buttonRoot.SetActive(exists);
-        if (exists && buttonRect != null) PlaceButton();
+        if (ButtonRoot.activeSelf != exists) ButtonRoot.SetActive(exists);
+        if (exists && FollowGoldCounter) PlaceButton();
 
         if (!exists)
         {
@@ -54,7 +93,7 @@ public class PartyPanel : MonoBehaviour
         }
 
         if (JournalUI.IsOpen) return;
-        if (Input.GetKeyDown(Theme.PartyPanelKey)) Toggle();
+        if (Input.GetKeyDown(Key)) Toggle();
         else if (IsOpen && Input.GetKeyDown(KeyCode.Escape)) Close();
 
         if (IsOpen && Time.unscaledTime >= nextRefresh)
@@ -72,15 +111,11 @@ public class PartyPanel : MonoBehaviour
 
     private void Open()
     {
-        if (panelRoot == null) BuildPanel();
-        panelRoot.SetActive(true);
+        PanelRoot.SetActive(true);
         Refresh(true);
     }
 
-    private void Close()
-    {
-        if (panelRoot != null) panelRoot.SetActive(false);
-    }
+    private void Close() => PanelRoot.SetActive(false);
 
     // ---------- Cards ----------
 
@@ -102,12 +137,12 @@ public class PartyPanel : MonoBehaviour
         if (!force && sig == lastSignature) return;
         lastSignature = sig;
 
-        foreach (Transform child in cardList) Destroy(child.gameObject);
+        foreach (Transform child in CardList) Destroy(child.gameObject);
 
         Canvas.ForceUpdateCanvases();
-        float available = panel.rect.height - Theme.PartyCardPadding * 2f;
-        if (available <= 1f) available = 1080f - Theme.PartyPanelMargin * 3f - Theme.PartyButtonSize.y;
-        float cardHeight = (available - Theme.PartyCardSpacing * (PartyManager.MaxPartySize - 1)) / PartyManager.MaxPartySize;
+        float available = Panel.rect.height - CardPadding * 2f;
+        if (available <= 1f) available = 1080f - PanelMargin * 3f - ButtonRect.sizeDelta.y;
+        float cardHeight = (available - CardSpacing * (PartyManager.MaxPartySize - 1)) / PartyManager.MaxPartySize;
 
         foreach (var card in cards) BuildCard(card, cardHeight);
     }
@@ -130,10 +165,10 @@ public class PartyPanel : MonoBehaviour
 
         var data = new CardData { Character = c, Dead = dead };
         string role = c.Role != null ? c.Role.RoleName : "-";
-        string dim = dead ? ColorUtility.ToHtmlStringRGB(Theme.PartyDeadTextColor) : ColorUtility.ToHtmlStringRGB(Theme.TextColor);
+        string dim = dead ? ColorUtility.ToHtmlStringRGB(DeadTextColor) : ColorUtility.ToHtmlStringRGB(TextColor);
 
-        data.Header = $"<color=#{dim}><b><size={Theme.PartyNameSize:0}>{c.CharacterName}</size></b>  <size={Theme.PartyStatSize:0}>{role}{(dead ? "  <color=#E05050>FALLEN</color>" : "")}</size>\n" +
-                      $"<size={Theme.PartyStatSize:0}>Damage x{ItemEffects.DamageMultiplier(c):0.##}   Heal x{c.HealMultiplier:0.##}   Defense {ItemEffects.Defense(c) * 100f:0.#}%</size></color>";
+        data.Header = $"<color=#{dim}><b><size={NameSize:0}>{c.CharacterName}</size></b>  <size={StatSize:0}>{role}{(dead ? "  <color=#E05050>FALLEN</color>" : "")}</size>\n" +
+                      $"<size={StatSize:0}>Damage x{ItemEffects.DamageMultiplier(c):0.##}   Heal x{c.HealMultiplier:0.##}   Defense {ItemEffects.Defense(c) * 100f:0.#}%</size></color>";
 
         var weaponLock = c.WeaponLock != null ? c.WeaponLock : state?.LockedWeapon;
         var elementTable = new StringBuilder();
@@ -168,17 +203,17 @@ public class PartyPanel : MonoBehaviour
         return data;
     }
 
-    private static string ReelText(WeaponReelConfig cfg, float[] saved, string sep, StringBuilder table = null)
+    private string ReelText(WeaponReelConfig cfg, float[] saved, string sep, StringBuilder table = null)
         => cfg == null ? "-" : ReelText(cfg.Entries, saved, s => s != null ? s.DisplayName : "?", sep, table);
 
-    private static string ReelText(ElementReelConfig cfg, float[] saved, string sep, StringBuilder table = null)
+    private string ReelText(ElementReelConfig cfg, float[] saved, string sep, StringBuilder table = null)
         => cfg == null ? "-" : ReelText(cfg.Entries, saved, s => s != null ? s.DisplayName : "?", sep, table);
 
-    private static string ReelText(ModifierReelConfig cfg, float[] saved, string sep, StringBuilder table = null)
+    private string ReelText(ModifierReelConfig cfg, float[] saved, string sep, StringBuilder table = null)
         => cfg == null ? "-" : ReelText(cfg.Entries, saved, s => s != null ? s.DisplayName : "?", sep, table);
 
     // table (optional) receives "Name base +X%" lines: the starting weight and the change gained during the run
-    private static string ReelText<T>(WeightedEntry<T>[] entries, float[] saved, Func<T, string> name, string sep, StringBuilder table = null)
+    private string ReelText<T>(WeightedEntry<T>[] entries, float[] saved, Func<T, string> name, string sep, StringBuilder table = null)
     {
         if (entries == null || entries.Length == 0) return "-";
         var reel = new Reel<T>(entries);
@@ -198,7 +233,7 @@ public class PartyPanel : MonoBehaviour
                 if (!Mathf.Approximately(w, b))
                 {
                     string delta = $"{w - b:+0.##;-0.##}%";
-                    var c = w > b ? Theme.PartyGainColor : Theme.PartyLossColor;
+                    var c = w > b ? GainColor : LossColor;
                     table.Append($" <color=#{ColorUtility.ToHtmlStringRGB(c)}>{delta}</color>");
                 }
             }
@@ -207,31 +242,6 @@ public class PartyPanel : MonoBehaviour
             sb.Append($"{name(reel.SymbolAt(i))} {w / total * 100f:0.#}%");
         }
         return sb.Length > 0 ? sb.ToString() : "-";
-    }
-
-    private static void AddText(RectTransform parent, string content, float size, Vector2 anchorMin, Vector2 anchorMax, Vector2 offsetMin, Vector2 offsetMax, bool autoSize = false, Func<TooltipData> tooltip = null)
-    {
-        var text = RuntimeUI.CreateText(parent, content, size, TextAlignmentOptions.TopLeft);
-        // TMP text does not raycast, so hover needs the text itself to, tooltip texts opt in
-        if (tooltip != null)
-        {
-            text.raycastTarget = true;
-            TooltipTarget.Attach(text.gameObject, tooltip);
-        }
-        text.richText = true;
-        text.overflowMode = TextOverflowModes.Overflow;
-        if (Theme.PartyFont != null) text.font = Theme.PartyFont;
-        if (autoSize)
-        {
-            text.enableAutoSizing = true;
-            text.fontSizeMax = size;
-            text.fontSizeMin = Theme.PartyReelMinSize;
-        }
-        var rt = text.rectTransform;
-        rt.anchorMin = anchorMin;
-        rt.anchorMax = anchorMax;
-        rt.offsetMin = offsetMin;
-        rt.offsetMax = offsetMax;
     }
 
     private static TooltipData ReelTip(string title, string table) => new TooltipData
@@ -243,144 +253,38 @@ public class PartyPanel : MonoBehaviour
 
     private void BuildCard(CardData data, float height)
     {
-        float pad = Theme.PartyCardPadding;
-        var frame = Theme.PartyCardSprite != null ? Theme.PartyCardSprite : Theme.CardSprite;
-        var card = RuntimeUI.CreatePanel(cardList, data.Character.CharacterName + "Card",
-            data.Dead ? Theme.PartyDeadCardColor : Theme.PartyCardColor, frame);
-        card.gameObject.AddComponent<LayoutElement>().preferredHeight = height;
+        var card = Instantiate(CardPrefab, CardList);
+        card.name = data.Character.CharacterName + "Card";
+        card.Layout.preferredHeight = height;
+        card.Background.color = data.Dead ? DeadCardColor : CardColor;
 
         // Portrait (reuses the reward card portrait; no fallback to the battle sprite)
         var sprite = data.Character.RewardCardPortrait;
         if (sprite == null && warnedMissingPortrait.Add(data.Character))
             Debug.LogWarning($"[PartyPanel] {data.Character.CharacterName} has no RewardCardPortrait assigned.");
+        card.Portrait.sprite = sprite;
+        card.Portrait.color = data.Dead ? FallenPortraitColor : (sprite != null ? Color.white : CardColor);
 
-        var portraitRt = RuntimeUI.CreatePanel(card, "Portrait", data.Dead ? Theme.PickerFallenColor : (sprite != null ? Color.white : Theme.CardColor));
-        portraitRt.anchorMin = new Vector2(0f, 0f);
-        portraitRt.anchorMax = new Vector2(0f, 1f);
-        portraitRt.pivot = new Vector2(0f, 0.5f);
-        portraitRt.anchoredPosition = new Vector2(pad, 0f);
-        portraitRt.sizeDelta = new Vector2(Theme.PartyPortraitWidth, -pad * 2f);
-        var portrait = portraitRt.GetComponent<Image>();
-        portrait.sprite = sprite;
-        portrait.type = Image.Type.Simple;
-        portrait.preserveAspect = Theme.PickerPortraitPreserveAspect;
-        portrait.raycastTarget = false;
+        card.StripText.text = data.PortraitText;
+        card.StripText.color = data.Dead ? DeadTextColor : TextColor;
+        card.Header.text = data.Header;
+        card.Elements.text = data.Elements;
+        card.Modifiers.text = data.Modifiers;
+        TooltipTarget.Attach(card.Elements.gameObject, () => ReelTip("Element Weights", data.ElementTable));
+        TooltipTarget.Attach(card.Modifiers.gameObject, () => ReelTip("Modifier Weights", data.ModifierTable));
 
-        float left = pad * 2f + Theme.PartyPortraitWidth;
-
-        // HP and weapon on a strip across the bottom of the portrait
-        var strip = RuntimeUI.CreatePanel(portraitRt, "InfoStrip", Theme.PickerLabelStripColor);
-        strip.anchorMin = Vector2.zero;
-        strip.anchorMax = new Vector2(1f, 0f);
-        strip.pivot = new Vector2(0.5f, 0f);
-        strip.offsetMin = Vector2.zero;
-        strip.offsetMax = new Vector2(0f, Theme.PartyPortraitStripHeight);
-        strip.GetComponent<Image>().raycastTarget = false;
-        var stripText = RuntimeUI.CreateText(strip, data.PortraitText, Theme.PartyStatSize, TextAlignmentOptions.Center, data.Dead ? Theme.PartyDeadTextColor : Theme.TextColor);
-        stripText.richText = true;
-        if (Theme.PartyFont != null) stripText.font = Theme.PartyFont;
-        // Shrinks to fit rather than truncating, so HP and weapon are always fully visible
-        stripText.enableAutoSizing = true;
-        stripText.fontSizeMax = Theme.PartyStatSize;
-        stripText.fontSizeMin = 8f;
-        stripText.overflowMode = TextOverflowModes.Overflow;
-        RuntimeUI.Stretch(stripText.rectTransform);
-        stripText.rectTransform.offsetMin = new Vector2(4f, 2f);
-        stripText.rectTransform.offsetMax = new Vector2(-4f, -2f);
-
-        float headerHeight = Theme.PartyNameSize + Theme.PartyStatSize + 16f;
-        float cardWidth = Theme.PartyPanelWidth - Theme.PartyCardPadding * 2f;
-        float rightWidth = cardWidth - left - pad;
-        const float gap = 6f;
-        float icon = Theme.PartyItemIconSize;
-        float itemsWidth = icon * 3f + gap * 2f;
-        float reelWidth = (rightWidth - itemsWidth - pad) / 2f;
-        float top = -pad - headerHeight;
-
-        AddText(card, data.Header, Theme.PartyStatSize, new Vector2(0f, 1f), new Vector2(1f, 1f),
-            new Vector2(left, top), new Vector2(-pad, -pad));
-        // Elements, modifiers and items: three columns under the header
-        AddText(card, data.Elements, Theme.PartyReelSize, new Vector2(0f, 0f), new Vector2(0f, 1f),
-            new Vector2(left, pad), new Vector2(left + reelWidth, top), true, () => ReelTip("Element Weights", data.ElementTable));
-        AddText(card, data.Modifiers, Theme.PartyReelSize, new Vector2(0f, 0f), new Vector2(0f, 1f),
-            new Vector2(left + reelWidth, pad), new Vector2(left + reelWidth * 2f, top), true, () => ReelTip("Modifier Weights", data.ModifierTable));
-
-        // Items: icon-only 3x3 grid (names and details come from tooltips)
-        var list = RuntimeUI.CreatePanel(card, "Items", Color.clear);
-        list.anchorMin = new Vector2(0f, 0f);
-        list.anchorMax = new Vector2(0f, 1f);
-        list.pivot = new Vector2(0f, 1f);
-        list.offsetMin = new Vector2(left + rightWidth - itemsWidth, pad);
-        list.offsetMax = new Vector2(left + rightWidth, top);
-        list.GetComponent<Image>().raycastTarget = false;
-        var grid = list.gameObject.AddComponent<GridLayoutGroup>();
-        grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
-        grid.constraintCount = 3;
-        grid.spacing = new Vector2(gap, gap);
-        grid.cellSize = new Vector2(icon, icon);
-        grid.startCorner = GridLayoutGroup.Corner.UpperLeft;
-        grid.childAlignment = TextAnchor.UpperLeft;
-
-        foreach (var pair in data.Items) BuildItemCell(list, pair.Key, pair.Value);
+        foreach (var pair in data.Items)
+            Instantiate(ItemCellPrefab, card.ItemsGrid).Setup(pair.Key, pair.Value, UITheme.Instance.GetRarityColor(pair.Key.Rarity));
     }
 
-    // One grid entry: rarity-framed icon with its stack count
-    private void BuildItemCell(RectTransform grid, UniqueItemSO item, int count)
-    {
-        float size = Theme.PartyItemIconSize;
-        var holder = RuntimeUI.CreatePanel(grid, "Item_" + item.ItemName, Theme.GetRarityColor(item.Rarity));
-        TooltipTarget.Attach(holder.gameObject, item.BuildTooltip);
-
-        var icon = RuntimeUI.CreatePanel(holder, "Icon", item.Icon != null ? Color.white : new Color(0.1f, 0.1f, 0.1f, 1f));
-        RuntimeUI.Stretch(icon);
-        icon.offsetMin = new Vector2(3f, 3f);
-        icon.offsetMax = new Vector2(-3f, -3f);
-        var image = icon.GetComponent<Image>();
-        image.sprite = item.Icon;
-        image.preserveAspect = true;
-        image.raycastTarget = false;
-
-        if (item.Icon == null)
-        {
-            var letter = RuntimeUI.CreateText(icon, item.ItemName.Substring(0, 1), size * 0.5f, TextAlignmentOptions.Center);
-            RuntimeUI.Stretch(letter.rectTransform);
-        }
-
-        if (count > 1)
-        {
-            var label = RuntimeUI.CreateText(holder, $"x{count}", size * 0.4f, TextAlignmentOptions.BottomRight);
-            RuntimeUI.Stretch(label.rectTransform);
-            label.rectTransform.offsetMax = new Vector2(-2f, 0f);
-            label.fontStyle = FontStyles.Bold;
-        }
-    }
-
-    // ---------- Build ----------
-
-    private void BuildButton()
-    {
-        RuntimeUI.EnsureEventSystem();
-        var canvas = RuntimeUI.CreateCanvas("PartyButtonCanvas", 46);
-        canvas.transform.SetParent(transform, false);
-        buttonRoot = canvas.gameObject;
-
-        var button = RuntimeUI.CreateButton(canvas.transform, Theme.PartyButtonLabel, Theme.PartyButtonSize,
-            Theme.PartyButtonColor, Theme.PartyButtonFontSize, Theme.PartyButtonSprite, UISound.Click);
-        var rt = button.GetComponent<RectTransform>();
-        RuntimeUI.Anchor(rt, new Vector2(0f, 1f), Theme.PartyButtonOffset, Theme.PartyButtonSize);
-        button.onClick.AddListener(Toggle);
-        buttonRect = rt;
-        buttonCanvas = canvas;
-    }
-
-    // Sits directly under the gold counter; falls back to the theme offset if there isn't one
+    // Sits directly under the gold counter; stays at its saved position if there isn't one
     private void PlaceButton()
     {
         if (gold == null) gold = FindFirstObjectByType<GoldDisplayUI>();
         RectTransform target = null;
         if (gold != null)
             target = gold.GetComponent<RectTransform>() ?? (gold.GoldText != null ? gold.GoldText.rectTransform : null);
-        if (target == null) { buttonRect.anchoredPosition = Theme.PartyButtonOffset; return; }
+        if (target == null) return;
 
         var corners = new Vector3[4];
         target.GetWorldCorners(corners); // 0 = bottom-left
@@ -391,43 +295,6 @@ public class PartyPanel : MonoBehaviour
         var canvasRt = (RectTransform)buttonCanvas.transform;
         if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRt, screen, null, out var local)) return;
         var rect = canvasRt.rect;
-        buttonRect.anchoredPosition = new Vector2(local.x - rect.xMin, local.y - rect.yMax - Theme.PartyButtonGap);
-    }
-
-    private void BuildPanel()
-    {
-        var canvas = RuntimeUI.CreateCanvas("PartyPanelCanvas", 47);
-        canvas.transform.SetParent(transform, false);
-        panelRoot = canvas.gameObject;
-
-        // Full-screen catcher behind the panel: clicking it closes the panel
-        var outside = RuntimeUI.CreatePanel(canvas.transform, "Outside", Theme.PartyOutsideColor);
-        RuntimeUI.Stretch(outside);
-        var closeButton = outside.gameObject.AddComponent<Button>();
-        closeButton.transition = Selectable.Transition.None;
-        closeButton.onClick.AddListener(Close);
-
-        float margin = Theme.PartyPanelMargin;
-        panel = RuntimeUI.CreatePanel(outside, "Panel", Theme.PartyPanelColor, Theme.PartyPanelSprite);
-        panel.anchorMin = new Vector2(0f, 0f);
-        panel.anchorMax = new Vector2(0f, 1f);
-        panel.pivot = new Vector2(0f, 0.5f);
-        panel.sizeDelta = new Vector2(Theme.PartyPanelWidth, -margin * 2f);
-        panel.anchoredPosition = new Vector2(margin, 0f);
-        // Swallow clicks on the panel itself so they don't count as "outside"
-        panel.gameObject.AddComponent<Button>().transition = Selectable.Transition.None;
-
-        cardList = RuntimeUI.CreatePanel(panel, "Cards", Color.clear);
-        RuntimeUI.Stretch(cardList);
-        cardList.GetComponent<Image>().raycastTarget = false;
-        var layout = cardList.gameObject.AddComponent<VerticalLayoutGroup>();
-        float pad = Theme.PartyCardPadding;
-        layout.padding = new RectOffset((int)pad, (int)pad, (int)pad, (int)pad);
-        layout.spacing = Theme.PartyCardSpacing;
-        layout.childAlignment = TextAnchor.UpperCenter;
-        layout.childControlWidth = true;
-        layout.childControlHeight = true;
-        layout.childForceExpandWidth = true;
-        layout.childForceExpandHeight = false;
+        ButtonRect.anchoredPosition = new Vector2(local.x - rect.xMin, local.y - rect.yMax - ButtonGap);
     }
 }
