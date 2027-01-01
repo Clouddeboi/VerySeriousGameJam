@@ -769,6 +769,312 @@ public static class UIBuilder
         return button.gameObject;
     }
 
+    // ---------- Option rooms (Sacrifice / Blessing / Ambush) ----------
+
+    [MenuItem("Tools/UI/Option Rooms/Build")]
+    private static void BuildRooms() => OptionRooms(false);
+
+    [MenuItem("Tools/UI/Option Rooms/Rebuild (overwrite)")]
+    private static void RebuildRooms() => OptionRooms(true);
+
+    private static void OptionRooms(bool overwrite)
+    {
+        var roomSystem = Object.FindFirstObjectByType<RoomSystem>(FindObjectsInactive.Include);
+        if (roomSystem == null)
+        {
+            EditorUtility.DisplayDialog("Option Rooms", "Open the Game scene (needs a RoomSystem) first.", "OK");
+            return;
+        }
+        EnsureEventSystem();
+
+        var option = EnsurePrefab<CardView>("RoomOptionButton", overwrite,
+            () => BuildRoomButton("RoomOptionButton", Theme.RoomOptionButtonSize, Theme.RoomOptionColor, Theme.RoomOptionFontSize, "Option", UISound.Select));
+        var leave = EnsurePrefab<CardView>("RoomLeaveButton", overwrite,
+            () => BuildRoomButton("RoomLeaveButton", Theme.RoomLeaveButtonSize, Theme.RoomLeaveColor, Theme.RoomLeaveFontSize, Theme.RoomLeaveLabel, UISound.Back));
+        var ambushButton = EnsurePrefab<CardView>("AmbushButton", overwrite,
+            () => BuildRoomButton("AmbushButton", Theme.AmbushButtonSize, Theme.AmbushButtonColor, Theme.AmbushButtonFontSize, "Button", UISound.Select));
+
+        var sacrifice = RoomHost<SacrificeUI>(roomSystem, "SacrificeUI", overwrite, option, leave);
+        if (sacrifice != null) roomSystem.Sacrifice = sacrifice;
+        var blessing = RoomHost<BlessingUI>(roomSystem, "BlessingUI", overwrite, option, leave);
+        if (blessing != null) roomSystem.Blessing = blessing;
+        var ambush = RoomHost<AmbushUI>(roomSystem, "AmbushUI", overwrite, option, leave);
+        if (ambush != null)
+        {
+            roomSystem.Ambush = ambush;
+            ambush.ButtonPrefab = ambushButton;
+            EditorUtility.SetDirty(ambush);
+        }
+        EditorUtility.SetDirty(roomSystem);
+        UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(roomSystem.gameObject.scene);
+    }
+
+    // Returns null if the room already exists and nothing was rebuilt.
+    private static T RoomHost<T>(RoomSystem roomSystem, string name, bool overwrite, CardView option, CardView leave) where T : OptionRoomUI
+    {
+        var host = Object.FindFirstObjectByType<T>(FindObjectsInactive.Include);
+        var old = host != null ? host.transform.Find(name + "Canvas") : null;
+        if (!PrepareRebuild(old != null ? old.gameObject : null, name, overwrite)) return host;
+
+        if (host == null)
+        {
+            host = new GameObject(name).AddComponent<T>();
+            Undo.RegisterCreatedObjectUndo(host.gameObject, "Build " + name);
+        }
+
+        var canvas = RuntimeUI.CreateCanvas(name + "Canvas", 50);
+        canvas.transform.SetParent(host.transform, false);
+        Undo.RegisterCreatedObjectUndo(canvas.gameObject, "Build " + name);
+        host.Root = canvas.gameObject;
+        host.OptionPrefab = option;
+        host.LeavePrefab = leave;
+        host.SubtitleScale = Theme.RoomSubtitleScale;
+
+        var dim = RuntimeUI.CreatePanel(canvas.transform, "Dim", Theme.DimmerColor);
+        RuntimeUI.Stretch(dim);
+        var panel = RuntimeUI.CreatePanel(dim, "Panel", Theme.PanelColor, Theme.PanelSprite);
+        RuntimeUI.Anchor(panel, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1400f, 900f));
+
+        host.TitleText = RuntimeUI.CreateText(panel, "", Theme.RoomTitleSize, TextAlignmentOptions.Center);
+        host.TitleText.name = "Title";
+        RuntimeUI.Anchor(host.TitleText.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, Theme.RoomTitleTopOffset), Theme.RoomTitleSizeDelta);
+
+        var list = RuntimeUI.CreatePanel(panel, "Options", Color.clear);
+        list.GetComponent<Image>().raycastTarget = false;
+        RuntimeUI.Anchor(list, new Vector2(0.5f, 0.5f), Theme.RoomListOffset, Theme.RoomListSize);
+        var layout = list.gameObject.AddComponent<VerticalLayoutGroup>();
+        layout.spacing = Theme.RoomOptionSpacing;
+        layout.childAlignment = TextAnchor.UpperCenter;
+        layout.childControlWidth = false;
+        layout.childControlHeight = false;
+        host.OptionList = list;
+
+        if (host is AmbushUI ambush)
+        {
+            var coinRt = RuntimeUI.CreatePanel(panel, "Coin", Color.white);
+            RuntimeUI.Anchor(coinRt, new Vector2(0.5f, 0.5f), Theme.CoinOffset, Theme.CoinSize);
+            ambush.Coin = coinRt.GetComponent<Image>();
+            ambush.Coin.sprite = Theme.CoinHeadsSprite;
+            ambush.Coin.preserveAspect = true;
+            ambush.Coin.raycastTarget = false;
+
+            var row = RuntimeUI.CreatePanel(panel, "Buttons", Color.clear);
+            row.GetComponent<Image>().raycastTarget = false;
+            RuntimeUI.Anchor(row, new Vector2(0.5f, 0f), new Vector2(0f, Theme.AmbushButtonsBottomOffset), Vector2.zero);
+            var h = row.gameObject.AddComponent<HorizontalLayoutGroup>();
+            h.spacing = Theme.AmbushButtonSpacing;
+            h.childAlignment = TextAnchor.MiddleCenter;
+            h.childControlWidth = false;
+            h.childControlHeight = false;
+            var fitter = row.gameObject.AddComponent<ContentSizeFitter>();
+            fitter.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
+            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            ambush.ButtonRow = row;
+        }
+
+        canvas.gameObject.SetActive(false);
+        EditorUtility.SetDirty(host);
+        return host;
+    }
+
+    private static GameObject BuildRoomButton(string name, Vector2 size, Color color, float fontSize, string label, UISound sound)
+    {
+        var button = RuntimeUI.CreateButton(null, label, size, color, fontSize, null, sound);
+        button.name = name;
+        var view = button.gameObject.AddComponent<CardView>();
+        view.Button = button;
+        view.Background = button.GetComponent<Image>();
+        view.Label = button.GetComponentInChildren<TMP_Text>();
+        return button.gameObject;
+    }
+
+    // ---------- Tooltip and Journal (Resources prefabs) ----------
+
+    [MenuItem("Tools/UI/Tooltip/Build")]
+    private static void BuildTooltip() => ResourcePrefab<TooltipManager>("Tooltip", false, BuildTooltipRoot);
+
+    [MenuItem("Tools/UI/Tooltip/Rebuild (overwrite)")]
+    private static void RebuildTooltip() => ResourcePrefab<TooltipManager>("Tooltip", true, BuildTooltipRoot);
+
+    [MenuItem("Tools/UI/Journal/Build")]
+    private static void BuildJournal() => ResourcePrefab<JournalUI>("Journal", false, BuildJournalRoot);
+
+    [MenuItem("Tools/UI/Journal/Rebuild (overwrite)")]
+    private static void RebuildJournal() => ResourcePrefab<JournalUI>("Journal", true, BuildJournalRoot);
+
+    private static void ResourcePrefab<T>(string name, bool overwrite, System.Func<GameObject> build) where T : Component
+    {
+        string path = $"{ResourcesUIDir}/{name}.prefab";
+        var existing = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+        if (existing != null)
+        {
+            if (!overwrite)
+            {
+                EditorUtility.DisplayDialog("UI Builder", $"The {name} prefab already exists, so it was left untouched.\nUse Rebuild (overwrite) to replace it.", "OK");
+                Selection.activeObject = existing;
+                return;
+            }
+            if (!EditorUtility.DisplayDialog($"Rebuild {name}", $"This overwrites the {name} prefab and any edits you made to it. Continue?", "Rebuild", "Cancel"))
+                return;
+        }
+        var saved = EnsurePrefab<T>(name, true, build, ResourcesUIDir);
+        AssetDatabase.SaveAssets();
+        Selection.activeObject = saved.gameObject;
+    }
+
+    private static GameObject BuildTooltipRoot()
+    {
+        var root = new GameObject("Tooltip");
+        var view = root.AddComponent<TooltipManager>();
+        view.Delay = Theme.TooltipDelay;
+        view.Offset = Theme.TooltipOffset;
+        view.TitleColor = Theme.TooltipTitleColor;
+        view.ValuesColor = Theme.TooltipValuesColor;
+        view.DurationColor = Theme.TooltipDurationColor;
+        view.ConditionColor = Theme.TooltipConditionColor;
+        view.ConditionLabel = Theme.TooltipConditionLabel;
+
+        var canvas = RuntimeUI.CreateCanvas("TooltipCanvas", 500);
+        canvas.transform.SetParent(root.transform, false);
+        canvas.GetComponent<GraphicRaycaster>().enabled = false; // never blocks the pointer, so no flicker
+        view.Canvas = canvas;
+
+        var panel = RuntimeUI.CreatePanel(canvas.transform, "Tooltip", Theme.TooltipBackgroundColor, Theme.TooltipBackgroundSprite);
+        panel.GetComponent<Image>().raycastTarget = false;
+        panel.anchorMin = panel.anchorMax = Vector2.zero;
+        panel.pivot = new Vector2(0f, 1f);
+        panel.sizeDelta = new Vector2(Theme.TooltipWidth, 0f);
+        view.Panel = panel;
+
+        var layout = panel.gameObject.AddComponent<VerticalLayoutGroup>();
+        int pad = Mathf.RoundToInt(Theme.TooltipPadding);
+        layout.padding = new RectOffset(pad, pad, pad, pad);
+        layout.spacing = 6f;
+        layout.childControlWidth = true;
+        layout.childControlHeight = true;
+        layout.childForceExpandWidth = true;
+        layout.childForceExpandHeight = false;
+        panel.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+        var header = new GameObject("Header", typeof(RectTransform), typeof(HorizontalLayoutGroup)).GetComponent<RectTransform>();
+        header.SetParent(panel, false);
+        var hl = header.GetComponent<HorizontalLayoutGroup>();
+        hl.spacing = 8f;
+        hl.childAlignment = TextAnchor.MiddleLeft;
+        hl.childControlWidth = true;
+        hl.childControlHeight = true;
+        hl.childForceExpandWidth = false;
+        hl.childForceExpandHeight = false;
+
+        var iconRt = RuntimeUI.CreatePanel(header, "Icon", Color.white);
+        view.Icon = iconRt.GetComponent<Image>();
+        view.Icon.raycastTarget = false;
+        view.Icon.preserveAspect = true;
+        var le = iconRt.gameObject.AddComponent<LayoutElement>();
+        le.preferredWidth = le.preferredHeight = Theme.TooltipIconSize;
+
+        view.Title = RuntimeUI.CreateText(header, "Title", Theme.TooltipTitleSize, TextAlignmentOptions.MidlineLeft, Theme.TooltipTitleColor);
+        view.Title.name = "Title";
+        view.Title.fontStyle = FontStyles.Bold;
+        view.Title.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
+
+        view.Body = RuntimeUI.CreateText(panel, "Body", Theme.TooltipBodySize, TextAlignmentOptions.TopLeft);
+        view.Body.name = "Body";
+        view.Body.richText = true;
+        if (Theme.TooltipFont != null)
+        {
+            view.Title.font = Theme.TooltipFont;
+            view.Body.font = Theme.TooltipFont;
+        }
+
+        canvas.gameObject.SetActive(false);
+        return root;
+    }
+
+    private static readonly string[] JournalTabNames = { "Jackpots", "Rooms", "Elements", "Modifiers", "Items", "Buffs", "Debuffs", "Characters" };
+
+    private static GameObject BuildJournalRoot()
+    {
+        var root = new GameObject("JournalUI");
+        var view = root.AddComponent<JournalUI>();
+        view.TabColor = Theme.JournalTabColor;
+        view.TabActiveColor = Theme.JournalTabActiveColor;
+        view.CardColor = Theme.CardColor;
+        view.CardLockedColor = Theme.CardLockedColor;
+        view.CardLockedTextColor = Theme.CardLockedTextColor;
+        view.CardSprite = Theme.CardSprite;
+        view.UnknownText = Theme.JournalUnknownText;
+        view.CardSize = Theme.JournalCardSize;
+        view.CharacterCardSize = Theme.JournalCharacterCardSize;
+
+        var canvas = RuntimeUI.CreateCanvas("JournalCanvas", 500);
+        canvas.transform.SetParent(root.transform, false);
+        view.Root = canvas.gameObject;
+
+        var dim = RuntimeUI.CreatePanel(canvas.transform, "Dimmer", Theme.DimmerColor);
+        RuntimeUI.Stretch(dim);
+        var panel = RuntimeUI.CreatePanel(dim, "Panel", Theme.PanelColor, Theme.PanelSprite);
+        RuntimeUI.Anchor(panel, new Vector2(0.5f, 0.5f), Vector2.zero, Theme.JournalPanelSize);
+
+        float tabH = Theme.JournalTabHeight;
+        var tabs = RuntimeUI.CreatePanel(panel, "Tabs", Color.clear);
+        tabs.GetComponent<Image>().raycastTarget = false;
+        tabs.anchorMin = new Vector2(0f, 1f);
+        tabs.anchorMax = new Vector2(1f, 1f);
+        tabs.pivot = new Vector2(0.5f, 1f);
+        tabs.offsetMin = new Vector2(20f, -tabH - 20f);
+        tabs.offsetMax = new Vector2(-110f, -20f);
+        var row = tabs.gameObject.AddComponent<HorizontalLayoutGroup>();
+        row.spacing = 10f;
+        row.childControlWidth = row.childControlHeight = true;
+        row.childForceExpandWidth = row.childForceExpandHeight = true;
+
+        view.TabButtons = new Button[JournalTabNames.Length];
+        for (int i = 0; i < JournalTabNames.Length; i++)
+        {
+            var b = RuntimeUI.CreateButton(tabs, JournalTabNames[i], new Vector2(150f, tabH), Theme.JournalTabColor, 26f);
+            b.name = "Tab_" + JournalTabNames[i];
+            view.TabButtons[i] = b;
+        }
+
+        view.CloseButton = RuntimeUI.CreateButton(panel, "X", new Vector2(80f, tabH), Theme.CancelButtonColor, 30f);
+        view.CloseButton.name = "CloseButton";
+        RuntimeUI.Anchor((RectTransform)view.CloseButton.transform, new Vector2(1f, 1f), new Vector2(-20f, -20f), new Vector2(80f, tabH));
+
+        var viewport = RuntimeUI.CreatePanel(panel, "Viewport", new Color(0f, 0f, 0f, 0.01f));
+        viewport.anchorMin = Vector2.zero;
+        viewport.anchorMax = Vector2.one;
+        viewport.offsetMin = new Vector2(20f, 20f);
+        viewport.offsetMax = new Vector2(-20f, -tabH - 40f);
+        viewport.gameObject.AddComponent<RectMask2D>();
+
+        var contentGo = new GameObject("Content", typeof(RectTransform), typeof(GridLayoutGroup), typeof(ContentSizeFitter));
+        var content = contentGo.GetComponent<RectTransform>();
+        content.SetParent(viewport, false);
+        content.anchorMin = new Vector2(0f, 1f);
+        content.anchorMax = new Vector2(1f, 1f);
+        content.pivot = new Vector2(0.5f, 1f);
+        content.sizeDelta = Vector2.zero;
+        view.Content = content;
+
+        view.Grid = contentGo.GetComponent<GridLayoutGroup>();
+        view.Grid.spacing = new Vector2(20f, 20f);
+        view.Grid.padding = new RectOffset(10, 10, 10, 10);
+        view.Grid.childAlignment = TextAnchor.UpperCenter;
+        view.Grid.cellSize = Theme.JournalCardSize;
+        contentGo.GetComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+        view.Scroll = viewport.gameObject.AddComponent<ScrollRect>();
+        view.Scroll.content = content;
+        view.Scroll.viewport = viewport;
+        view.Scroll.horizontal = false;
+        view.Scroll.scrollSensitivity = 40f;
+        view.Scroll.movementType = ScrollRect.MovementType.Clamped;
+
+        canvas.gameObject.SetActive(false);
+        return root;
+    }
+
     // ---------- Helpers ----------
 
     // Returns false if the build should stop. Create-only unless overwrite is confirmed.

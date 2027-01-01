@@ -16,8 +16,11 @@ public class MenuButtonStyle
     public Color TextColor = Color.white;
 }
 
-// One place to skin everything that is built in code (character select, recruitment, HP text,
-// target border, turn flash). Edit Assets/MyAssets/Resources/UITheme.asset in the Inspector.
+// Starting look for the UI builder (Tools > UI). Most menus, panels and popups are real scene objects and
+// prefabs now; the builder reads these values only when it creates or rebuilds them, so changing a value
+// here does NOT affect already-built UI (edit the prefab or scene object instead).
+// Still read at runtime: sounds, rarity/element colours, HP text, target border, turn flash, journal key,
+// tooltip/journal card text styling and the Items menu look.
 // Leave any sprite empty to fall back to a flat colour.
 [CreateAssetMenu(fileName = "UITheme", menuName = "SlotGame/UI/UI Theme")]
 public class UITheme : ScriptableObject

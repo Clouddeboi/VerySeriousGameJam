@@ -39,11 +39,11 @@ public class RoomSystem : MonoBehaviour
         if (Recruitment == null)
             Recruitment = FindFirstObjectByType<RecruitmentUI>(FindObjectsInactive.Include);
         if (Sacrifice == null)
-            Sacrifice = new GameObject("SacrificeUI").AddComponent<SacrificeUI>();
+            Sacrifice = FindFirstObjectByType<SacrificeUI>(FindObjectsInactive.Include);
         if (Blessing == null)
-            Blessing = new GameObject("BlessingUI").AddComponent<BlessingUI>();
+            Blessing = FindFirstObjectByType<BlessingUI>(FindObjectsInactive.Include);
         if (Ambush == null)
-            Ambush = new GameObject("AmbushUI").AddComponent<AmbushUI>();
+            Ambush = FindFirstObjectByType<AmbushUI>(FindObjectsInactive.Include);
     }
 
     private RoomDataSO AmbushSource(RoomDataSO room)
@@ -66,7 +66,7 @@ public class RoomSystem : MonoBehaviour
         var floor = RunState.Current.FloorConfig;
         float chance = (floor != null ? floor.AmbushChance : AmbushChance) * ItemEffects.AmbushChanceMultiplier();
         bool eligible = room.Type == RoomType.Combat || room.Type == RoomType.Elite || room.Type == RoomType.Shop;
-        return eligible && chance > 0f && AmbushSource(room) != null && Random.value < chance;
+        return eligible && Ambush != null && chance > 0f && AmbushSource(room) != null && Random.value < chance;
     }
 
     // One elite plus three regular enemies, then the original room carries on
@@ -150,11 +150,13 @@ public class RoomSystem : MonoBehaviour
             }
             else if (room.Type == RoomType.Sacrifice)
             {
-                Sacrifice.Open(() => onComplete?.Invoke());
+                if (Sacrifice != null) Sacrifice.Open(() => onComplete?.Invoke());
+                else { Debug.LogError("[Sacrifice] UI not built. Run Tools > UI > Option Rooms > Build in the Game scene."); onComplete?.Invoke(); }
             }
             else if (room.Type == RoomType.Blessing)
             {
-                Blessing.Open(() => onComplete?.Invoke());
+                if (Blessing != null) Blessing.Open(() => onComplete?.Invoke());
+                else { Debug.LogError("[Blessing] UI not built. Run Tools > UI > Option Rooms > Build in the Game scene."); onComplete?.Invoke(); }
             }
             else if (room.Type == RoomType.BlackMarket)
             {

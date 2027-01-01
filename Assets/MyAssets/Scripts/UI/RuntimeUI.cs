@@ -4,7 +4,8 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-// Small helpers for the UIs that are built in code (character select, recruitment)
+// Small helpers used by the UI builder (Tools > UI) to create UI objects, and by the Journal to create its data cards.
+// Menus and panels are not built with this at runtime any more.
 public static class RuntimeUI
 {
     public static Canvas CreateCanvas(string name, int sortingOrder)
@@ -19,25 +20,6 @@ public static class RuntimeUI
         scaler.referenceResolution = new Vector2(1920f, 1080f);
         scaler.matchWidthOrHeight = 0.5f;
         return canvas;
-    }
-
-    public static void EnsureEventSystem()
-    {
-        var es = Object.FindFirstObjectByType<EventSystem>();
-        if (es == null) es = new GameObject("EventSystem", typeof(EventSystem)).GetComponent<EventSystem>();
-
-#if ENABLE_INPUT_SYSTEM
-        // The legacy module throws when the old input manager is disabled, so always swap it out
-        var legacy = es.GetComponent<StandaloneInputModule>();
-        if (legacy != null) Object.Destroy(legacy);
-        if (es.GetComponent<UnityEngine.InputSystem.UI.InputSystemUIInputModule>() == null)
-        {
-            var module = es.gameObject.AddComponent<UnityEngine.InputSystem.UI.InputSystemUIInputModule>();
-            module.AssignDefaultActions();
-        }
-#else
-        if (es.GetComponent<BaseInputModule>() == null) es.gameObject.AddComponent<StandaloneInputModule>();
-#endif
     }
 
     public static RectTransform CreatePanel(Transform parent, string name, Color color, Sprite sprite = null)

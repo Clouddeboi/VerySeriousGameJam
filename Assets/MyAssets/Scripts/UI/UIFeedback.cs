@@ -64,8 +64,14 @@ public class UIButtonFeedback : MonoBehaviour, IPointerEnterHandler, IPointerExi
         fb.scaleSpeed = theme.ButtonHoverScaleSpeed;
     }
 
+    private void Awake()
+    {
+        if (button == null) button = GetComponent<Button>();
+    }
+
     private void Start()
     {
+        if (button == null) button = GetComponent<Button>();
         baseScale = transform.localScale;
         targetScale = baseScale;
     }

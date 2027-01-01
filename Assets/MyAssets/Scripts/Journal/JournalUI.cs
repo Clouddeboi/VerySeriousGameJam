@@ -1,23 +1,39 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Journal opened with the J key (UITheme.JournalKey). Built in code, pauses the game while open.
+// Journal opened with the J key (UITheme.JournalKey). Instantiated from Resources/UI/Journal, pauses the game while open.
 // Discovery state lives in Journal; the lists come from Resources/JournalCatalog.
 public class JournalUI : MonoBehaviour
 {
     private enum Tab { Jackpots, Rooms, Elements, Modifiers, Items, Buffs, Debuffs, Characters }
-    private static readonly string[] TabNames = { "Jackpots", "Rooms", "Elements", "Modifiers", "Items", "Buffs", "Debuffs", "Characters" };
 
     public static bool IsOpen { get; private set; }
     private static UITheme Theme => UITheme.Instance;
 
-    private GameObject root;
-    private RectTransform content;
-    private ScrollRect scroll;
-    private GridLayoutGroup grid;
+    [Header("Scene references")]
+    public GameObject Root;
+    public RectTransform Content;
+    public ScrollRect Scroll;
+    public GridLayoutGroup Grid;
+    [Tooltip("In tab order: Jackpots, Rooms, Elements, Modifiers, Items, Buffs, Debuffs, Characters")]
+    public Button[] TabButtons;
+    public Button CloseButton;
+
+    [Header("Look")]
+    public Color TabColor = Color.gray;
+    public Color TabActiveColor = Color.white;
+    public Color CardColor = Color.gray;
+    public Color CardLockedColor = Color.black;
+    public Color CardLockedTextColor = Color.gray;
+    public Sprite CardSprite;
+    public string UnknownText = "???";
+    public Vector2 CardSize = new Vector2(420f, 360f);
+    public Vector2 CharacterCardSize = new Vector2(300f, 380f);
+
+    private RectTransform content => Content;
     private readonly List<Image> tabImages = new List<Image>();
     private Tab current;
     private float previousScale = 1f;
@@ -26,9 +42,23 @@ public class JournalUI : MonoBehaviour
     private static void Bootstrap()
     {
         if (FindFirstObjectByType<JournalUI>() != null) return;
-        var go = new GameObject("JournalUI");
-        DontDestroyOnLoad(go);
-        go.AddComponent<JournalUI>();
+        var prefab = Resources.Load<JournalUI>("UI/Journal");
+        if (prefab == null) { Debug.LogError("[Journal] Prefab missing. Run Tools > UI > Journal > Build."); return; }
+        var instance = Instantiate(prefab);
+        instance.name = "JournalUI";
+        DontDestroyOnLoad(instance.gameObject);
+    }
+
+    private void Awake()
+    {
+        Root.SetActive(false);
+        for (int i = 0; i < TabButtons.Length; i++)
+        {
+            var tab = (Tab)i;
+            TabButtons[i].onClick.AddListener(() => Select(tab, false));
+            tabImages.Add(TabButtons[i].GetComponent<Image>());
+        }
+        CloseButton.onClick.AddListener(Close);
     }
 
     private void Update()
@@ -46,8 +76,7 @@ public class JournalUI : MonoBehaviour
 
     private void Open()
     {
-        if (root == null) Build();
-        root.SetActive(true);
+        Root.SetActive(true);
         previousScale = Time.timeScale;
         Time.timeScale = 0f;
         IsOpen = true;
@@ -60,87 +89,20 @@ public class JournalUI : MonoBehaviour
         Journal.OnChanged -= Refresh;
         IsOpen = false;
         Time.timeScale = previousScale;
-        if (root != null) root.SetActive(false);
+        if (Root != null) Root.SetActive(false);
     }
 
     private void Refresh() => Select(current, true);
 
     // ---------- Frame ----------
-
-    private void Build()
-    {
-        var canvas = RuntimeUI.CreateCanvas("JournalCanvas", 500);
-        canvas.transform.SetParent(transform, false);
-        root = canvas.gameObject;
-        RuntimeUI.EnsureEventSystem();
-
-        var dim = RuntimeUI.CreatePanel(canvas.transform, "Dimmer", Theme.DimmerColor);
-        RuntimeUI.Stretch(dim);
-
-        var panel = RuntimeUI.CreatePanel(dim, "Panel", Theme.PanelColor, Theme.PanelSprite);
-        RuntimeUI.Anchor(panel, new Vector2(0.5f, 0.5f), Vector2.zero, Theme.JournalPanelSize);
-
-        float tabH = Theme.JournalTabHeight;
-
-        var tabs = RuntimeUI.CreatePanel(panel, "Tabs", Color.clear);
-        tabs.GetComponent<Image>().raycastTarget = false;
-        tabs.anchorMin = new Vector2(0f, 1f);
-        tabs.anchorMax = new Vector2(1f, 1f);
-        tabs.pivot = new Vector2(0.5f, 1f);
-        tabs.offsetMin = new Vector2(20f, -tabH - 20f);
-        tabs.offsetMax = new Vector2(-110f, -20f);
-        var row = tabs.gameObject.AddComponent<HorizontalLayoutGroup>();
-        row.spacing = 10f;
-        row.childControlWidth = row.childControlHeight = true;
-        row.childForceExpandWidth = row.childForceExpandHeight = true;
-
-        for (int i = 0; i < TabNames.Length; i++)
-        {
-            var tab = (Tab)i;
-            var button = RuntimeUI.CreateButton(tabs, TabNames[i], new Vector2(150f, tabH), Theme.JournalTabColor, 26f);
-            button.onClick.AddListener(() => Select(tab, false));
-            tabImages.Add(button.GetComponent<Image>());
-        }
-
-        var close = RuntimeUI.CreateButton(panel, "X", new Vector2(80f, tabH), Theme.CancelButtonColor, 30f);
-        RuntimeUI.Anchor((RectTransform)close.transform, new Vector2(1f, 1f), new Vector2(-20f, -20f), new Vector2(80f, tabH));
-        close.onClick.AddListener(Close);
-
-        var viewport = RuntimeUI.CreatePanel(panel, "Viewport", new Color(0f, 0f, 0f, 0.01f));
-        viewport.anchorMin = Vector2.zero;
-        viewport.anchorMax = Vector2.one;
-        viewport.offsetMin = new Vector2(20f, 20f);
-        viewport.offsetMax = new Vector2(-20f, -tabH - 40f);
-        viewport.gameObject.AddComponent<RectMask2D>();
-
-        var contentGo = new GameObject("Content", typeof(RectTransform), typeof(GridLayoutGroup), typeof(ContentSizeFitter));
-        content = contentGo.GetComponent<RectTransform>();
-        content.SetParent(viewport, false);
-        content.anchorMin = new Vector2(0f, 1f);
-        content.anchorMax = new Vector2(1f, 1f);
-        content.pivot = new Vector2(0.5f, 1f);
-        content.sizeDelta = Vector2.zero;
-
-        grid = contentGo.GetComponent<GridLayoutGroup>();
-        grid.spacing = new Vector2(20f, 20f);
-        grid.padding = new RectOffset(10, 10, 10, 10);
-        grid.childAlignment = TextAnchor.UpperCenter;
-        contentGo.GetComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-
-        scroll = viewport.gameObject.AddComponent<ScrollRect>();
-        scroll.content = content;
-        scroll.viewport = viewport;
-        scroll.horizontal = false;
-        scroll.scrollSensitivity = 40f;
-        scroll.movementType = ScrollRect.MovementType.Clamped;
-    }
+    // The frame is a prefab (Tools > UI > Journal > Build); cards below are filled from game data.
 
     private void Select(Tab tab, bool keepScroll)
     {
-        float scrollPos = scroll.verticalNormalizedPosition;
+        float scrollPos = Scroll.verticalNormalizedPosition;
         current = tab;
         for (int i = 0; i < tabImages.Count; i++)
-            tabImages[i].color = i == (int)tab ? Theme.JournalTabActiveColor : Theme.JournalTabColor;
+            tabImages[i].color = i == (int)tab ? TabActiveColor : TabColor;
 
         for (int i = content.childCount - 1; i >= 0; i--)
         {
@@ -149,7 +111,7 @@ public class JournalUI : MonoBehaviour
             Destroy(child);
         }
 
-        grid.cellSize = tab == Tab.Characters ? Theme.JournalCharacterCardSize : Theme.JournalCardSize;
+        Grid.cellSize = tab == Tab.Characters ? CharacterCardSize : CardSize;
 
         var catalog = JournalCatalog.Instance;
         switch (tab)
@@ -183,7 +145,7 @@ public class JournalUI : MonoBehaviour
         }
 
         Canvas.ForceUpdateCanvases();
-        scroll.verticalNormalizedPosition = keepScroll ? scrollPos : 1f;
+        Scroll.verticalNormalizedPosition = keepScroll ? scrollPos : 1f;
     }
 
     // ---------- Cards ----------
@@ -403,11 +365,11 @@ public class JournalUI : MonoBehaviour
     // ---------- Building blocks ----------
 
     private RectTransform NewCard(string name, bool known) =>
-        RuntimeUI.CreatePanel(content, name, known ? Theme.CardColor : Theme.CardLockedColor, Theme.CardSprite);
+        RuntimeUI.CreatePanel(content, name, known ? CardColor : CardLockedColor, CardSprite);
 
-    private static void Unknown(RectTransform card)
+    private void Unknown(RectTransform card)
     {
-        var t = RuntimeUI.CreateText(card, Theme.JournalUnknownText, 56f, TextAlignmentOptions.Center, Theme.CardLockedTextColor);
+        var t = RuntimeUI.CreateText(card, UnknownText, 56f, TextAlignmentOptions.Center, CardLockedTextColor);
         RuntimeUI.Stretch(t.rectTransform);
     }
 
