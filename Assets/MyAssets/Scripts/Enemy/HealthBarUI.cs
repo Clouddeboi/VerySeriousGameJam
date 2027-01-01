@@ -12,7 +12,10 @@ public class HealthBarUI : MonoBehaviour
     private bool captured;
     private TextMeshPro hpText;
     private SpriteRenderer tierIcon;
-
+    private SpriteRenderer trailRenderer;
+    private float trailPct = 1f;
+    private float trailHoldUntil;
+    private float leftEdge;
     public void Initialize(Health target, Transform followTarget)
     {
         // Unsubscribe first in case Initialize gets called more than once on a reused instance
@@ -25,9 +28,11 @@ public class HealthBarUI : MonoBehaviour
         {
             fullWidth = FillTransform.localScale.x;
             CreateHPText();
+            CreateTrail();
             captured = true;
         }
 
+        Target.OnDamaged += OnDamagedHold;
         Target.OnDamaged += RefreshFill;
         Target.OnHealed += RefreshFill;
         Target.OnMaxHPChanged += RefreshFill;
@@ -76,6 +81,45 @@ public class HealthBarUI : MonoBehaviour
     {
         if (FollowTarget != null)
             transform.position = FollowTarget.position + WorldOffset;
+        UpdateTrail();
+    }
+
+    // Lighter bar behind the fill that lingers, then drains down to it so the size of the hit is visible
+    private void CreateTrail()
+    {
+        var fillRenderer = FillTransform.GetComponent<SpriteRenderer>();
+        if (fillRenderer == null) return;
+
+        var go = new GameObject("TrailFill");
+        go.transform.SetParent(FillTransform.parent != null ? FillTransform.parent : transform, false);
+        go.transform.localRotation = FillTransform.localRotation;
+        trailRenderer = go.AddComponent<SpriteRenderer>();
+        trailRenderer.sprite = fillRenderer.sprite;
+        trailRenderer.sharedMaterial = fillRenderer.sharedMaterial;
+        trailRenderer.color = UITheme.Instance.HealthBarTrailColor;
+        trailRenderer.sortingLayerID = fillRenderer.sortingLayerID;
+        trailRenderer.sortingOrder = fillRenderer.sortingOrder - 1;
+        leftEdge = FillTransform.localPosition.x - fullWidth * 0.5f;
+        trailPct = 1f;
+        ApplyTrail();
+    }
+
+    private void UpdateTrail()
+    {
+        if (trailRenderer == null || Target == null) return;
+        float pct = Mathf.Clamp01((float)Target.CurrentHP / Mathf.Max(1, Target.MaxHP));
+        if (trailPct <= pct) { trailPct = pct; ApplyTrail(); return; }
+        if (Time.unscaledTime < trailHoldUntil) return;
+        trailPct = Mathf.MoveTowards(trailPct, pct, UITheme.Instance.HealthBarTrailSpeed * Time.unscaledDeltaTime);
+        ApplyTrail();
+    }
+
+    private void ApplyTrail()
+    {
+        var t = trailRenderer.transform;
+        float width = fullWidth * trailPct;
+        t.localScale = new Vector3(width, FillTransform.localScale.y, FillTransform.localScale.z);
+        t.localPosition = new Vector3(leftEdge + width * 0.5f, FillTransform.localPosition.y, FillTransform.localPosition.z);
     }
 
     // Centered over the bar's full width and drawn above the fill, so it stays readable at any fill amount
@@ -136,10 +180,13 @@ public class HealthBarUI : MonoBehaviour
     private void Unsubscribe()
     {
         if (Target == null) return;
+        Target.OnDamaged -= OnDamagedHold;
         Target.OnDamaged -= RefreshFill;
         Target.OnHealed -= RefreshFill;
         Target.OnMaxHPChanged -= RefreshFill;
     }
+
+    private void OnDamagedHold() => trailHoldUntil = Time.unscaledTime + UITheme.Instance.HealthBarTrailDelay;
 
     private void OnDestroy() => Unsubscribe();
 }

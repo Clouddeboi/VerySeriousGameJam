@@ -39,6 +39,7 @@ public class AttackExecutionSystem : MonoBehaviour
         for (int i = 0; i < (attack.Misses ? 0 : attack.HitCount); i++)
         {
             int hpBefore = target.CurrentHP;
+            FloatingTextSpawner.HitIndex = i;
 
             if (attack.OneShot)
                 ResolveOneShot(attack, target, targetData);
@@ -46,6 +47,8 @@ public class AttackExecutionSystem : MonoBehaviour
                 DamageSystem.ResolveSingleHit(attack, target, targetData);
 
             int dealt = hpBefore - target.CurrentHP;
+            var theme = UITheme.Instance;
+            HitStop.Play(attack.IsHeavy || attack.OneShot ? theme.HitStopHeavy : theme.HitStopNormal);
 
             if (attack.Spreads)
                 SpreadToOthers(attack, target, allEnemies);
@@ -76,6 +79,7 @@ public class AttackExecutionSystem : MonoBehaviour
                 yield return null;
         }
 
+        FloatingTextSpawner.HitIndex = 0;
         ItemEffects.RollStealBuffs(attack, target, BuffDebuff);
 
         if (synergies.RemoveTargetBuffs && !attack.Misses)

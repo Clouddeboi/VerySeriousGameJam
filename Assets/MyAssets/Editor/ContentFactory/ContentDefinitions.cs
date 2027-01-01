@@ -45,6 +45,7 @@ namespace CasinoDungeon.ContentFactory
         public string selfAppliedEffectId;
         public bool misses;
         public bool isConfusion;
+        public bool isHeal;
         public bool oneShot;
         public float lifestealPercent;
         public bool spreads;

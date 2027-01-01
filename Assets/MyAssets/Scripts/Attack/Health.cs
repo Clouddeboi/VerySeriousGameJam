@@ -92,7 +92,7 @@ public class Health : MonoBehaviour
         OnDamaged?.Invoke();
 
         if (dealt > 0 && TextSpawner != null)
-            TextSpawner.SpawnDamageNumber(dealt, transform.position + DamageNumberOffset);
+            TextSpawner.SpawnDamageNumber(dealt, transform.position + DamageNumberOffset, MaxHP);
 
         if (IsDead && TryPreventDeath != null && TryPreventDeath()) return;
 

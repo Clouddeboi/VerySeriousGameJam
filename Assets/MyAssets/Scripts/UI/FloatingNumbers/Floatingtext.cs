@@ -22,6 +22,8 @@ public class FloatingText : MonoBehaviour
 
     // Pop style: punchy scale, then drift in a random upward direction while fading
     [HideInInspector] public bool PopStyle;
+    // Scales the whole pop (damage numbers grow with the hit)
+    [HideInInspector] public float SizeMultiplier = 1f;
 
     [Header("Typewriter (optional)")]
     public float TypewriterCharDelay = 0.03f;
@@ -48,7 +50,7 @@ public class FloatingText : MonoBehaviour
             while (t < PopDuration)
             {
                 float p = 1f - Mathf.Pow(1f - t / PopDuration, 3f);
-                transform.localScale = Vector3.one * (PopOvershoot * p);
+                transform.localScale = Vector3.one * (PopOvershoot * p * SizeMultiplier);
                 t += Time.deltaTime;
                 yield return null;
             }
@@ -56,13 +58,11 @@ public class FloatingText : MonoBehaviour
             t = 0f;
             while (t < PopSettleDuration)
             {
-                transform.localScale = Vector3.one * Mathf.Lerp(PopOvershoot, 1f, t / PopSettleDuration);
+                transform.localScale = Vector3.one * (Mathf.Lerp(PopOvershoot, 1f, t / PopSettleDuration) * SizeMultiplier);
                 t += Time.deltaTime;
                 yield return null;
             }
-            transform.localScale = Vector3.one;
-        }
-        else
+            transform.localScale = Vector3.one * SizeMultiplier;
         {
             while (t < PunchDuration)
             {
@@ -109,4 +109,4 @@ public class FloatingText : MonoBehaviour
 
         Destroy(gameObject);
     }
-}
+}}

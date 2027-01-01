@@ -34,4 +34,7 @@ public class ModifierSymbol : ScriptableObject
 
     [Tooltip("Rolling this modifier counts as 'rolling Confusion' for passives")]
     public bool IsConfusion = false;
+
+    [Tooltip("Marks a Heal attack (Golden Seed boosts it). Pair with Lifesteal Percent so it heals from the damage dealt")]
+    public bool IsHeal = false;
 }

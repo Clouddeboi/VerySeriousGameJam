@@ -116,8 +116,6 @@ public class CombatStateMachine : MonoBehaviour
     private bool ouroborosUsed;
     // Extra spins from items can't trigger further item spins (Cricket and Ouroboros excepted)
     private bool inBonusSpin;
-    // Consecutive spins that hit a jackpot or synergy; resets on the first spin that doesn't
-    private int jackpotStreak;
 
     private bool TryBonusSpin(PartyMember attacker, bool wasMiss, bool wasKill, ElementType element)
     {
@@ -181,9 +179,9 @@ public class CombatStateMachine : MonoBehaviour
 
             JackpotType jackpot = JackpotSystem.Detect(result);
             JackpotSystem.TriggerVisuals(jackpot);
-            bool isJackpot = jackpot != JackpotType.None || synergies.MatchedSynergies.Count > 0;
-            if (isJackpot) { jackpotStreak++; SlotUI.ShowJackpotText(jackpotStreak); }
-            else jackpotStreak = 0;
+            int jackpots = (jackpot != JackpotType.None ? 1 : 0) + synergies.MatchedSynergies.Count;
+            if (jackpots > 0) SlotUI.ShowJackpotText(jackpots);
+            bool isJackpot = jackpots > 0;
             ItemEffects.OnSpinResolved(attacker, isJackpot);
 
             if (synergies.MatchedSynergies.Count > 0)
@@ -455,7 +453,6 @@ public class CombatStateMachine : MonoBehaviour
             if (m != null) { m.ReviveFromBonePile(true); m.EndBeastForm(null); }
         Debug.Log("[Combat] Victory!");
         BuffDebuff.ClearBattleEffects();
-        jackpotStreak = 0;
         RoomSystem.OnCombatVictory();
     }
 }

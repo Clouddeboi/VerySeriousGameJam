@@ -9,7 +9,11 @@ public static class ItemEffects
     private static readonly List<EffectDataSO> chanceEffects = new List<EffectDataSO>();
     private static readonly List<float> chanceValues = new List<float>();
 
-    private static void PlayTrigger(UniqueItemSO item) => AudioManager.Instance?.PlaySFX(item.TriggerSFX);
+    private static void PlayTrigger(UniqueItemSO item, bool major = false)
+    {
+        AudioManager.Instance?.PlaySFX(item.TriggerSFX);
+        ItemFeedback.Show(item, major);
+    }
 
     // ---------- Ownership ----------
 
@@ -57,6 +61,22 @@ public static class ItemEffects
     {
         if (c == null) return 0f;
         return SumItems(ItemsOf(c), type);
+    }
+
+    // For on/off effects that carry no Value in the item data (Cursed Dice, Fool's Necklace, ...)
+    public static bool Has(Character c, ItemEffectType type)
+        => c != null && SumItemsCount(ItemsOf(c), type) > 0;
+
+    // Shows the activation of the holder's item with this effect type
+    public static void Triggered(Character c, ItemEffectType type)
+    {
+        if (c == null) return;
+        foreach (var item in ItemsOf(c))
+            if (item != null && item.Effects != null && System.Array.Exists(item.Effects, e => e.Type == type))
+            {
+                PlayTrigger(item);
+                return;
+            }
     }
 
     private static float SumItems(List<UniqueItemSO> items, ItemEffectType type)
@@ -186,7 +206,7 @@ public static class ItemEffects
     }
 
     public static bool IgnoresResistances(Character c)
-        => c != null && Sum(c, ItemEffectType.IgnoreResistances) > 0f;
+        => Has(c, ItemEffectType.IgnoreResistances);
 
     public static float ElementEffectChanceBonus(Character c)
         => c == null ? 0f : Sum(c, ItemEffectType.ElementEffectChance);
@@ -283,7 +303,7 @@ public static class ItemEffects
         foreach (var item in ItemsOf(member.Data))
             if (item != null && item.Effects != null && System.Array.Exists(item.Effects, e => e.Type == ItemEffectType.RespinOnKill))
             {
-                PlayTrigger(item);
+                PlayTrigger(item, true);
                 return true;
             }
         return false;
@@ -412,7 +432,7 @@ public static class ItemEffects
     // Unlucky Charm: Confusion self-damage hits a random living enemy instead
     public static Health ConfusionTarget(Character owner)
     {
-        if (owner == null || Sum(owner, ItemEffectType.ConfusionHurtsEnemy) <= 0f) return null;
+        if (owner == null || !Has(owner, ItemEffectType.ConfusionHurtsEnemy)) return null;
         return RandomLivingEnemy()?.Health;
     }
 
@@ -539,7 +559,13 @@ public static class ItemEffects
                     }
                 }
             }
-            if (grew) RefreshMaxHP(member);
+            if (grew)
+            {
+                RefreshMaxHP(member);
+                foreach (var item in state.Items)
+                    if (item != null && item.Effects != null && System.Array.Exists(item.Effects, e => e.Type == ItemEffectType.MaxHPPerRoom))
+                        PlayTrigger(item);
+            }
         }
     }
 
@@ -634,6 +660,11 @@ public static class ItemEffects
         }
 
         if (attack.LifestealPercent > 0f) attack.LifestealPercent += SumItems(state.Items, ItemEffectType.LifestealAttackBonus);
+        if (attack.IsHealAttack && Has(owner, ItemEffectType.HealAttackBonus))
+        {
+            attack.LifestealPercent *= 1f + SumItems(state.Items, ItemEffectType.HealAttackBonus);
+            Triggered(owner, ItemEffectType.HealAttackBonus);
+        }
         attack.LifestealPercent += SumItems(state.Items, ItemEffectType.LifestealOnHit);
 
         if (attack.IsRapid)
@@ -840,12 +871,16 @@ public static class ItemEffects
             if (lost > 0f) holder.SoulStacks = Mathf.Max(0, holder.SoulStacks - Mathf.RoundToInt(lost));
 
             // Vengeful Soul: hit by an element the holder is weak to, the holder spins back (queued; dead holders are skipped later)
-            if (attacker != null && element != ElementType.None && Sum(owner, ItemEffectType.RespinWhenHitWeak) > 0f
+            if (attacker != null && element != ElementType.None && Has(owner, ItemEffectType.RespinWhenHitWeak)
                 && owner.GetElementalResponse(element) == ElementalResponse.Weak)
             {
                 var enemyAI = attacker.GetComponent<EnemyAI>();
                 var holderMember = FindMember(owner);
-                if (enemyAI != null && holderMember != null) Reactions.Add(new Reaction { Who = holderMember, Target = enemyAI });
+                if (enemyAI != null && holderMember != null)
+                {
+                    Reactions.Add(new Reaction { Who = holderMember, Target = enemyAI });
+                    Triggered(owner, ItemEffectType.RespinWhenHitWeak);
+                }
             }
         }
         if (owner == null || attacker == null || attacker.IsDead) return;
@@ -992,6 +1027,10 @@ public static class ItemEffects
 
         bool big = killed.Tier != EnemyTier.Normal;
         if (big) state.BigKills++;
+        if (big)
+            foreach (var item in state.Items)
+                if (item != null && item.Effects != null && System.Array.Exists(item.Effects, e => e.Type == ItemEffectType.GoldPerBigKill))
+                    PlayTrigger(item, true);
         if (killed.Tier == EnemyTier.Elite) state.EliteKills++;
         if (killed.Data != null) state.KilledEnemyTypes.Add(killed.Data.name);
 
@@ -1007,8 +1046,7 @@ public static class ItemEffects
                     foreach (var ally in PartyManager.Instance.ActiveMembers)
                         if (ally != null && !ally.Health.IsDead)
                             ally.Health.Heal(Mathf.Max(1, Mathf.RoundToInt(ally.Health.MaxHP * fx.Value)), true);
-                    PlayTrigger(item);
-                    PlayTrigger(item);
+                    PlayTrigger(item, true);
                 }
         }
 
@@ -1019,7 +1057,7 @@ public static class ItemEffects
             RefreshMaxHP(attacker);
             foreach (var item in state.Items)
                 if (item != null && item.Effects != null && System.Array.Exists(item.Effects, e => e.Type == ItemEffectType.MaxHPPerKill))
-                    PlayTrigger(item);
+                                    PlayTrigger(item, true);
         }
 
         // Each 300% of gold earned from the relic cuts its per-kill gain by a third, but never to 0
@@ -1033,7 +1071,7 @@ public static class ItemEffects
                 float perKill = killed.Tier == EnemyTier.Boss ? fx.Value3
                     : killed.Tier == EnemyTier.Normal ? fx.Value : fx.Value2;
                 state.RelicGoldBonus += perKill * scale;
-                PlayTrigger(item);
+                                PlayTrigger(item, true);
             }
         }
     }

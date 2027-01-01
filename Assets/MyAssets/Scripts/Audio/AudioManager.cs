@@ -17,6 +17,12 @@ public class AudioManager : MonoBehaviour
 
     [Header("---SFX Clips---")]
     [SerializeField] private AudioClip slotReelSpin;
+    [Tooltip("Plays each time a reel stops")]
+    [SerializeField] private AudioClip slotReelStop;
+    [Tooltip("Item icon pops up (combat, room or reward)")]
+    [SerializeField] private AudioClip itemPop;
+    [Tooltip("Major item slams onto the screen")]
+    [SerializeField] private AudioClip itemSlam;
     [SerializeField] private AudioClip slotResultShown;
     [SerializeField] private AudioClip playerAttack;
     [SerializeField] private AudioClip enemyAttack;
@@ -145,6 +151,9 @@ public class AudioManager : MonoBehaviour
     }
 
     public void PlaySlotReelSpin() => PlaySFX(slotReelSpin);
+    public void PlaySlotReelStop() => PlaySFX(slotReelStop);
+    public void PlayItemPop() => PlaySFX(itemPop);
+    public void PlayItemSlam() => PlaySFX(itemSlam);
     public void PlaySlotResultShown() => PlaySFX(slotResultShown);
     public void PlayPlayerAttack() => PlaySFX(playerAttack);
     public void PlayEnemyAttack() => PlaySFX(enemyAttack);

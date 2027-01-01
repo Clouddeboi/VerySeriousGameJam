@@ -156,6 +156,39 @@ public class UITheme : ScriptableObject
     public float JackpotShakeTime = 0.4f;
     public float JackpotShakeMagnitude = 8f;
 
+    [Header("Hit stop (seconds, real time)")]
+    public float HitStopNormal = 0.05f;
+    [Tooltip("Critical, Double Damage and OH-KO hits")]
+    public float HitStopHeavy = 0.12f;
+
+    [Header("Health bar trail")]
+    public Color HealthBarTrailColor = new Color(1f, 0.85f, 0.4f, 1f);
+    [Tooltip("Seconds the trail waits after a hit before draining")]
+    public float HealthBarTrailDelay = 0.4f;
+    [Tooltip("Drain speed in fraction of the full bar per second")]
+    public float HealthBarTrailSpeed = 0.8f;
+
+    [Header("Item activation feedback")]
+    [Tooltip("Screen anchor (0-1) of the combat item row, under the slot machine")]
+    public Vector2 ItemPopCombatAnchor = new Vector2(0.5f, 0.2f);
+    [Tooltip("Screen anchor (0-1) of the room/reward item row, above the rewards panel")]
+    public Vector2 ItemPopRoomAnchor = new Vector2(0.5f, 0.85f);
+    [Tooltip("Screen anchor (0-1) of major item slams, over the slot machine")]
+    public Vector2 ItemPopMajorAnchor = new Vector2(0.5f, 0.5f);
+    public float ItemPopSize = 110f;
+    public float ItemPopTime = 0.25f;
+    [Tooltip("Short pause before each item appears")]
+    public float ItemPopDelay = 0.1f;
+    public float ItemPopStagger = 0.3f;
+    public float ItemPopHold = 1f;
+    public float ItemPopFade = 0.6f;
+    public float ItemSlamSize = 260f;
+    public float ItemSlamStartScale = 3f;
+    public float ItemSlamTime = 0.15f;
+    public float ItemSlamStagger = 0.7f;
+    public float ItemSlamHold = 1.2f;
+    public float ItemSlamShakeTime = 0.3f;
+    public float ItemSlamShakeMagnitude = 0.3f;
     [Header("Reward character picker (room rewards and shop)")]
     [Tooltip("Optional full-screen background. Empty = flat colour.")]
     public Sprite PickerBackgroundSprite;

@@ -116,21 +116,25 @@ public class SlotMachineSystem : MonoBehaviour
         if (c == null) return;
 
         bool bad = r.Modifier != null && (r.Modifier.Misses || r.Modifier.IsConfusion);
-        if (bad && modifierReel != null && !ModifierLocked && ItemEffects.Sum(c, ItemEffectType.RerollOnBadModifier) > 0f)
+        if (bad && modifierReel != null && !ModifierLocked && ItemEffects.Has(c, ItemEffectType.RerollOnBadModifier))
+        {
             r.Modifier = modifierReel.Spin();
+            ItemEffects.Triggered(c, ItemEffectType.RerollOnBadModifier);
+        }
 
-        if (r.Modifier != null && r.Modifier.Misses && ItemEffects.Sum(c, ItemEffectType.MissBecomesConfusion) > 0f)
+        if (r.Modifier != null && r.Modifier.Misses && ItemEffects.Has(c, ItemEffectType.MissBecomesConfusion))
         {
             for (int i = 0; modifierReel != null && i < modifierReel.Count; i++)
                 if (modifierReel.SymbolAt(i) != null && modifierReel.SymbolAt(i).IsConfusion)
                 {
                     r.Modifier = modifierReel.SymbolAt(i);
+                    ItemEffects.Triggered(c, ItemEffectType.MissBecomesConfusion);
                     break;
                 }
         }
 
         if (target != null && r.Element != null && elementReel != null && !ElementLocked
-            && ItemEffects.Sum(c, ItemEffectType.RerollOnImmune) > 0f
+            && ItemEffects.Has(c, ItemEffectType.RerollOnImmune)
             && target.GetElementalResponse(r.Element.Type) == ElementalResponse.Immune)
         {
             var weak = new System.Collections.Generic.List<ElementSymbol>();
@@ -142,6 +146,7 @@ public class SlotMachineSystem : MonoBehaviour
             if (weak.Count > 0)
             {
                 r.Element = weak[Random.Range(0, weak.Count)];
+                ItemEffects.Triggered(c, ItemEffectType.RerollOnImmune);
                 if (modifierReel != null) r.ExtraModifiers = Append(r.ExtraModifiers, modifierReel.Spin());
             }
         }

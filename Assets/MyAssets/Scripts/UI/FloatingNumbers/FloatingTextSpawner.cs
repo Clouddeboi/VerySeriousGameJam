@@ -11,6 +11,16 @@ public class FloatingTextSpawner : MonoBehaviour
     [Header("Damage Number Style")]
     public Color DamageColor = Color.red;
     public Color HealColor = Color.green;
+    [Tooltip("Size of a tiny hit; grows with the share of the target's max HP the hit removed")]
+    public float DamageScaleMin = 0.8f;
+    public float DamageScaleMax = 2.2f;
+    [Tooltip("Share of max HP at which a hit reaches the maximum size (0.5 = half the bar)")]
+    [Range(0.05f, 1f)] public float DamageScaleFullAt = 0.5f;
+    [Tooltip("Extra size for each further hit of the same attack")]
+    public float DamageScalePerHit = 0.15f;
+
+    // Index of the hit being resolved in the current attack, set by AttackExecutionSystem
+    public static int HitIndex;
 
     [Header("Enemy Action Wheel Style")]
     public Color AttackActionColor = new Color(1f, 0.3f, 0.3f);
@@ -34,11 +44,17 @@ public class FloatingTextSpawner : MonoBehaviour
         instance.Play(content, SlotResultColor);
     }
 
-    public void SpawnDamageNumber(int amount, Vector3 worldPosition)
+    public void SpawnDamageNumber(int amount, Vector3 worldPosition, int targetMaxHP = 0)
     {
         var instance = Instantiate(FloatingTextPrefab, worldPosition, Quaternion.identity);
         instance.TypewriterCharDelay = 0f;
         instance.PopStyle = true;
+        if (targetMaxHP > 0 && amount > 0)
+        {
+            float t = Mathf.Clamp01(amount / (float)targetMaxHP / DamageScaleFullAt);
+            instance.SizeMultiplier = Mathf.Lerp(DamageScaleMin, DamageScaleMax, t) + HitIndex * DamageScalePerHit;
+        }
+        else instance.SizeMultiplier = 1f + HitIndex * DamageScalePerHit;
         instance.Play("-" + amount.ToString(), DamageColor);
     }
 

@@ -22,9 +22,10 @@ MonoBehaviour:
   HitDamageMultiplier: 1
   Misses: 0
   OneShot: 0
-  LifestealPercent: 0
+  LifestealPercent: 0.5
   Spreads: 0
   SpreadDamagePercent: 0.5
   SelfDamagePercent: 0
   SelfAppliedEffect: {fileID: 0}
   IsConfusion: 0
+  IsHeal: 1

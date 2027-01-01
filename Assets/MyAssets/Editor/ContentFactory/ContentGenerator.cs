@@ -293,6 +293,7 @@ namespace CasinoDungeon.ContentFactory
                 Set(so, d.id, "HitDamageMultiplier", d.hitDamageMultiplier);
                 Set(so, d.id, "Misses", d.misses);
                 Set(so, d.id, "IsConfusion", d.isConfusion);
+                Set(so, d.id, "IsHeal", d.isHeal);
                 Set(so, d.id, "OneShot", d.oneShot);
                 Set(so, d.id, "LifestealPercent", d.lifestealPercent);
                 Set(so, d.id, "Spreads", d.spreads);

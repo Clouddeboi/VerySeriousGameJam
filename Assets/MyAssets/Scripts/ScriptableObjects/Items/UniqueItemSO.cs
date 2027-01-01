@@ -25,6 +25,9 @@ public class UniqueItemSO : ScriptableObject
     [Tooltip("Plays when the item actually triggers (e.g. Cobra on a Poison roll). Leave empty for plain stat items.")]
     public AudioClip TriggerSFX;
 
+    [Tooltip("Show this item's activation in the centre of the screen with a slam and screen shake (on-kill and other big effects)")]
+    public bool IsMajor;
+
     public TooltipData BuildTooltip() => new TooltipData
     {
         Title = ItemName,

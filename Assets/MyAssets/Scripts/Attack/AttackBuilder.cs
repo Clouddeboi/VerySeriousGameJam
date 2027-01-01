@@ -29,11 +29,13 @@ public static class AttackBuilder
 
         // Bracelet of Power strengthens every modifier's damage bonus
         float strength = character != null ? ItemEffects.Sum(character, ItemEffectType.ModifierStrength) : 0f;
-        bool rolledMisses = false, rolledOneShot = false;
+        bool rolledMisses = false, rolledOneShot = false, heavy = false, healAttack = false;
         for (int m = 0; m < rolledCount; m++)
         {
             rolledMisses |= modifiers[m].Misses;
             rolledOneShot |= modifiers[m].OneShot;
+            heavy |= modifiers[m].DamageMultiplier >= 2f;
+            healAttack |= modifiers[m].IsHeal;
         }
 
         foreach (var mod in modifiers)
@@ -104,6 +106,8 @@ public static class AttackBuilder
             Element = result.Element,
             Weapon = result.Weapon,
             IsCrit = isCrit,
+            IsHealAttack = healAttack,
+            IsHeavy = isCrit || rolledOneShot || heavy,
             Source = null,
             SelfDamageAmount = selfDamage,
             SelfAppliedEffect = selfAppliedEffect,

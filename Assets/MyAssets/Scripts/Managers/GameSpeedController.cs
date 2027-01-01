@@ -43,8 +43,21 @@ public class GameSpeedController : MonoBehaviour
         Time.timeScale = 1f;
     }
 
+    private bool holding;
+
     private void Update()
     {
+        if (HitStop.Active)
+        {
+            if (!holding) { holding = true; Time.timeScale = 0f; }
+            return;
+        }
+        if (holding)
+        {
+            holding = false;
+            if (!JournalUI.IsOpen) Apply();
+        }
+
         if (!InCombat() || JournalUI.IsOpen) return;
 
         if (Input.GetKeyDown(KeyCode.Alpha1) || Input.GetKeyDown(KeyCode.Keypad1)) SetSpeed(1);

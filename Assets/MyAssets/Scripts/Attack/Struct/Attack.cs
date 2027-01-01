@@ -5,6 +5,8 @@ public struct Attack
     public ElementSymbol Element;
     public WeaponSymbol Weapon;
     public bool IsCrit;
+    public bool IsHealAttack;   // rolled a Heal modifier (Golden Seed)
+    public bool IsHeavy;   // Critical, Double Damage or OH-KO: longer hit stop
     public Health Source;
     public Character Owner;   // the party character attacking, used by item effects
     public int SelfDamageAmount;

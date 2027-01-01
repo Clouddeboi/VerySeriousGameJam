@@ -29,6 +29,12 @@ public class SlotMachineUI : MonoBehaviour
     public float CameraShakeDuration = 0.15f;
     public float CameraShakeMagnitude = 0.1f;
 
+    [Header("Camera Shake On Jackpot")]
+    public float JackpotShakeDuration = 0.3f;
+    public float JackpotShakeMagnitude = 0.15f;
+    [Tooltip("Added to the magnitude for every jackpot after the first")]
+    public float JackpotShakePerExtra = 0.1f;
+
     public void PlaySpinAnimation(SlotResult result, bool skipWeaponSpin,
         System.Action onComplete)
     {
@@ -64,7 +70,7 @@ public class SlotMachineUI : MonoBehaviour
         {
             WeaponReelVisual.PlaySpin(weaponSprite, () =>
             {
-                CameraShake.Shake(CameraShakeDuration, CameraShakeMagnitude);
+                OnReelLanded();
                 AddToRow(weaponSprite, AttackIconRow.WeaponGroup, WeaponReelVisual);
                 runSteps();
             });
@@ -79,7 +85,7 @@ public class SlotMachineUI : MonoBehaviour
         bool last = index == steps.Count - 1;
         step.reel.PlaySpin(step.sprite, () =>
         {
-            CameraShake.Shake(CameraShakeDuration, CameraShakeMagnitude);
+            OnReelLanded();
             // The attack only starts once the final icon has landed in the row
             AddToRow(step.sprite, step.group, step.reel, last ? onComplete : null);
             if (!last) StartCoroutine(NextStep(steps, index + 1, onComplete));
@@ -94,9 +100,18 @@ public class SlotMachineUI : MonoBehaviour
         RunSteps(steps, index, onComplete);
     }
 
-    public void ShowJackpotText(int streak = 1)
+    private void OnReelLanded()
     {
-        if (IconRow != null) IconRow.ShowJackpot(streak);
+        AudioManager.Instance.PlaySlotReelStop();
+        if (CameraShake != null) CameraShake.Shake(CameraShakeDuration, CameraShakeMagnitude);
+    }
+
+    // count = jackpots in this attack (reel jackpot + each matched synergy); shake grows with each extra one
+    public void ShowJackpotText(int count = 1)
+    {
+        if (IconRow != null) IconRow.ShowJackpot(count);
+        if (CameraShake != null)
+            CameraShake.Shake(JackpotShakeDuration, JackpotShakeMagnitude + (count - 1) * JackpotShakePerExtra);
     }
 
     private void AddToRow(Sprite sprite, int group, SlotReelVisual reel, System.Action onDone = null)
