@@ -34,18 +34,30 @@ public class ShopUI : MonoBehaviour
 
     private void ShowStock(List<ShopItemSO> stock)
     {
+        StopAllCoroutines();
+        var reveals = new List<ItemReveal>();
         for (int i = 0; i < ItemButtons.Length; i++)
         {
             if (i < stock.Count)
             {
                 ItemButtons[i].gameObject.SetActive(true);
-                ItemButtons[i].Setup(stock[i], HandlePurchaseClicked);
+                ItemButtons[i].Setup(stock[i], HandlePurchaseClicked, shop.IsBlackMarket);
+                var r = stock[i].Reward;
+                if (shop.IsBlackMarket && r.Type == RewardType.Item && r.Item != null) reveals.Add(ItemButtons[i].Reveal);
             }
             else
             {
                 ItemButtons[i].gameObject.SetActive(false);
             }
         }
+
+        if (reveals.Count == 0) return;
+        var revealing = new HashSet<ItemReveal>(reveals);
+        StartCoroutine(ItemReveal.Sequence(reveals, on =>
+        {
+            foreach (var b in ItemButtons)
+                if (b.Reveal != null && revealing.Contains(b.Reveal)) b.Button.interactable = on;
+        }));
     }
 
     // Built in code and styled by UITheme, so no scene setup is needed

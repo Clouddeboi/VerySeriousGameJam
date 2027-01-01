@@ -22,12 +22,14 @@ public class RewardChoiceUI : MonoBehaviour
         PanelRoot.SetActive(true);
         ShowGold(goldEarned);
         EnsureSkipButton();
+        StopAllCoroutines();
         for (int i = 0; i < ChoiceButtons.Length; i++)
         {
             if (i < choices.Count)
             {
                 ChoiceButtons[i].gameObject.SetActive(true);
                 ChoiceButtons[i].Setup(choices[i], HandleChoice);
+                ChoiceButtons[i].Button.interactable = true;
             }
             else
             {
@@ -64,6 +66,7 @@ public class RewardChoiceUI : MonoBehaviour
         PanelRoot.SetActive(true);
         if (goldText != null) goldText.gameObject.SetActive(false);
         EnsureSkipButton();
+        StopAllCoroutines();
         for (int i = 0; i < ChoiceButtons.Length; i++)
         {
             bool has = i < items.Count;
@@ -77,6 +80,13 @@ public class RewardChoiceUI : MonoBehaviour
                 onItemChosen?.Invoke(item);
             });
         }
+
+        var reveals = new List<ItemReveal>();
+        for (int i = 0; i < items.Count && i < ChoiceButtons.Length; i++) reveals.Add(ChoiceButtons[i].Reveal);
+        StartCoroutine(ItemReveal.Sequence(reveals, on =>
+        {
+            foreach (var b in ChoiceButtons) b.Button.interactable = on;
+        }));
     }
 
     // Built in code and styled by UITheme, so no scene setup is needed

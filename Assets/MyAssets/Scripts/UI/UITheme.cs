@@ -71,6 +71,49 @@ public class UITheme : ScriptableObject
     public float ItemBorderThickness = 8f;
     [Range(20f, 100f)] public float ItemEffectTextPercent = 55f;
 
+    [Header("Gold counter")]
+    public Color GoldGainColor = new Color(0.3f, 1f, 0.3f, 1f);
+    [Tooltip("Seconds the +x shows before it counts into the total")]
+    public float GoldGainHold = 0.5f;
+    public float GoldCountTime = 0.8f;
+    [Tooltip("Shake distance in pixels while counting")]
+    public float GoldShake = 4f;
+    [Tooltip("Offset of the +x from the right edge of the gold text")]
+    public Vector2 GoldGainOffset = new Vector2(12f, 0f);
+
+    [Header("Reward reveal and coin rain")]
+    [Tooltip("Seconds each item takes to reveal: Common, Rare, Epic, Legendary, Mythic")]
+    public float[] RevealTimes = { 0.5f, 0.9f, 1.4f, 2f, 2.8f };
+    public float RevealGap = 0.15f;
+    [Tooltip("How much the border flares white while it expands")]
+    [Range(0f, 1f)] public float RevealGlow = 0.8f;
+    [Tooltip("Chips and coins that rain down on both sides. Empty = the coin flip sprites.")]
+    public Sprite[] RainSprites;
+    [Tooltip("Font size of item names on reward choices (0 = the button's own size)")]
+    public float RewardItemNameSize = 0f;
+    [Tooltip("Font size of item names in shops and the Black Market (0 = the button's own size)")]
+    public float ShopItemNameSize = 0f;
+    public float RainRate = 40f;
+    public float RainLifetime = 2.2f;
+    [Tooltip("Particle size as a fraction of the screen height")]
+    public float RainSize = 0.06f;
+    [Tooltip("Width of each rain strip as a fraction of the screen width")]
+    [Range(0.05f, 0.5f)] public float RainWidth = 0.15f;
+
+    // Item name in its rarity colour, optionally at a fixed font size
+    public string ItemTitle(string name, Rarity rarity, float size)
+    {
+        string hex = ColorUtility.ToHtmlStringRGB(GetRarityColor(rarity));
+        string sized = size > 0f ? $"<size={size:0}>{name}</size>" : name;
+        return $"<color=#{hex}>{sized}</color>";
+    }
+
+    public float GetRevealTime(Rarity rarity)
+    {
+        int i = Mathf.Clamp((int)rarity, 0, RevealTimes.Length - 1);
+        return RevealTimes.Length == 0 ? 0.5f : RevealTimes[i];
+    }
+
     public Color GetRarityColor(Rarity rarity)
     {
         switch (rarity)

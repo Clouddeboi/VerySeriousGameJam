@@ -183,8 +183,10 @@ public class RoomSystem : MonoBehaviour
             if (gold > 0) gold = Rewards.Currency.AddGold(gold);
         }
 
+        RewardRain.Play();
         Rewards.PresentChoices(gold, () =>
         {
+            RewardRain.Stop();
             var done = pendingRoomComplete;
             pendingRoomComplete = null;
             done?.Invoke();

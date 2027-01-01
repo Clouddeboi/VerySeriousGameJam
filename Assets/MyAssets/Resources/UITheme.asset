@@ -36,9 +36,30 @@ MonoBehaviour:
   EpicColor: {r: 0.65, g: 0.3, b: 0.85, a: 1}
   LegendaryColor: {r: 1, g: 0.8, b: 0.15, a: 1}
   MythicColor: {r: 0.9, g: 0.2, b: 0.2, a: 1}
-  ItemBorderSprite: {fileID: 0}
-  ItemBorderThickness: 1
+  ItemBorderSprite: {fileID: 6666815898834547914, guid: 55badaa5d98431943a353a39c2dde9ae, type: 3}
+  ItemBorderThickness: 5
   ItemEffectTextPercent: 55
+  GoldGainColor: {r: 0.3, g: 1, b: 0.3, a: 1}
+  GoldGainHold: 0.5
+  GoldCountTime: 0.8
+  GoldShake: 4
+  GoldGainOffset: {x: 6, y: 0}
+  RevealTimes:
+  - 0.5
+  - 0.9
+  - 1.4
+  - 2
+  - 2.8
+  RevealGap: 0.15
+  RevealGlow: 0.8
+  RainSprites:
+  - {fileID: -3051184868703253821, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
+  RewardItemNameSize: 0
+  ShopItemNameSize: 0
+  RainRate: 40
+  RainLifetime: 2.2
+  RainSize: 0.06
+  RainWidth: 0.15
   RoomTitleSize: 50
   RoomTitleSizeDelta: {x: 1300, y: 140}
   RoomTitleTopOffset: 20
@@ -94,6 +115,7 @@ MonoBehaviour:
   AttackIconFlyTime: 0.35
   AttackIconStagger: 0.15
   JackpotText: Jackpot!
+  JackpotStreakText: Jackpot x{0}!
   JackpotColor: {r: 1, g: 0.84, b: 0, a: 1}
   JackpotFontSize: 56
   JackpotOffset: 30
@@ -101,6 +123,27 @@ MonoBehaviour:
   JackpotPopScale: 1.6
   JackpotShakeTime: 0.4
   JackpotShakeMagnitude: 8
+  HitStopNormal: 0.05
+  HitStopHeavy: 0.12
+  HealthBarTrailColor: {r: 0.9245283, g: 0.7400587, b: 0.30962977, a: 1}
+  HealthBarTrailDelay: 0.4
+  HealthBarTrailSpeed: 0.8
+  ItemPopCombatAnchor: {x: 0.5, y: 0.2}
+  ItemPopRoomAnchor: {x: 0.5, y: 0.85}
+  ItemPopMajorAnchor: {x: 0.5, y: 0.5}
+  ItemPopSize: 110
+  ItemPopTime: 0.25
+  ItemPopDelay: 0.1
+  ItemPopStagger: 0.3
+  ItemPopHold: 1
+  ItemPopFade: 0.6
+  ItemSlamSize: 260
+  ItemSlamStartScale: 3
+  ItemSlamTime: 0.15
+  ItemSlamStagger: 0.7
+  ItemSlamHold: 1.2
+  ItemSlamShakeTime: 0.3
+  ItemSlamShakeMagnitude: 0.3
   PickerBackgroundSprite: {fileID: 0}
   PickerBackgroundColor: {r: 0, g: 0, b: 0, a: 0.8}
   PickerTitleSize: 50
@@ -112,7 +155,7 @@ MonoBehaviour:
   PickerPortraitPreserveAspect: 0
   PickerLabelStripColor: {r: 0, g: 0, b: 0, a: 0.6}
   PickerLabelStripHeight: 100
-  PickerNameSize: 34
+  PickerNameSize: 25
   PickerNameColor: {r: 1, g: 1, b: 1, a: 1}
   JournalKey: 106
   JournalPanelSize: {x: 1600, y: 900}

@@ -18,6 +18,7 @@ public class ShopSystem : MonoBehaviour
     private int rerollCount;
     private bool boughtFromCurrentStock;
     private bool blackMarket;
+    public bool IsBlackMarket => blackMarket;
 
     [Header("Black Market (unique items of Epic rarity or above)")]
     public int BlackMarketItemCount = 3;

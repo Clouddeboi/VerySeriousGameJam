@@ -23,6 +23,8 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip itemPop;
     [Tooltip("Major item slams onto the screen")]
     [SerializeField] private AudioClip itemSlam;
+    [Tooltip("Reward reveal stingers: Common, Rare, Epic, Legendary, Mythic (missing ones fall back to the item pop)")]
+    [SerializeField] private AudioClip[] itemReveal;
     [SerializeField] private AudioClip slotResultShown;
     [SerializeField] private AudioClip playerAttack;
     [SerializeField] private AudioClip enemyAttack;
@@ -154,6 +156,13 @@ public class AudioManager : MonoBehaviour
     public void PlaySlotReelStop() => PlaySFX(slotReelStop);
     public void PlayItemPop() => PlaySFX(itemPop);
     public void PlayItemSlam() => PlaySFX(itemSlam);
+
+    public void PlayItemReveal(Rarity rarity)
+    {
+        int i = (int)rarity;
+        AudioClip clip = itemReveal != null && i < itemReveal.Length ? itemReveal[i] : null;
+        PlaySFX(clip != null ? clip : itemPop);
+    }
     public void PlaySlotResultShown() => PlaySFX(slotResultShown);
     public void PlayPlayerAttack() => PlaySFX(playerAttack);
     public void PlayEnemyAttack() => PlaySFX(enemyAttack);

@@ -1864,6 +1864,10 @@ MonoBehaviour:
   SlotResultTypewriterDelay: 0.025
   DamageColor: {r: 0.854902, g: 0, b: 0, a: 1}
   HealColor: {r: 0, g: 1, b: 0, a: 1}
+  DamageScaleMin: 0.8
+  DamageScaleMax: 2.2
+  DamageScaleFullAt: 0.5
+  DamageScalePerHit: 0.15
   AttackActionColor: {r: 1, g: 0.3, b: 0.3, a: 1}
   MissActionColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   HealActionColor: {r: 0.3, g: 1, b: 0.4, a: 1}
@@ -6003,6 +6007,9 @@ MonoBehaviour:
   SlotResultTextSpawnPoint: {fileID: 1179340011}
   CameraShakeDuration: 0.15
   CameraShakeMagnitude: 0.001
+  JackpotShakeDuration: 0.3
+  JackpotShakeMagnitude: 0.15
+  JackpotShakePerExtra: 0.1
 --- !u!1 &605826490
 GameObject:
   m_ObjectHideFlags: 0
@@ -8347,6 +8354,10 @@ MonoBehaviour:
   bossMusic: {fileID: 8300000, guid: eb7226d3ff8b0824688d389f1dd29ccf, type: 3}
   ambushMusic: {fileID: 8300000, guid: 701a2e2b4a61bb24aafffb2f0a522dd3, type: 3}
   slotReelSpin: {fileID: 8300000, guid: df6b3877029547d428e2655ba13f0cd6, type: 3}
+  slotReelStop: {fileID: 0}
+  itemPop: {fileID: 0}
+  itemSlam: {fileID: 0}
+  itemReveal: []
   slotResultShown: {fileID: 8300000, guid: 57ef8e4e8d3673a4ba4bcd2678962085, type: 3}
   playerAttack: {fileID: 8300000, guid: 86ea7c045af840142bb75f4fe19acafc, type: 3}
   enemyAttack: {fileID: 8300000, guid: 86ea7c045af840142bb75f4fe19acafc, type: 3}
