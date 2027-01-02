@@ -23,6 +23,7 @@ MonoBehaviour:
   BaseAttackDamage: 8
   HealAmount: 0
   AttackElement: 7
+  Parry: 1
   ImmuneToOneShot: 1
   AttackWeight: 55
   MissWeight: 30
@@ -33,3 +34,4 @@ MonoBehaviour:
   SupportBehavior: {fileID: 11400000, guid: e7e2d884892633344837a91921fd6d89, type: 2}
   AffinityOverrides: []
   TargetStrategy: 0
+  AttackSFX: []

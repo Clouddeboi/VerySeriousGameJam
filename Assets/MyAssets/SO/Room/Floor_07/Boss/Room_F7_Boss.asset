@@ -20,6 +20,6 @@ MonoBehaviour:
   EliteCount: 3
   BossPool:
   - {fileID: 11400000, guid: ccf8db7bdc9ea194e94e9f0b6d102697, type: 2}
-  BossCount: 0
+  BossCount: 1
   Layout: {fileID: 11400000, guid: f371384cc355d3e4e9581499f91129d8, type: 2}
   Music: {fileID: 0}

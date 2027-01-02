@@ -24,7 +24,8 @@ public static class ItemFeedback
         if (item == null || item.Icon == null || !Application.isPlaying) return;
         EnsureHost();
 
-        Lane lane = major || item.IsMajor ? Lane.Major
+        // The item's IsMajor flag alone decides whether it slams in the centre
+        Lane lane = item.IsMajor ? Lane.Major
             : GameStateManager.Instance != null && GameStateManager.Instance.CurrentState == GameState.Combat ? Lane.Combat
             : Lane.Room;
 

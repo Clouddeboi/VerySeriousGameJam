@@ -149,10 +149,10 @@ MonoBehaviour:
   HitMarkerFadeTime: 0.15
   ParryTelegraph: 0.3
   ParryOuterSize: 360
-  ParryShrinkSpeed: 350
+  ParryShrinkSpeed: 1000
   ParryTargetSize: {x: 120, y: 220}
-  ParryPerfectWindow: 0.07
-  ParryGoodWindow: 0.18
+  ParryPerfectWindow: 0.02
+  ParryGoodWindow: 0.08
   ParryGoodReduction: 0.25
   ParryPerfectOnlyFailBonus: 0.2
   ParryPerfectHitStop: 0.15

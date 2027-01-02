@@ -23,6 +23,7 @@ MonoBehaviour:
   BaseAttackDamage: 35
   HealAmount: 25
   AttackElement: 7
+  Parry: 1
   ImmuneToOneShot: 1
   AttackWeight: 40
   MissWeight: 15
