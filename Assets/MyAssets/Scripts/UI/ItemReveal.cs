@@ -112,22 +112,33 @@ public class ItemReveal : MonoBehaviour
     {
         AudioManager.Instance?.PlayItemReveal(rarity);
 
-        float borderTime = Mathf.Max(0.05f, duration * 0.65f);
+        var theme = UITheme.Instance;
+        var rt = (RectTransform)target.transform;
+        Vector2 home = rt.anchoredPosition;
+
+        // The build-up is all border and shake; the reveal itself is a quick fade plus a pop
+        float borderTime = Mathf.Max(0.05f, duration);
         for (float t = 0f; t < borderTime && !skip(); t += Time.unscaledDeltaTime)
         {
-            ApplyBorder(t / borderTime);
+            float p = t / borderTime;
+            ApplyBorder(p);
+            rt.anchoredPosition = home + UnityEngine.Random.insideUnitCircle * theme.RevealShake * p;
             yield return null;
         }
+        rt.anchoredPosition = home;
         ApplyBorder(1f);
 
-        float showTime = Mathf.Max(0.05f, duration * 0.35f);
-        for (float t = 0f; t < showTime && !skip(); t += Time.unscaledDeltaTime)
+        float fade = Mathf.Max(0.01f, theme.RevealFade);
+        float pop = Mathf.Max(0.01f, theme.RevealPopTime);
+        for (float t = 0f; t < pop && !skip(); t += Time.unscaledDeltaTime)
         {
-            float p = t / showTime;
-            cover.color = new Color(0f, 0f, 0f, 1f - p);
-            SetTextAlpha(p);
+            float f = Mathf.Clamp01(t / fade);
+            cover.color = new Color(0f, 0f, 0f, 1f - f);
+            SetTextAlpha(f);
+            rt.localScale = Vector3.one * (1f + (theme.RevealPopScale - 1f) * Mathf.Sin(t / pop * Mathf.PI));
             yield return null;
         }
+        rt.localScale = Vector3.one;
         Finish();
     }
 

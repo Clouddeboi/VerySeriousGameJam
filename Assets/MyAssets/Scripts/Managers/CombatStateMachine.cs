@@ -35,6 +35,9 @@ public class CombatStateMachine : MonoBehaviour
         }
     }
 
+    [Header("Input")]
+    public KeyCode SkipTurnKey = KeyCode.W;
+
     [Header("Turn Pacing")]
     public float DelayBeforeEnemyTurn = 0.6f;
     public float DelayBetweenEnemyAttacks = 0.4f;
@@ -68,6 +71,19 @@ public class CombatStateMachine : MonoBehaviour
     {
         if (JournalUI.IsOpen) return;
         if (Input.GetKeyDown(KeyCode.Space)) PlayerSpinAndAttack();
+        else if (Input.GetKeyDown(SkipTurnKey)) SkipTurn();
+    }
+
+    public bool CanSkipTurn => (CurrentState == CombatState.SelectingTarget || CurrentState == CombatState.PlayerTurn) && CurrentPartyMember != null;
+
+    // Passes the turn without attacking. Buffs and debuffs still tick at the end of the round as normal
+    public void SkipTurn()
+    {
+        if (!CanSkipTurn) return;
+        var member = CurrentPartyMember;
+        Debug.Log($"[Combat] {member.Data.CharacterName} skips their turn.");
+        TextSpawner.SpawnSlotResultText($"{member.Data.CharacterName} skips", member.transform.position + Vector3.up * 1f);
+        AdvancePartyTurn();
     }
 
     // The previous target stays selected for the next turn so the player can spin straight away

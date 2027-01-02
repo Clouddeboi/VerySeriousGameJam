@@ -8358,6 +8358,7 @@ MonoBehaviour:
   itemPop: {fileID: 0}
   itemSlam: {fileID: 0}
   itemReveal: []
+  jackpot: {fileID: 0}
   slotResultShown: {fileID: 8300000, guid: 57ef8e4e8d3673a4ba4bcd2678962085, type: 3}
   playerAttack: {fileID: 8300000, guid: 86ea7c045af840142bb75f4fe19acafc, type: 3}
   enemyAttack: {fileID: 8300000, guid: 86ea7c045af840142bb75f4fe19acafc, type: 3}
@@ -8671,6 +8672,7 @@ MonoBehaviour:
   PassiveHandler: {fileID: 222486163}
   EnemyExecutor: {fileID: 2045473023}
   Enemies: []
+  SkipTurnKey: 119
   DelayBeforeEnemyTurn: 1.25
   DelayBetweenEnemyAttacks: 1
   DelayBeforeVictory: 1

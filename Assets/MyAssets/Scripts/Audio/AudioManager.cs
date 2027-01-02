@@ -25,6 +25,8 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip itemSlam;
     [Tooltip("Reward reveal stingers: Common, Rare, Epic, Legendary, Mythic (missing ones fall back to the item pop)")]
     [SerializeField] private AudioClip[] itemReveal;
+    [Tooltip("Jackpot hit; pitch rises with the number of jackpots in the attack")]
+    [SerializeField] private AudioClip jackpot;
     [SerializeField] private AudioClip slotResultShown;
     [SerializeField] private AudioClip playerAttack;
     [SerializeField] private AudioClip enemyAttack;
@@ -41,6 +43,7 @@ public class AudioManager : MonoBehaviour
     private AudioClip lastPlayed;
     private bool playlistActive;
     private AudioSource wheelSource;
+    private AudioSource jackpotSource;
 
     private void Awake()
     {
@@ -156,6 +159,22 @@ public class AudioManager : MonoBehaviour
     public void PlaySlotReelStop() => PlaySFX(slotReelStop);
     public void PlayItemPop() => PlaySFX(itemPop);
     public void PlayItemSlam() => PlaySFX(itemSlam);
+
+    // Own source so the raised pitch doesn't affect other sounds
+    public void PlayJackpot(int count)
+    {
+        if (jackpot == null) return;
+        var theme = UITheme.Instance;
+        if (jackpotSource == null)
+        {
+            jackpotSource = gameObject.AddComponent<AudioSource>();
+            jackpotSource.playOnAwake = false;
+            if (SFXSource != null) jackpotSource.outputAudioMixerGroup = SFXSource.outputAudioMixerGroup;
+        }
+        int steps = Mathf.Min(Mathf.Max(1, count), Mathf.Max(1, theme.JackpotPitchMaxCount)) - 1;
+        jackpotSource.pitch = theme.JackpotPitchBase + theme.JackpotPitchStep * steps;
+        jackpotSource.PlayOneShot(jackpot, SFXSource != null ? SFXSource.volume : 1f);
+    }
 
     public void PlayItemReveal(Rarity rarity)
     {

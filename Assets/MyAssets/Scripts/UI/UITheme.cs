@@ -71,6 +71,12 @@ public class UITheme : ScriptableObject
     public float ItemBorderThickness = 8f;
     [Range(20f, 100f)] public float ItemEffectTextPercent = 55f;
 
+    [Header("Skip turn button (next to the spin button)")]
+    public string SkipTurnLabel = "Skip ({0})";
+    public Vector2 SkipTurnButtonSize = new Vector2(200f, 60f);
+    [Tooltip("Offset from the spin button's position")]
+    public Vector2 SkipTurnButtonOffset = new Vector2(0f, -100f);
+
     [Header("Gold counter")]
     public Color GoldGainColor = new Color(0.3f, 1f, 0.3f, 1f);
     [Tooltip("Seconds the +x shows before it counts into the total")]
@@ -85,6 +91,12 @@ public class UITheme : ScriptableObject
     [Tooltip("Seconds each item takes to reveal: Common, Rare, Epic, Legendary, Mythic")]
     public float[] RevealTimes = { 0.5f, 0.9f, 1.4f, 2f, 2.8f };
     public float RevealGap = 0.15f;
+    [Tooltip("Max shake in pixels, reached at the end of the build-up")]
+    public float RevealShake = 6f;
+    [Tooltip("Seconds the black cover and text take to fade away")]
+    public float RevealFade = 0.08f;
+    public float RevealPopScale = 1.2f;
+    public float RevealPopTime = 0.2f;
     [Tooltip("How much the border flares white while it expands")]
     [Range(0f, 1f)] public float RevealGlow = 0.8f;
     [Tooltip("Chips and coins that rain down on both sides. Empty = the coin flip sprites.")]
@@ -197,7 +209,33 @@ public class UITheme : ScriptableObject
     public float JackpotPopTime = 0.3f;
     public float JackpotPopScale = 1.6f;
     public float JackpotShakeTime = 0.4f;
+    [Tooltip("Side-to-side shake in pixels; multiplied by the jackpot count")]
     public float JackpotShakeMagnitude = 8f;
+    [Tooltip("Extra pop scale added per additional jackpot")]
+    public float JackpotPopScalePerExtra = 0.25f;
+    [Tooltip("Pitch of the jackpot sound at 1 jackpot, and the increase per additional one")]
+    public float JackpotPitchBase = 1f;
+    public float JackpotPitchStep = 0.15f;
+    [Tooltip("Pitch stops rising after this many jackpots")]
+    public int JackpotPitchMaxCount = 3;
+
+    [Header("Hit particles")]
+    [Tooltip("Spawned at a random point on the hit enemy's sprite, one per hit")]
+    public GameObject HitParticlePrefab;
+    public float HitParticleBaseScale = 1f;
+    [Tooltip("Extra scale at the strongest hit")]
+    public float HitParticleMaxExtra = 1f;
+    [Tooltip("Damage at which the particle reaches its maximum size")]
+    public float HitParticleMaxDamage = 100f;
+    public float HitParticleLifetime = 1f;
+    [Tooltip("Spin speed in degrees per second (direction is random)")]
+    public float HitMarkerSpin = 360f;
+    public float HitMarkerPopTime = 0.15f;
+    [Tooltip("Scale multiplier reached at the peak of the pop")]
+    public float HitMarkerPopOvershoot = 1.4f;
+    [Tooltip("Seconds fully visible before fading")]
+    public float HitMarkerHold = 0.1f;
+    public float HitMarkerFadeTime = 0.15f;
 
     [Header("Hit stop (seconds, real time)")]
     public float HitStopNormal = 0.05f;

@@ -39,6 +39,9 @@ MonoBehaviour:
   ItemBorderSprite: {fileID: 6666815898834547914, guid: 55badaa5d98431943a353a39c2dde9ae, type: 3}
   ItemBorderThickness: 5
   ItemEffectTextPercent: 55
+  SkipTurnLabel: Skip ({0})
+  SkipTurnButtonSize: {x: 200, y: 60}
+  SkipTurnButtonOffset: {x: 0, y: -100}
   GoldGainColor: {r: 0.3, g: 1, b: 0.3, a: 1}
   GoldGainHold: 0.5
   GoldCountTime: 0.8
@@ -51,9 +54,16 @@ MonoBehaviour:
   - 2
   - 2.8
   RevealGap: 0.15
+  RevealShake: 6
+  RevealFade: 0.08
+  RevealPopScale: 1.2
+  RevealPopTime: 0.2
   RevealGlow: 0.8
   RainSprites:
-  - {fileID: -3051184868703253821, guid: 61b85288327f4b0419cacc16bfd52df3, type: 3}
+  - {fileID: -9176561757487762690, guid: 097bd1445b39f5641afd61558fd85172, type: 3}
+  - {fileID: 4434034538321665055, guid: 097bd1445b39f5641afd61558fd85172, type: 3}
+  - {fileID: 2933457456073532622, guid: 097bd1445b39f5641afd61558fd85172, type: 3}
+  - {fileID: -4026954929838449822, guid: 097bd1445b39f5641afd61558fd85172, type: 3}
   RewardItemNameSize: 0
   ShopItemNameSize: 0
   RainRate: 40
@@ -123,6 +133,15 @@ MonoBehaviour:
   JackpotPopScale: 1.6
   JackpotShakeTime: 0.4
   JackpotShakeMagnitude: 8
+  JackpotPopScalePerExtra: 0.25
+  JackpotPitchBase: 1
+  JackpotPitchStep: 0.15
+  JackpotPitchMaxCount: 3
+  HitParticlePrefab: {fileID: 502897159106137313, guid: e7cae0d12057a1e44a6fcc3d668e2f5a, type: 3}
+  HitParticleBaseScale: 1
+  HitParticleMaxExtra: 1
+  HitParticleMaxDamage: 100
+  HitParticleLifetime: 1
   HitStopNormal: 0.05
   HitStopHeavy: 0.12
   HealthBarTrailColor: {r: 0.9245283, g: 0.7400587, b: 0.30962977, a: 1}

@@ -97,6 +97,23 @@ public class PartyManager : MonoBehaviour
 
     public bool IsFull => ActiveMembers.Count >= MaxPartySize;
 
+    // Attack order is the list order, and each member moves to the slot matching their position
+    public void MoveMember(int from, int to)
+    {
+        if (from < 0 || from >= ActiveMembers.Count || to < 0 || to >= ActiveMembers.Count || from == to) return;
+        var member = ActiveMembers[from];
+        ActiveMembers.RemoveAt(from);
+        ActiveMembers.Insert(to, member);
+
+        for (int i = 0; i < ActiveMembers.Count; i++)
+        {
+            var m = ActiveMembers[i];
+            if (m == null || PartySlotTransforms == null || i >= PartySlotTransforms.Length || PartySlotTransforms[i] == null) continue;
+            m.transform.SetParent(PartySlotTransforms[i], false);
+            m.transform.position = PartySlotTransforms[i].position;
+        }
+    }
+
     public bool Contains(Character character)
     {
         foreach (var m in ActiveMembers)

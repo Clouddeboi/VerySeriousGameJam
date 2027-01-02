@@ -160,31 +160,45 @@ public class AttackIconRow : MonoBehaviour
         text.rectTransform.sizeDelta = new Vector2(600f, theme.JackpotFontSize * 1.5f);
         text.rectTransform.anchoredPosition = new Vector2(0f, theme.AttackIconSize.y * 0.5f + theme.JackpotOffset);
         spawned.Add(go);
-        StartCoroutine(JackpotPop(text.rectTransform, text.rectTransform.anchoredPosition));
+        StartCoroutine(JackpotPop(text.rectTransform, text.rectTransform.anchoredPosition, Mathf.Max(1, streak)));
+        AudioManager.Instance?.PlayJackpot(streak);
     }
 
-    private IEnumerator JackpotPop(RectTransform t, Vector2 home)
+    private IEnumerator JackpotPop(RectTransform t, Vector2 home, int count)
     {
         var theme = Theme;
+        // Centre pivot so the scale and the shake come from the middle of the text
+        t.pivot = new Vector2(0.5f, 0.5f);
+        t.anchoredPosition = home;
+
+        float peak = theme.JackpotPopScale + theme.JackpotPopScalePerExtra * (count - 1);
+        float shake = theme.JackpotShakeMagnitude * count;
         float pop = Mathf.Max(0.01f, theme.JackpotPopTime);
-        float time = 0f;
-        while (time < pop && t != null)
+
+        // One pop per jackpot, each followed by a side-to-side shake
+        float time;
+        for (int i = 0; i < count && t != null; i++)
         {
-            time += Time.deltaTime;
-            float p = Mathf.Clamp01(time / pop);
-            // Overshoot to the pop scale, then settle at 1
-            float scale = p < 0.6f
-                ? Mathf.Lerp(0f, theme.JackpotPopScale, p / 0.6f)
-                : Mathf.Lerp(theme.JackpotPopScale, 1f, (p - 0.6f) / 0.4f);
-            t.localScale = Vector3.one * scale;
-            yield return null;
+            time = 0f;
+            while (time < pop && t != null)
+            {
+                time += Time.deltaTime;
+                float p = Mathf.Clamp01(time / pop);
+                float scale = p < 0.6f
+                    ? Mathf.Lerp(i == 0 ? 0f : 1f, peak, p / 0.6f)
+                    : Mathf.Lerp(peak, 1f, (p - 0.6f) / 0.4f);
+                t.localScale = Vector3.one * scale;
+                yield return null;
+            }
         }
 
+        float shakeTime = theme.JackpotShakeTime * (1f + 0.5f * (count - 1));
         time = 0f;
-        while (time < theme.JackpotShakeTime && t != null)
+        while (time < shakeTime && t != null)
         {
             time += Time.deltaTime;
-            t.anchoredPosition = home + Random.insideUnitCircle * theme.JackpotShakeMagnitude;
+            float fade = 1f - time / shakeTime;
+            t.anchoredPosition = home + new Vector2(Mathf.Sin(time * 70f) * shake * fade, 0f);
             yield return null;
         }
         if (t != null)

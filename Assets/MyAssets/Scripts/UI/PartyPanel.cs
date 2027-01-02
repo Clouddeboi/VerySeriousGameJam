@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 // Top-left "Party" button and the panel of party member cards. Persistent across scenes: a bootstrap
@@ -43,6 +44,15 @@ public class PartyPanel : MonoBehaviour
     public Color FallenPortraitColor = new Color(0.3f, 0.3f, 0.3f, 1f);
     public Color GainColor = new Color(0.35f, 0.85f, 0.4f, 1f);
     public Color LossColor = new Color(0.9f, 0.3f, 0.3f, 1f);
+
+    [Header("Attack order badge (top-right of each portrait)")]
+    public float BadgeSize = 44f;
+    public float BadgeInset = 6f;
+    public float BadgeFontSize = 28f;
+    public Color BadgeColor = new Color(0f, 0f, 0f, 0.75f);
+    public Color BadgeTextColor = Color.white;
+
+    private bool dragging;
 
     private SlotMachineSystem slots;
     private GoldDisplayUI gold;
@@ -96,7 +106,7 @@ public class PartyPanel : MonoBehaviour
         if (Input.GetKeyDown(Key)) Toggle();
         else if (IsOpen && Input.GetKeyDown(KeyCode.Escape)) Close();
 
-        if (IsOpen && Time.unscaledTime >= nextRefresh)
+        if (IsOpen && !dragging && Time.unscaledTime >= nextRefresh)
         {
             nextRefresh = Time.unscaledTime + RefreshInterval;
             Refresh(false);
@@ -115,7 +125,11 @@ public class PartyPanel : MonoBehaviour
         Refresh(true);
     }
 
-    private void Close() => PanelRoot.SetActive(false);
+    private void Close()
+    {
+        dragging = false;
+        PanelRoot.SetActive(false);
+    }
 
     // ---------- Cards ----------
 
@@ -144,7 +158,74 @@ public class PartyPanel : MonoBehaviour
         if (available <= 1f) available = 1080f - PanelMargin * 3f - ButtonRect.sizeDelta.y;
         float cardHeight = (available - CardSpacing * (PartyManager.MaxPartySize - 1)) / PartyManager.MaxPartySize;
 
-        foreach (var card in cards) BuildCard(card, cardHeight);
+        int order = 0;
+        foreach (var card in cards) BuildCard(card, cardHeight, order++);
+    }
+
+    private bool CanDrag => GameStateManager.Instance != null && GameStateManager.Instance.CurrentState == GameState.Map;
+
+    // Drop position decides the new attack order; the party list itself is the order
+    private void DropCard(int from, int to)
+    {
+        if (from != to) PartyManager.Instance.MoveMember(from, to);
+        Refresh(true);
+    }
+
+    // Cards can be dragged up and down on the map to change the attack order
+    private class CardDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+    {
+        public PartyPanel panel;
+        public PartyCardView card;
+        public int index;
+
+        private RectTransform rt, list, placeholder;
+        private float grab;
+        private bool active;
+
+        public void OnBeginDrag(PointerEventData e)
+        {
+            if (!panel.CanDrag) return;
+            active = true;
+            panel.dragging = true;
+            rt = (RectTransform)transform;
+            list = panel.CardList;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(list, e.position, e.pressEventCamera, out var p);
+            grab = p.y - rt.localPosition.y;
+
+            // Keeps the gap open in the list while the card follows the pointer
+            var ph = new GameObject("DragPlaceholder", typeof(RectTransform), typeof(LayoutElement));
+            ph.transform.SetParent(list, false);
+            placeholder = (RectTransform)ph.transform;
+            placeholder.GetComponent<LayoutElement>().preferredHeight = card.Layout.preferredHeight;
+            placeholder.SetSiblingIndex(rt.GetSiblingIndex());
+            card.Layout.ignoreLayout = true;
+            rt.SetAsLastSibling();
+        }
+
+        public void OnDrag(PointerEventData e)
+        {
+            if (!active) return;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(list, e.position, e.pressEventCamera, out var p);
+            var pos = rt.localPosition;
+            pos.y = p.y - grab;
+            rt.localPosition = pos;
+
+            int above = 0;
+            foreach (RectTransform other in list)
+                if (other != rt && other != placeholder && other.localPosition.y > pos.y) above++;
+            placeholder.SetSiblingIndex(above);
+        }
+
+        public void OnEndDrag(PointerEventData e)
+        {
+            if (!active) return;
+            active = false;
+            int to = placeholder.GetSiblingIndex();
+            Destroy(placeholder.gameObject);
+            card.Layout.ignoreLayout = false;
+            panel.dragging = false;
+            panel.DropCard(index, to);
+        }
     }
 
     private class CardData
@@ -251,10 +332,14 @@ public class PartyPanel : MonoBehaviour
         Values = "Starting weight, then change from rewards/items"
     };
 
-    private void BuildCard(CardData data, float height)
+    private void BuildCard(CardData data, float height, int order)
     {
         var card = Instantiate(CardPrefab, CardList);
         card.name = data.Character.CharacterName + "Card";
+        var drag = card.gameObject.AddComponent<CardDrag>();
+        drag.panel = this;
+        drag.card = card;
+        drag.index = order;
         card.Layout.preferredHeight = height;
         card.Background.color = data.Dead ? DeadCardColor : CardColor;
 
@@ -264,6 +349,7 @@ public class PartyPanel : MonoBehaviour
             Debug.LogWarning($"[PartyPanel] {data.Character.CharacterName} has no RewardCardPortrait assigned.");
         card.Portrait.sprite = sprite;
         card.Portrait.color = data.Dead ? FallenPortraitColor : (sprite != null ? Color.white : CardColor);
+        BuildOrderBadge(card, order + 1);
 
         card.StripText.text = data.PortraitText;
         card.StripText.color = data.Dead ? DeadTextColor : TextColor;
@@ -275,6 +361,16 @@ public class PartyPanel : MonoBehaviour
 
         foreach (var pair in data.Items)
             Instantiate(ItemCellPrefab, card.ItemsGrid).Setup(pair.Key, pair.Value, UITheme.Instance.GetRarityColor(pair.Key.Rarity));
+    }
+
+    // Attack order number in the portrait's top-right corner, built in code and styled by the fields above
+    private void BuildOrderBadge(PartyCardView card, int number)
+    {
+        var rt = RuntimeUI.CreatePanel(card.Portrait.transform, "OrderBadge", BadgeColor);
+        RuntimeUI.Anchor(rt, Vector2.one, new Vector2(-BadgeInset, -BadgeInset), new Vector2(BadgeSize, BadgeSize));
+        var label = RuntimeUI.CreateText(rt, number.ToString(), BadgeFontSize, TextAlignmentOptions.Center, BadgeTextColor);
+        RuntimeUI.Stretch(label.rectTransform);
+        TooltipTarget.Attach(rt.gameObject, () => new TooltipData { Title = $"Attack Order: {number}" });
     }
 
     // Sits directly under the gold counter; stays at its saved position if there isn't one

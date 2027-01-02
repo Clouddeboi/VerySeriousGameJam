@@ -49,6 +49,7 @@ public class AttackExecutionSystem : MonoBehaviour
             int dealt = hpBefore - target.CurrentHP;
             var theme = UITheme.Instance;
             HitStop.Play(attack.IsHeavy || attack.OneShot ? theme.HitStopHeavy : theme.HitStopNormal);
+            SpawnHitParticle(target, dealt);
 
             if (attack.Spreads)
                 SpreadToOthers(attack, target, allEnemies);
@@ -99,6 +100,26 @@ public class AttackExecutionSystem : MonoBehaviour
             BuffDebuff.ApplyEffect(attacker, attack.SelfAppliedEffect);
 
         onComplete?.Invoke();
+    }
+
+    // One particle per hit at a random point on the target's sprite, bigger for stronger hits up to a cap
+    private static void SpawnHitParticle(Health target, int damage)
+    {
+        var theme = UITheme.Instance;
+        if (theme == null || theme.HitParticlePrefab == null || target == null) return;
+
+        Vector3 pos = target.transform.position;
+        var sr = target.GetComponentInChildren<SpriteRenderer>();
+        if (sr != null)
+        {
+            Bounds b = sr.bounds;
+            pos = new Vector3(UnityEngine.Random.Range(b.min.x, b.max.x), UnityEngine.Random.Range(b.min.y, b.max.y), b.center.z);
+        }
+
+        float strength = theme.HitParticleMaxDamage > 0f ? Mathf.Clamp01(damage / theme.HitParticleMaxDamage) : 0f;
+        var fx = UnityEngine.Object.Instantiate(theme.HitParticlePrefab, pos, Quaternion.identity);
+        HitMarkerFX.Apply(fx, theme.HitParticleBaseScale + theme.HitParticleMaxExtra * strength);
+        UnityEngine.Object.Destroy(fx, theme.HitParticleLifetime);
     }
 
     private void ApplyElementEffect(Attack attack, Health target)

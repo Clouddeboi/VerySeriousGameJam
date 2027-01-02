@@ -54,6 +54,11 @@ public class PartyMember : MonoBehaviour
 
         HealthBar?.Initialize(Health, transform);
         EffectGrid?.Initialize(buffDebuff, Health, transform);
+
+        var visual = GetComponent<StatusEffectVisual>();
+        if (visual == null) visual = gameObject.AddComponent<StatusEffectVisual>();
+        visual.BodyRenderer = SpriteRenderer;
+        visual.Initialize(buffDebuff, Health);
     }
 
     private void HandleDamaged()
