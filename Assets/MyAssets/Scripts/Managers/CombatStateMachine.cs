@@ -83,6 +83,7 @@ public class CombatStateMachine : MonoBehaviour
         var member = CurrentPartyMember;
         Debug.Log($"[Combat] {member.Data.CharacterName} skips their turn.");
         TextSpawner.SpawnSlotResultText($"{member.Data.CharacterName} skips", member.transform.position + Vector3.up * 1f);
+        AudioManager.Instance.PlaySkipTurn();
         AdvancePartyTurn();
     }
 
@@ -347,7 +348,7 @@ public class CombatStateMachine : MonoBehaviour
             TextSpawner.SpawnActionResultText(chosenAction,
                 ActionWheel.transform.position + Vector3.up * 0.5f);
 
-            EnemyExecutor.ExecuteAction(enemy, chosenAction, Enemies);
+            yield return EnemyExecutor.ExecuteAction(enemy, chosenAction, Enemies);
             BuffDebuff.TickEffects(enemy.Health);
 
             yield return new WaitForSeconds(DelayBetweenEnemyAttacks);

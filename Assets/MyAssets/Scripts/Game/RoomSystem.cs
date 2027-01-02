@@ -184,6 +184,7 @@ public class RoomSystem : MonoBehaviour
         }
 
         RewardRain.Play();
+        AudioManager.Instance?.PlayVictory();
         Rewards.PresentChoices(gold, () =>
         {
             RewardRain.Stop();

@@ -6,7 +6,7 @@ public class DamageSystem : MonoBehaviour
 
     public void ResolveDamage(Health source, Health target, int baseAmount, bool isEnemyAttack,
         ElementType element = ElementType.None, EnemyData targetData = null,
-        Character targetCharacter = null, bool ignoreResistances = false)
+        Character targetCharacter = null, bool ignoreResistances = false, float damageScale = 1f)
     {
         float mult = source != null ? BuffDebuff.GetOutgoingDamageMultiplier(source) : 1f;
         float damageF = baseAmount * mult;
@@ -50,6 +50,7 @@ public class DamageSystem : MonoBehaviour
             float reduction = BuffDebuff.GetDefenseReduction(target);
             if (reduction > 0f) damageF /= 1f - Mathf.Min(reduction, 0.95f);
         }
+        damageF *= damageScale; // parry
         int damage = Mathf.RoundToInt(damageF);
         // Rounding must never turn a real hit into 0 (e.g. 1 damage x 0.5 resistance)
         if (damage < 1 && baseAmount > 0 && damageF > 0f) damage = 1;

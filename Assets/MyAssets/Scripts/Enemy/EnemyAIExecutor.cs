@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -8,13 +9,13 @@ public class EnemyAIExecutor : MonoBehaviour
     public FloatingTextSpawner TextSpawner;
     public PartyPassiveHandler PassiveHandler;
 
-    public void ExecuteAction(EnemyAI actor, EnemyActionType action,
+    public IEnumerator ExecuteAction(EnemyAI actor, EnemyActionType action,
         List<EnemyAI> allEnemies)
     {
         switch (action)
         {
             case EnemyActionType.Attack:
-                ExecuteAttack(actor, allEnemies);
+                yield return ExecuteAttack(actor, allEnemies);
                 break;
             case EnemyActionType.Miss:
                 Debug.Log($"[EnemyAI] {actor.Data.EnemyName} missed!");
@@ -28,26 +29,62 @@ public class EnemyAIExecutor : MonoBehaviour
         }
     }
 
-    private void ExecuteAttack(EnemyAI actor, List<EnemyAI> allEnemies)
+    // Returns the damage multiplier for the result (0 = fully blocked) and plays the feedback
+    private float ApplyParryResult(ParryResult result, bool perfectOnly, PartyMember member)
+    {
+        var theme = UITheme.Instance;
+        Vector3 pos = member.transform.position + Vector3.up * 1.5f;
+
+        switch (result)
+        {
+            case ParryResult.Perfect:
+                TextSpawner?.SpawnEffectAppliedText(theme.ParryPerfectText, true, pos);
+                AudioManager.Instance?.PlayParryPerfect();
+                HitStop.Play(theme.ParryPerfectHitStop);
+                return 0f;
+
+            case ParryResult.Good:
+                if (perfectOnly)
+                {
+                    TextSpawner?.SpawnEffectAppliedText(theme.ParryFailText, false, pos);
+                    return 1f;
+                }
+                TextSpawner?.SpawnEffectAppliedText(theme.ParryGoodText, true, pos);
+                AudioManager.Instance?.PlayParryGood();
+                return 1f - theme.ParryGoodReduction;
+
+            default:
+                TextSpawner?.SpawnEffectAppliedText(theme.ParryFailText, false, pos);
+                AudioManager.Instance?.PlayParryFail();
+                return perfectOnly ? 1f + theme.ParryPerfectOnlyFailBonus : 1f;
+        }
+    }
+
+    private void Swing(EnemyAI actor)
     {
         actor.PlayAttackAnimationOnly();
         AudioManager.Instance.PlayEnemyAttack(actor.Data.AttackSFX);
+    }
 
+    private IEnumerator ExecuteAttack(EnemyAI actor, List<EnemyAI> allEnemies)
+    {
         var hostileEnemyTarget = FindHostileTarget(actor, allEnemies);
         if (hostileEnemyTarget != null)
         {
+            Swing(actor);
             Debug.Log($"[EnemyAI] {actor.Data.EnemyName} attacks hostile {hostileEnemyTarget.Data.EnemyName}");
             DamageSystem.ResolveDamage(actor.Health, hostileEnemyTarget.Health,
                 actor.AttackDamage, isEnemyAttack: false,
                 actor.Data.AttackElement, hostileEnemyTarget.Data);
-            return;
+            yield break;
         }
 
         var partyTarget = SelectPartyTarget(actor.Data.TargetStrategy);
         if (partyTarget == null)
         {
+            Swing(actor);
             Debug.Log($"[EnemyAI] {actor.Data.EnemyName} found no valid party target.");
-            return;
+            yield break;
         }
 
         Debug.Log($"[EnemyAI] {actor.Data.EnemyName} attacks {partyTarget.Data.CharacterName} for {actor.AttackDamage}");
@@ -67,16 +104,35 @@ public class EnemyAIExecutor : MonoBehaviour
 
         if (!immune && ItemEffects.RollDodge(partyTarget.Data, actor))
         {
+            Swing(actor);
+            AudioManager.Instance?.PlayDodge();
             TextSpawner?.SpawnEffectAppliedText("Dodged!", true,
                 partyTarget.transform.position + Vector3.up * 1.5f);
-            return;
+            yield break;
         }
+
+        // Parry skill check happens before the swing so the player reacts to the telegraph
+        float damageScale = 1f;
+        if (!immune && actor.Data.Parry != ParryMode.Unparryable)
+        {
+            var result = ParryResult.Fail;
+            yield return Parry.Run(partyTarget, r => result = r);
+            damageScale = ApplyParryResult(result, actor.Data.Parry == ParryMode.PerfectOnly, partyTarget);
+
+            if (damageScale <= 0f)
+            {
+                Swing(actor);
+                yield break;
+            }
+        }
+
+        Swing(actor);
 
         if (!immune)
         {
             DamageSystem.ResolveDamage(actor.Health, partyTarget.Health,
                 actor.AttackDamage, isEnemyAttack: true,
-                actor.Data.AttackElement, targetCharacter: partyTarget.Data);
+                actor.Data.AttackElement, targetCharacter: partyTarget.Data, damageScale: damageScale);
 
             PassiveHandler.HandlePlayerAttacked(partyTarget, actor,
                 new List<EnemyAI>(allEnemies));

@@ -53,6 +53,7 @@ public class ItemReveal : MonoBehaviour
 
     private void Finish()
     {
+        AudioManager.Instance?.StopItemReveal();
         cover.gameObject.SetActive(false);
         SetTextAlpha(1f);
         ApplyBorder(1f);
@@ -110,23 +111,42 @@ public class ItemReveal : MonoBehaviour
 
     private IEnumerator Reveal(float duration, Func<bool> skip)
     {
-        AudioManager.Instance?.PlayItemReveal(rarity);
+        AudioManager.Instance?.PlayItemRevealBuildUp();
+        AudioManager.Instance?.PlayItemRevealPowerUp(Rarity.Common);
 
         var theme = UITheme.Instance;
         var rt = (RectTransform)target.transform;
         Vector2 home = rt.anchoredPosition;
 
-        // The build-up is all border and shake; the reveal itself is a quick fade plus a pop
+        // The build-up is all border and shake; each rarity stage reached recolours the border and punches harder
+        int stages = (int)rarity + 1;
         float borderTime = Mathf.Max(0.05f, duration);
+        int stage = 0;
+        float sinceStage = 99f;
+        Color finalColor = color;
         for (float t = 0f; t < borderTime && !skip(); t += Time.unscaledDeltaTime)
         {
             float p = t / borderTime;
+            int now = Mathf.Min(stages - 1, Mathf.FloorToInt(p * stages));
+            if (now != stage)
+            {
+                stage = now; sinceStage = 0f;
+                AudioManager.Instance?.PlayItemRevealPowerUp((Rarity)stage);
+            }
+            sinceStage += Time.unscaledDeltaTime;
+            color = theme.GetRarityColor((Rarity)stage);
             ApplyBorder(p);
-            rt.anchoredPosition = home + UnityEngine.Random.insideUnitCircle * theme.RevealShake * p;
+            float pulse = Mathf.Clamp01(1f - sinceStage / 0.25f);
+            rt.anchoredPosition = home + UnityEngine.Random.insideUnitCircle * theme.RevealShake * p * (1f + stage * 0.75f);
+            rt.localScale = Vector3.one * (1f + 0.06f * stage * pulse);
             yield return null;
         }
+        color = finalColor;
+        rt.localScale = Vector3.one;
         rt.anchoredPosition = home;
         ApplyBorder(1f);
+        AudioManager.Instance?.StopItemReveal();
+        if (!skip()) AudioManager.Instance?.PlayItemReveal(rarity);
 
         float fade = Mathf.Max(0.01f, theme.RevealFade);
         float pop = Mathf.Max(0.01f, theme.RevealPopTime);

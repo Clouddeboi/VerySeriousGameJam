@@ -65,6 +65,7 @@ public class EnemyAI : MonoBehaviour
     {
         if (deathHandled) return;
         deathHandled = true;
+        AudioManager.Instance?.PlayEnemyDeath();
 
         if (SpriteRenderer != null) SpriteRenderer.enabled = false;
         var collider = GetComponent<Collider2D>();

@@ -28,6 +28,76 @@ public static class RewardRain
         host = null;
     }
 
+    // Small fan of chips shot outwards from two screen points (jackpot text ends)
+    public static void Burst(Vector2 leftScreen, Vector2 rightScreen, int count = 8)
+    {
+        if (!Application.isPlaying) return;
+        var canvas = RuntimeUI.CreateCanvas("RewardRainBurst", SortingOrder);
+        var b = canvas.gameObject.AddComponent<BurstHost>();
+        b.Init((RectTransform)canvas.transform, leftScreen, rightScreen, count);
+    }
+
+    private class BurstHost : MonoBehaviour
+    {
+        private const float Life = 0.9f, Gravity = 1400f;
+        private RectTransform[] rts;
+        private Image[] images;
+        private Vector2[] vel;
+        private float age;
+
+        public void Init(RectTransform area, Vector2 leftScreen, Vector2 rightScreen, int count)
+        {
+            var theme = UITheme.Instance;
+            var sprites = theme.RainSprites != null && theme.RainSprites.Length > 0
+                ? theme.RainSprites
+                : new[] { theme.CoinHeadsSprite, theme.CoinTailsSprite };
+            float size = area.rect.height * theme.RainSize * 0.6f;
+
+            rts = new RectTransform[count * 2];
+            images = new Image[count * 2];
+            vel = new Vector2[count * 2];
+            for (int side = 0; side < 2; side++)
+            {
+                RectTransformUtility.ScreenPointToLocalPointInRectangle(area, side == 0 ? leftScreen : rightScreen, null, out var local);
+                for (int i = 0; i < count; i++)
+                {
+                    int k = side * count + i;
+                    var go = new GameObject("Chip", typeof(RectTransform), typeof(Image));
+                    go.transform.SetParent(area, false);
+                    var img = go.GetComponent<Image>();
+                    img.raycastTarget = false;
+                    img.preserveAspect = true;
+                    img.sprite = sprites[Random.Range(0, sprites.Length)];
+                    var rt = (RectTransform)go.transform;
+                    rt.sizeDelta = Vector2.one * size * Random.Range(0.7f, 1.2f);
+                    rt.anchoredPosition = local;
+                    rts[k] = rt;
+                    images[k] = img;
+                    // Outwards: left side fires left, right side fires right, with an upward spread
+                    float angle = Random.Range(-35f, 55f) * Mathf.Deg2Rad;
+                    float speed = Random.Range(500f, 900f);
+                    vel[k] = new Vector2(Mathf.Cos(angle) * (side == 0 ? -1f : 1f), Mathf.Sin(angle)) * speed;
+                }
+            }
+        }
+
+        private void Update()
+        {
+            float dt = Time.unscaledDeltaTime;
+            age += dt;
+            for (int k = 0; k < rts.Length; k++)
+            {
+                vel[k].y -= Gravity * dt;
+                rts[k].anchoredPosition += vel[k] * dt;
+                rts[k].Rotate(0f, 0f, 360f * dt * (k % 2 == 0 ? 1f : -1f));
+                var c = images[k].color;
+                c.a = Mathf.Clamp01(1f - age / Life);
+                images[k].color = c;
+            }
+            if (age >= Life) Destroy(gameObject);
+        }
+    }
+
     private class RainHost : MonoBehaviour
     {
         private class Chip

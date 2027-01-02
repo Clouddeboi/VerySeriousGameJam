@@ -29,6 +29,7 @@ public class AttackExecutionSystem : MonoBehaviour
         {
             target.TextSpawner?.SpawnEffectAppliedText("Miss!", false,
                 target.transform.position + target.DamageNumberOffset);
+            AudioManager.Instance?.PlayAttackMiss();
             yield return null;
         }
 

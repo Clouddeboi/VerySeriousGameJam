@@ -27,6 +27,10 @@ public class EnemyData : ScriptableObject
     [Header("Attack Element (None = non-elemental)")]
     public ElementType AttackElement = ElementType.None;
 
+    [Header("Parry")]
+    [Tooltip("Normal = timing skill check, Unparryable = no skill check, PerfectOnly = only a Perfect parry helps")]
+    public ParryMode Parry = ParryMode.Normal;
+
     [Header("One-Shot (OH-KO) Immunity")]
     public bool ImmuneToOneShot = false;
 

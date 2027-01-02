@@ -455,6 +455,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ModifierSlotReel
       objectReference: {fileID: 0}
+    - target: {fileID: 5140840436745247547, guid: e1dd143f9e744ea4190adee31af285bd, type: 3}
+      propertyPath: SpinDuration
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8353,20 +8357,36 @@ MonoBehaviour:
   - {fileID: 8300000, guid: d5723e1c87df8244f92f38ad969c7a4e, type: 3}
   bossMusic: {fileID: 8300000, guid: eb7226d3ff8b0824688d389f1dd29ccf, type: 3}
   ambushMusic: {fileID: 8300000, guid: 701a2e2b4a61bb24aafffb2f0a522dd3, type: 3}
-  slotReelSpin: {fileID: 8300000, guid: df6b3877029547d428e2655ba13f0cd6, type: 3}
-  slotReelStop: {fileID: 0}
+  slotReelSpin: {fileID: 8300000, guid: d09385294e2c895448645244815c9da1, type: 3}
+  slotSpinStart: {fileID: 8300000, guid: 89696e7cf13b73e48b2abbbf4153a9df, type: 3}
+  slotReelStop: {fileID: 8300000, guid: 451846967ce334940b6f943215462ce7, type: 3}
   itemPop: {fileID: 0}
   itemSlam: {fileID: 0}
+  itemRevealBuildUp: {fileID: 8300000, guid: ad0a10a44050d2c4b8a684e7f14b49c7, type: 3}
+  itemRevealPowerUp: []
   itemReveal: []
-  jackpot: {fileID: 0}
+  jackpot: {fileID: 8300000, guid: b8d95b39946750745b0ea53f9ee978da, type: 3}
+  parryPerfect: {fileID: 8300000, guid: 03547aa3bb6f8e648a107a277442be96, type: 3}
+  parryGood: {fileID: 8300000, guid: 5ee09e8ab0fc3544ab5a859033ca14d2, type: 3}
+  parryFail: {fileID: 8300000, guid: 4f8df0e3d4ab7e345bc334f676695403, type: 3}
+  partyDeath: {fileID: 0}
+  enemyDeath: {fileID: 0}
+  heal: {fileID: 0}
+  attackMiss: {fileID: 8300000, guid: cc701464d59aa1c4c9e9fb063c58e0af, type: 3}
+  dodge: {fileID: 0}
+  skipTurn: {fileID: 0}
+  goldGain: {fileID: 8300000, guid: f6441789e4242814fa78f760593cd626, type: 3}
+  victory: {fileID: 0}
+  defeat: {fileID: 0}
+  partyReorder: {fileID: 8300000, guid: 5f7e2d6453ed0794c8b1c10ed0242ca7, type: 3}
   slotResultShown: {fileID: 8300000, guid: 57ef8e4e8d3673a4ba4bcd2678962085, type: 3}
   playerAttack: {fileID: 8300000, guid: 86ea7c045af840142bb75f4fe19acafc, type: 3}
   enemyAttack: {fileID: 8300000, guid: 86ea7c045af840142bb75f4fe19acafc, type: 3}
   playerHurt: {fileID: 8300000, guid: 73f47441e3d92c14589b673e9020c1c3, type: 3}
   enemyHurt: {fileID: 8300000, guid: 86ea7c045af840142bb75f4fe19acafc, type: 3}
   buyItem: {fileID: 8300000, guid: ef505e6cd488ce142969376662a103bd, type: 3}
-  enterRoom: {fileID: 8300000, guid: 94c8292f596c1d8438fe35bcffa9d922, type: 3}
-  exitRoom: {fileID: 8300000, guid: 94c8292f596c1d8438fe35bcffa9d922, type: 3}
+  enterRoom: {fileID: 8300000, guid: b2ebd05415257d44f8be9de9ebb26f2c, type: 3}
+  exitRoom: {fileID: 8300000, guid: be6e0dbd49721e04f8988265c8a70feb, type: 3}
   enemyWheelSpin: {fileID: 8300000, guid: 98a135049a2238649b08fbc906f48137, type: 3}
   enemyWheelResult: {fileID: 8300000, guid: b55b4217b303bbb4697285b05ef21d0a, type: 3}
   spinReady: {fileID: 8300000, guid: ea7f03fe8f69cc547b5e6b57b5c4ece8, type: 3}
@@ -18927,6 +18947,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: WeaponSlotReel
       objectReference: {fileID: 0}
+    - target: {fileID: 5140840436745247547, guid: ab7b5a20157a9824d895bd71526bf4b7, type: 3}
+      propertyPath: SpinDuration
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -19755,6 +19779,10 @@ PrefabInstance:
     - target: {fileID: 2112085155886271787, guid: b88e97887260f9540a24844d03d33fe9, type: 3}
       propertyPath: m_Name
       value: ElementSlotReel
+      objectReference: {fileID: 0}
+    - target: {fileID: 5140840436745247547, guid: b88e97887260f9540a24844d03d33fe9, type: 3}
+      propertyPath: SpinDuration
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

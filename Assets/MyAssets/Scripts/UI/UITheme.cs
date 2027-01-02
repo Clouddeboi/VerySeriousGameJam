@@ -237,6 +237,34 @@ public class UITheme : ScriptableObject
     public float HitMarkerHold = 0.1f;
     public float HitMarkerFadeTime = 0.15f;
 
+    [Header("Parry (enemy attacks, real time)")]
+    [Tooltip("Seconds the target circle shows before the shrinking circle appears")]
+    public float ParryTelegraph = 0.4f;
+    [Tooltip("Fixed diameter the big circle starts at (canvas units). The target always spawns inside it.")]
+    public float ParryOuterSize = 360f;
+    [Tooltip("How fast the big circle shrinks (canvas units per second). A smaller target takes longer to reach.")]
+    public float ParryShrinkSpeed = 350f;
+    [Tooltip("Min and max diameter of the random target circle (canvas units); kept inside the big circle")]
+    public Vector2 ParryTargetSize = new Vector2(100f, 220f);
+    [Tooltip("Seconds either side of a perfect match that count as Perfect")]
+    public float ParryPerfectWindow = 0.07f;
+    [Tooltip("Seconds either side of a perfect match that count as Good")]
+    public float ParryGoodWindow = 0.18f;
+    [Range(0f, 1f)] public float ParryGoodReduction = 0.25f;
+    [Tooltip("Extra damage taken when a Perfect-Only attack isn't perfectly parried")]
+    public float ParryPerfectOnlyFailBonus = 0.2f;
+    public float ParryPerfectHitStop = 0.15f;
+    [Tooltip("Hollow circle sprite. Empty = a circle is generated.")]
+    public Sprite ParryRingSprite;
+    public Color ParryTargetColor = new Color(1f, 1f, 1f, 0.45f);
+    public Color ParryShrinkColor = new Color(1f, 1f, 1f, 0.9f);
+    public Color ParryPerfectColor = new Color(1f, 0.84f, 0f, 1f);
+    public Color ParryGoodColor = new Color(0.4f, 1f, 0.5f, 1f);
+    public Color ParryFailColor = new Color(1f, 0.3f, 0.3f, 1f);
+    public string ParryPerfectText = "Perfect Parry!";
+    public string ParryGoodText = "Good Parry!";
+    public string ParryFailText = "Parry Failed!";
+
     [Header("Hit stop (seconds, real time)")]
     public float HitStopNormal = 0.05f;
     [Tooltip("Critical, Double Damage and OH-KO hits")]

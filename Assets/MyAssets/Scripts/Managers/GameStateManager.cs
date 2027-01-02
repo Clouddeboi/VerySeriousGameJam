@@ -25,6 +25,7 @@ public class GameStateManager : MonoBehaviour
     public void SetGameOver(GameOverReason reason)
     {
         LastGameOverReason = reason;
+        if (reason == GameOverReason.Defeat) AudioManager.Instance?.PlayDefeat();
         SetState(GameState.GameOver);
     }
 }

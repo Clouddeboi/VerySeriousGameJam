@@ -197,5 +197,16 @@ public static class ItemFeedback
         AudioManager.Instance?.PlayItemSlam();
         if (CameraShake.Instance != null) CameraShake.Instance.Shake(theme.ItemSlamShakeTime, theme.ItemSlamShakeMagnitude);
 
+        // Pop overshoot plus a shake on the icon itself
+        const float settle = 0.35f;
+        Vector3 home = rt.localPosition;
+        for (float t = 0f; t < settle && rt != null; t += Time.unscaledDeltaTime)
+        {
+            float p = t / settle;
+            rt.localScale = Vector3.one * (1f + 0.3f * (1f - p) * (1f - p));
+            rt.localPosition = home + (Vector3)(Random.insideUnitCircle * 18f * (1f - p));
+            yield return null;
+        }
+        if (rt != null) { rt.localScale = Vector3.one; rt.localPosition = home; }
     }
 }

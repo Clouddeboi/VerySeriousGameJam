@@ -162,6 +162,14 @@ public class AttackIconRow : MonoBehaviour
         spawned.Add(go);
         StartCoroutine(JackpotPop(text.rectTransform, text.rectTransform.anchoredPosition, Mathf.Max(1, streak)));
         AudioManager.Instance?.PlayJackpot(streak);
+
+        // Coins fan out from both ends of the text
+        var canvas = GetComponentInParent<Canvas>();
+        Camera cam = canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
+        Vector3 centre = text.rectTransform.position;
+        float half = text.preferredWidth * 0.5f * transform.lossyScale.x;
+        RewardRain.Burst(RectTransformUtility.WorldToScreenPoint(cam, centre - new Vector3(half, 0f, 0f)),
+                         RectTransformUtility.WorldToScreenPoint(cam, centre + new Vector3(half, 0f, 0f)));
     }
 
     private IEnumerator JackpotPop(RectTransform t, Vector2 home, int count)

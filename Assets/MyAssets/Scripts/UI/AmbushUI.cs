@@ -48,6 +48,7 @@ public class AmbushUI : OptionRoomUI
         }
 
         Coin.sprite = heads ? Theme.CoinHeadsSprite : Theme.CoinTailsSprite;
+        AudioManager.Instance.StopSlotReelSpin();
         yield return Pop();
         yield return new WaitForSeconds(Theme.CoinResultPause);
 

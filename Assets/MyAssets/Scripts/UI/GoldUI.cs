@@ -46,6 +46,7 @@ public class GoldDisplayUI : MonoBehaviour
     {
         var theme = UITheme.Instance;
         EnsureGainText();
+        AudioManager.Instance?.PlayGoldGain();
         gainText.gameObject.SetActive(true);
         PlaceGainText();
 

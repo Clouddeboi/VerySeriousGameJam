@@ -65,6 +65,7 @@ public class PartyMember : MonoBehaviour
     {
         Animator?.PlayDamageReaction();
         cameraShake?.Shake(0.15f, 0.12f);
+        AudioManager.Instance?.PlayPlayerHurt();
     }
 
     // Pulses a white overlay while this member is the one about to act (picking a target / waiting to spin).
@@ -111,6 +112,7 @@ public class PartyMember : MonoBehaviour
     // The object stays alive so the party list and turn order keep working
     private void HandleDeath()
     {
+        AudioManager.Instance?.PlayPartyDeath();
         EndBeastForm(null);
         var bones = FindPassiveEffect(PassiveEffectType.BonePileRevive);
         bool showBones = bones != null && Data.BonePileSprite != null && SpriteRenderer != null;

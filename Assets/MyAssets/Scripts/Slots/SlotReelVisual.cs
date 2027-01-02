@@ -24,9 +24,16 @@ public class SlotReelVisual : MonoBehaviour
         originalLocalPos = IconImage.transform.localPosition;
     }
 
-    public void PlaySpin(Sprite finalSprite, System.Action onComplete = null, bool silent = false)
+    private bool silentSpin;
+
+    private System.Action onLanded;
+
+    // onLanded fires the instant the final icon is shown, before the landing impact
+    public void PlaySpin(Sprite finalSprite, System.Action onComplete = null, bool silent = false, System.Action onLanded = null)
     {
         StopAllCoroutines();
+        silentSpin = silent;
+        this.onLanded = onLanded;
         if (!silent) AudioManager.Instance.PlaySlotReelSpin();
         StartCoroutine(SpinRoutine(finalSprite, onComplete));
     }
@@ -51,6 +58,8 @@ public class SlotReelVisual : MonoBehaviour
         }
 
         IconImage.sprite = finalSprite;
+        if (!silentSpin) AudioManager.Instance.StopSlotReelSpin();
+        onLanded?.Invoke();
 
         yield return StartCoroutine(LandingImpact());
 

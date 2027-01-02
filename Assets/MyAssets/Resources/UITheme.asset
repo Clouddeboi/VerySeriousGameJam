@@ -142,6 +142,29 @@ MonoBehaviour:
   HitParticleMaxExtra: 1
   HitParticleMaxDamage: 100
   HitParticleLifetime: 1
+  HitMarkerSpin: 360
+  HitMarkerPopTime: 0.15
+  HitMarkerPopOvershoot: 1.4
+  HitMarkerHold: 0.1
+  HitMarkerFadeTime: 0.15
+  ParryTelegraph: 0.3
+  ParryOuterSize: 360
+  ParryShrinkSpeed: 350
+  ParryTargetSize: {x: 120, y: 220}
+  ParryPerfectWindow: 0.07
+  ParryGoodWindow: 0.18
+  ParryGoodReduction: 0.25
+  ParryPerfectOnlyFailBonus: 0.2
+  ParryPerfectHitStop: 0.15
+  ParryRingSprite: {fileID: 0}
+  ParryTargetColor: {r: 1, g: 1, b: 1, a: 0.45}
+  ParryShrinkColor: {r: 1, g: 1, b: 1, a: 0.9}
+  ParryPerfectColor: {r: 1, g: 0.84, b: 0, a: 1}
+  ParryGoodColor: {r: 0.4, g: 1, b: 0.5, a: 1}
+  ParryFailColor: {r: 1, g: 0.3, b: 0.3, a: 1}
+  ParryPerfectText: PARRY!
+  ParryGoodText: BLOCKED!
+  ParryFailText: FAIL!
   HitStopNormal: 0.05
   HitStopHeavy: 0.12
   HealthBarTrailColor: {r: 0.9245283, g: 0.7400587, b: 0.30962977, a: 1}

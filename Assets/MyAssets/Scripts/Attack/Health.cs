@@ -126,5 +126,6 @@ public class Health : MonoBehaviour
 
         if (actualHeal > 0 && TextSpawner != null)
             TextSpawner.SpawnHealNumber(actualHeal, transform.position + HealNumberOffset);
+        if (actualHeal > 0) AudioManager.Instance?.PlayHeal();
     }
 }

@@ -39,7 +39,7 @@ public class SlotMachineUI : MonoBehaviour
         System.Action onComplete)
     {
         RefreshLockIcons();
-
+        AudioManager.Instance.PlaySlotSpinStart(); 
         Sprite weaponSprite = result.Weapon ? result.Weapon.Icon : null;
         Sprite elementSprite = result.Element ? result.Element.Icon : null;
         Sprite modifierSprite = result.Modifier ? result.Modifier.Icon : null;
@@ -70,10 +70,9 @@ public class SlotMachineUI : MonoBehaviour
         {
             WeaponReelVisual.PlaySpin(weaponSprite, () =>
             {
-                OnReelLanded();
                 AddToRow(weaponSprite, AttackIconRow.WeaponGroup, WeaponReelVisual);
                 runSteps();
-            });
+            }, false, OnReelLanded);
         }
     }
 
@@ -85,11 +84,10 @@ public class SlotMachineUI : MonoBehaviour
         bool last = index == steps.Count - 1;
         step.reel.PlaySpin(step.sprite, () =>
         {
-            OnReelLanded();
             // The attack only starts once the final icon has landed in the row
             AddToRow(step.sprite, step.group, step.reel, last ? onComplete : null);
             if (!last) StartCoroutine(NextStep(steps, index + 1, onComplete));
-        });
+        }, false, OnReelLanded);
     }
 
     private System.Collections.IEnumerator NextStep(List<(SlotReelVisual reel, Sprite sprite, int group)> steps, int index, System.Action onComplete)

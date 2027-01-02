@@ -167,7 +167,7 @@ public class PartyPanel : MonoBehaviour
     // Drop position decides the new attack order; the party list itself is the order
     private void DropCard(int from, int to)
     {
-        if (from != to) PartyManager.Instance.MoveMember(from, to);
+        if (from != to) { PartyManager.Instance.MoveMember(from, to); AudioManager.Instance?.PlayPartyReorder(); }
         Refresh(true);
     }
 

@@ -17,16 +17,44 @@ public class AudioManager : MonoBehaviour
 
     [Header("---SFX Clips---")]
     [SerializeField] private AudioClip slotReelSpin;
+    [Tooltip("Plays once when the player starts a spin")]
+    [SerializeField] private AudioClip slotSpinStart;
     [Tooltip("Plays each time a reel stops")]
     [SerializeField] private AudioClip slotReelStop;
     [Tooltip("Item icon pops up (combat, room or reward)")]
     [SerializeField] private AudioClip itemPop;
     [Tooltip("Major item slams onto the screen")]
     [SerializeField] private AudioClip itemSlam;
-    [Tooltip("Reward reveal stingers: Common, Rare, Epic, Legendary, Mythic (missing ones fall back to the item pop)")]
+    [Tooltip("Plays during the reveal build-up (loops) and stops when the item is revealed")]
+    [SerializeField] private AudioClip itemRevealBuildUp;
+    [Tooltip("Plays each time the charge reaches a rarity stage: Common, Rare, Epic, Legendary, Mythic")]
+    [SerializeField] private AudioClip[] itemRevealPowerUp;
+    [Tooltip("Plays when the item is fully revealed, per rarity: Common, Rare, Epic, Legendary, Mythic (missing ones fall back to the item pop)")]
     [SerializeField] private AudioClip[] itemReveal;
     [Tooltip("Jackpot hit; pitch rises with the number of jackpots in the attack")]
     [SerializeField] private AudioClip jackpot;
+    [Tooltip("Perfect parry")]
+    [SerializeField] private AudioClip parryPerfect;
+    [Tooltip("Good parry")]
+    [SerializeField] private AudioClip parryGood;
+    [SerializeField] private AudioClip parryFail;
+    [Header("---Extra SFX Clips---")]
+    [SerializeField] private AudioClip partyDeath;
+    [SerializeField] private AudioClip enemyDeath;
+    [Tooltip("Any healing (party or enemy)")]
+    [SerializeField] private AudioClip heal;
+    [Tooltip("An attack misses")]
+    [SerializeField] private AudioClip attackMiss;
+    [Tooltip("An enemy attack is dodged")]
+    [SerializeField] private AudioClip dodge;
+    [SerializeField] private AudioClip skipTurn;
+    [Tooltip("Gold counter starts counting up")]
+    [SerializeField] private AudioClip goldGain;
+    [Tooltip("Battle won, as the reward rain starts")]
+    [SerializeField] private AudioClip victory;
+    [SerializeField] private AudioClip defeat;
+    [Tooltip("A party card is dropped in a new attack order position")]
+    [SerializeField] private AudioClip partyReorder;
     [SerializeField] private AudioClip slotResultShown;
     [SerializeField] private AudioClip playerAttack;
     [SerializeField] private AudioClip enemyAttack;
@@ -44,6 +72,8 @@ public class AudioManager : MonoBehaviour
     private bool playlistActive;
     private AudioSource wheelSource;
     private AudioSource jackpotSource;
+    private AudioSource spinSource;
+    private int lastHealFrame = -1;
 
     private void Awake()
     {
@@ -155,10 +185,50 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-    public void PlaySlotReelSpin() => PlaySFX(slotReelSpin);
+    // Own source so the spin sound can be cut off the moment the reel lands
+    public void PlaySlotReelSpin()
+    {
+        if (slotReelSpin == null) return;
+        if (spinSource == null)
+        {
+            spinSource = gameObject.AddComponent<AudioSource>();
+            spinSource.playOnAwake = false;
+            spinSource.outputAudioMixerGroup = SFXSource.outputAudioMixerGroup;
+            spinSource.volume = SFXSource.volume;
+        }
+        spinSource.clip = slotReelSpin;
+        spinSource.Play();
+    }
+
+    public void StopSlotReelSpin()
+    {
+        if (spinSource != null) spinSource.Stop();
+    }
+
+    public void PlaySlotSpinStart() => PlaySFX(slotSpinStart);
+    public void PlayParryFail() => PlaySFX(parryFail);
+    public void PlayPartyDeath() => PlaySFX(partyDeath);
+    public void PlayEnemyDeath() => PlaySFX(enemyDeath);
+    public void PlayAttackMiss() => PlaySFX(attackMiss);
+    public void PlayDodge() => PlaySFX(dodge);
+    public void PlaySkipTurn() => PlaySFX(skipTurn);
+    public void PlayGoldGain() => PlaySFX(goldGain);
+    public void PlayVictory() => PlaySFX(victory);
+    public void PlayDefeat() => PlaySFX(defeat);
+    public void PlayPartyReorder() => PlaySFX(partyReorder);
+
+    // Several members can heal in the same frame (room heals), so only one sound per frame
+    public void PlayHeal()
+    {
+        if (Time.frameCount == lastHealFrame) return;
+        lastHealFrame = Time.frameCount;
+        PlaySFX(heal);
+    }
     public void PlaySlotReelStop() => PlaySFX(slotReelStop);
     public void PlayItemPop() => PlaySFX(itemPop);
     public void PlayItemSlam() => PlaySFX(itemSlam);
+    public void PlayParryPerfect() => PlaySFX(parryPerfect);
+    public void PlayParryGood() => PlaySFX(parryGood);
 
     // Own source so the raised pitch doesn't affect other sounds
     public void PlayJackpot(int count)
@@ -176,11 +246,41 @@ public class AudioManager : MonoBehaviour
         jackpotSource.PlayOneShot(jackpot, SFXSource != null ? SFXSource.volume : 1f);
     }
 
+    private AudioSource revealSource;
+
+    // Build-up loop on its own source so it can be cut the moment the item is revealed
+    public void PlayItemRevealBuildUp()
+    {
+        if (itemRevealBuildUp == null) return;
+        if (revealSource == null)
+        {
+            revealSource = gameObject.AddComponent<AudioSource>();
+            revealSource.playOnAwake = false;
+            revealSource.outputAudioMixerGroup = SFXSource.outputAudioMixerGroup;
+            revealSource.volume = SFXSource.volume;
+        }
+        revealSource.clip = itemRevealBuildUp;
+        revealSource.loop = true;
+        revealSource.Play();
+    }
+
+    public void PlayItemRevealPowerUp(Rarity stage)
+    {
+        int i = (int)stage;
+        if (itemRevealPowerUp != null && i < itemRevealPowerUp.Length) PlaySFX(itemRevealPowerUp[i]);
+    }
+
+    // Final reveal sound for the item's rarity
     public void PlayItemReveal(Rarity rarity)
     {
         int i = (int)rarity;
         AudioClip clip = itemReveal != null && i < itemReveal.Length ? itemReveal[i] : null;
         PlaySFX(clip != null ? clip : itemPop);
+    }
+
+    public void StopItemReveal()
+    {
+        if (revealSource != null) revealSource.Stop();
     }
     public void PlaySlotResultShown() => PlaySFX(slotResultShown);
     public void PlayPlayerAttack() => PlaySFX(playerAttack);
